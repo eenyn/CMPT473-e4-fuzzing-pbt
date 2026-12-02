@@ -1,0 +1,4 @@
+#sheet v1
+D45 = --(---COUNT(TRUE) > (FALSE) + --MAX()) * -904
+R72243 = FALSE
+

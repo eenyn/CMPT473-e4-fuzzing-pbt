@@ -1,0 +1,5 @@
+#sheet v1
+# a comment
+DU9 = --FALSE * (-S2 * -CONCAT() / 4.9 * AVERAGE(FALSE) + ----TRUE / MAX() / --SUM(FALSE) * --TRUE) * FALSE
+
+

@@ -27,7 +27,7 @@ def generate(rng: random.Random, *, max_depth: int = 20) -> str:
     """
     input = []                  # working list of terminal symbols
     symList = [(START, 0)]      # stack of tuples containing (nonterminal: Symbol, depth: int)
-    debug = False
+    debug = True
 
     # continue looping until all symbols processed
     while symList:
@@ -37,13 +37,13 @@ def generate(rng: random.Random, *, max_depth: int = 20) -> str:
         # symbol is nonterminal, process
         if is_nonterminal(symbol):
             if debug: print("symbol nonterminal: "+symbol)
+            rerolls = 0
+            maxEmptyReroll = 2
+            maxLineReroll = 3
 
             if depth >= max_depth:
                 if debug: print("max depth reached: "+str(depth)+" >= "+str(max_depth))
                 # choose randomly from cheapest expansions
-                rerolls = 0
-                maxEmptyReroll = 2
-                maxLineReroll = 2
                 gramTuple = rng.choice(cheapest_expansions(symbol))
 
                 # if <lines> --> (), reroll
@@ -53,9 +53,13 @@ def generate(rng: random.Random, *, max_depth: int = 20) -> str:
                     if debug: print("<lines> --> empty, reroll "+str(rerolls+1))
                     gramTuple = rng.choice(cheapest_expansions(symbol))
                     rerolls += 1
+
+                # rerolls = 0     # reset for next probability manipulation
+
                 # if <line> --> comment or newline, reroll
                 while symbol == "<line>" \
-                and (gramTuple == "# a comment\n" or gramTuple == "\n") \
+                and ("# a comment\n" in gramTuple or "\n" in gramTuple) \
+                and ("<cell>" not in gramTuple) \
                 and rerolls < maxLineReroll:
                     if debug: print("<line> --> comment/newline, reroll "+str(rerolls+1))
                     gramTuple = rng.choice(cheapest_expansions(symbol))
@@ -63,9 +67,6 @@ def generate(rng: random.Random, *, max_depth: int = 20) -> str:
             else:
                 if debug: print("depth ok: "+str(depth)+" < "+str(max_depth))
                 # choose randomly from all expansions
-                rerolls = 0
-                maxEmptyReroll = 2
-                maxLineReroll = 2
                 gramTuple = rng.choice(GRAMMAR[symbol])
 
                 # if <lines> --> (), reroll
@@ -73,14 +74,18 @@ def generate(rng: random.Random, *, max_depth: int = 20) -> str:
                 and not gramTuple \
                 and rerolls < maxEmptyReroll:
                     if debug: print("<lines> --> empty, reroll "+str(rerolls+1))
-                    gramTuple = rng.choice(cheapest_expansions(symbol))
+                    gramTuple = rng.choice(GRAMMAR[symbol])
                     rerolls += 1
+
+                # rerolls = 0     # reset for next probability manipulation
+
                 # if <line> --> comment or newline, reroll
                 while symbol == "<line>" \
-                and (gramTuple == "# a comment\n" or gramTuple == "\n") \
+                and ("# a comment\n" in gramTuple or "\n" in gramTuple) \
+                and ("<cell>" not in gramTuple) \
                 and rerolls < maxLineReroll:
                     if debug: print("<line> --> comment/newline, reroll "+str(rerolls+1))
-                    gramTuple = rng.choice(cheapest_expansions(symbol))
+                    gramTuple = rng.choice(GRAMMAR[symbol])
                     rerolls += 1
 
             # push backwards onto stack (leftmost symbol focus)
@@ -96,4 +101,5 @@ def generate(rng: random.Random, *, max_depth: int = 20) -> str:
             if debug: print("current input: "+''.join(input))
 
     # recombine strings into generated sheet string
+    if debug: print("FINISHED SHEET GENERATION: \n"+''.join(input))
     return ''.join(input)
