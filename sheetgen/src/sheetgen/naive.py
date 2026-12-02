@@ -51,12 +51,10 @@ def generate(rng: random.Random, *, max_depth: int = 20) -> str:
             if depth >= max_depth:
                 if debug: print("max depth reached: "+str(depth)+" >= "+str(max_depth))
                 # choose randomly from cheapest expansions
-                # gramTuple = cheapest_expansions(symbol)[rng.randint(0, len(GRAMMAR[symbol])-1)]
                 gramTuple = rng.choice(cheapest_expansions(symbol))
             else:
                 if debug: print("depth ok: "+str(depth)+" < "+str(max_depth))
                 # choose randomly from all expansions
-                # gramTuple = GRAMMAR[symbol][rng.randint(0, len(GRAMMAR[symbol])-1)]
                 gramTuple = rng.choice(GRAMMAR[symbol])
 
             # push backwards onto stack (leftmost symbol focus)
@@ -73,23 +71,3 @@ def generate(rng: random.Random, *, max_depth: int = 20) -> str:
 
     # recombine strings into generated sheet string
     return ''.join(input)
-
-    # while not hasNonTerm:
-    #     hasNonTerm = False
-    #     depth += 1
-    #     symList = input.split()
-    #     # iterate thru relevant terms in the string
-    #     for symbol in symList:
-    #         if is_nonterminal(symbol):
-    #             hasNonTerm = True
-    #             if depth > max_depth:
-    #                 # choose randomly from cheapest expansions
-    #                 symbol = cheapest_expansions(symbol)[rng.randint(0, len(GRAMMAR[symbol])-1)]
-    #             else:
-    #                 # choose randomly from all expansions
-    #                 symbol = GRAMMAR[symbol][rng.randint(0, len(GRAMMAR[symbol])-1)]
-    #             break   # focus leftmost symbols first
-    #     # recombine symbols into full string (keep array flat)
-    #     input = ' '.join(symList)
-    # return input
-        
