@@ -27,7 +27,7 @@ def generate(rng: random.Random, *, max_depth: int = 20) -> str:
     """
     input = []                  # working list of terminal symbols
     symList = [(START, 0)]      # stack of tuples containing (nonterminal: Symbol, depth: int)
-    debug = True
+    debug = False
 
     # continue looping until all symbols processed
     while symList:
