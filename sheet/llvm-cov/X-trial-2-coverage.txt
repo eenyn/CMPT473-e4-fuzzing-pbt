@@ -1,0 +1,2010 @@
+/home/dva11/Documents/se-random-testing-template/sheet/src/dependencies.cpp:
+    1|       |// Stage Dependencies: builds the dependency graph, rejects cycles and orders
+    2|       |// cells so that each comes after every cell it reads.
+    3|       |//
+    4|       |// Only cells that take part in a reference get a graph node; isolated cells
+    5|       |// (typically constants nobody reads) skip the graph and are ordered first.
+    6|       |
+    7|       |#include <algorithm>
+    8|       |#include <cstdint>
+    9|       |#include <deque>
+   10|       |#include <format>
+   11|       |#include <limits>
+   12|       |#include <optional>
+   13|       |#include <utility>
+   14|       |#include <vector>
+   15|       |
+   16|       |#include "analysis.hpp"
+   17|       |
+   18|       |namespace sheet::detail {
+   19|       |namespace {
+   20|       |
+   21|       |// Typical sheets have fewer cells than this in their dependency graph.
+   22|       |inline constexpr std::size_t expected_graph_size = 64;
+   23|       |
+   24|       |struct GraphNode {
+   25|       |  std::size_t definition;
+   26|       |  std::vector<std::size_t> dependents;  // node indices of cells that read this one
+   27|       |  std::size_t unresolved = 0;           // dependencies not yet ordered
+   28|       |};
+   29|       |
+   30|       |class DependencyGraph {
+   31|       |public:
+   32|       |  DependencyGraph(const Ast& ast, const CellIndex& index)
+   33|    213|      : ast_{&ast}, index_{&index}, node_of_(ast.cells().size()) {
+   34|    213|    nodes_.reserve(expected_graph_size);
+   35|    213|  }
+   36|       |
+   37|    213|  auto order() -> std::expected<std::vector<std::size_t>, Diagnostic> {
+   38|    213|    build();
+   39|       |
+   40|    213|    std::vector<std::size_t> order;
+   41|    213|    order.reserve(node_of_.size());
+   42|  1.01k|    for (std::size_t i = 0; i < node_of_.size(); ++i) {
+   43|    806|      if (!node_of_[i]) {
+   44|    613|        order.push_back(i);
+   45|    613|      }
+   46|    806|    }
+   47|       |
+   48|       |    // Kahn's algorithm over the graph, in node creation order for determinism.
+   49|    213|    std::deque<std::size_t> ready;
+   50|    406|    for (std::size_t n = 0; n < nodes_.size(); ++n) {
+   51|    193|      if (nodes_[n].unresolved == 0) {
+   52|     59|        ready.push_back(n);
+   53|     59|      }
+   54|    193|    }
+   55|    306|    while (!ready.empty()) {
+   56|     93|      const auto n = ready.front();
+   57|     93|      ready.pop_front();
+   58|     93|      order.push_back(nodes_[n].definition);
+   59|    139|      for (const auto dependent : nodes_[n].dependents) {
+   60|    139|        if (--nodes_[dependent].unresolved == 0) {
+   61|     34|          ready.push_back(dependent);
+   62|     34|        }
+   63|    139|      }
+   64|     93|    }
+   65|       |
+   66|    213|    if (order.size() != node_of_.size()) {
+   67|     33|      return std::unexpected(cycle_error());
+   68|     33|    }
+   69|    180|    return order;
+   70|    213|  }
+   71|       |
+   72|       |private:
+   73|       |  // The definitions that cell `definition` reads, without duplicates.
+   74|    806|  [[nodiscard]] auto reads(std::size_t definition) const -> std::vector<std::size_t> {
+   75|    806|    std::vector<std::size_t> result;
+   76|    806|    auto on_cell = [&](CellRef ref) { result.push_back(index_->at(ref)); };
+   77|    806|    auto on_range = [&](const CellRange& range) {
+   78|    469|      for (const auto covered : covered_definitions(*ast_, range)) {
+   79|       |        // A total such as A10 = SUM(A1:A10) does not depend on itself.
+   80|    469|        if (covered == definition) {
+   81|    111|          continue;
+   82|    111|        }
+   83|    358|        result.push_back(covered);
+   84|    358|      }
+   85|    171|    };
+   86|    806|    for_each_reference(*ast_, ast_->cells()[definition].expression, on_cell, on_range);
+   87|    806|    std::ranges::sort(result);
+   88|    806|    const auto duplicates = std::ranges::unique(result);
+   89|    806|    result.erase(duplicates.begin(), duplicates.end());
+   90|    806|    return result;
+   91|    806|  }
+   92|       |
+   93|  1.05k|  auto node_for(std::size_t definition) -> std::size_t {
+   94|  1.05k|    auto& slot = node_of_[definition];
+   95|  1.05k|    if (!slot) {
+   96|    193|      slot = nodes_.size();
+   97|    193|      nodes_.push_back(GraphNode{.definition = definition, .dependents = {}});
+   98|    193|    }
+   99|  1.05k|    return *slot;
+  100|  1.05k|  }
+  101|       |
+  102|    213|  auto build() -> void {
+  103|  1.01k|    for (std::size_t i = 0; i < node_of_.size(); ++i) {
+  104|    806|      for (const auto read : reads(i)) {
+  105|    350|        nodes_[node_for(read)].dependents.push_back(node_for(i));
+  106|    350|        ++nodes_[node_for(i)].unresolved;
+  107|    350|      }
+  108|    806|    }
+  109|    213|  }
+  110|       |
+  111|     33|  [[nodiscard]] auto cycle_error() const -> Diagnostic {
+  112|       |    // Report the earliest-defined cell still waiting on a dependency.
+  113|     33|    auto earliest = std::numeric_limits<std::size_t>::max();
+  114|    134|    for (const auto& node : nodes_) {
+  115|    134|      if (node.unresolved > 0) {
+  116|    100|        earliest = std::min(earliest, node.definition);
+  117|    100|      }
+  118|    134|    }
+  119|     33|    const auto& definition = ast_->cells()[earliest];
+  120|     33|    return Diagnostic{
+  121|     33|        Stage::Dependencies,
+  122|     33|        std::format("circular reference involving cell {}", to_string(definition.target)),
+  123|     33|        definition.location};
+  124|     33|  }
+  125|       |
+  126|       |  const Ast* ast_;
+  127|       |  const CellIndex* index_;
+  128|       |  std::vector<std::optional<std::size_t>> node_of_;  // by definition index
+  129|       |  std::vector<GraphNode> nodes_;
+  130|       |};
+  131|       |
+  132|       |}  // namespace
+  133|       |
+  134|       |auto order_cells(const Ast& ast, const CellIndex& index)
+  135|    213|    -> std::expected<std::vector<std::size_t>, Diagnostic> {
+  136|    213|  return DependencyGraph{ast, index}.order();
+  137|    213|}
+  138|       |
+  139|       |}  // namespace sheet::detail
+
+/home/dva11/Documents/se-random-testing-template/sheet/src/cell_range.cpp:
+    1|       |#include <algorithm>
+    2|       |#include <utility>
+    3|       |
+    4|       |#include "analysis.hpp"
+    5|       |
+    6|       |namespace sheet::detail {
+    7|       |
+    8|    175|auto normalized(CellRef a, CellRef b) noexcept -> CellRange {
+    9|    175|  return CellRange{
+   10|    175|      CellRef{std::min(a.column, b.column), std::min(a.row, b.row)},
+   11|    175|      CellRef{std::max(a.column, b.column), std::max(a.row, b.row)},
+   12|    175|  };
+   13|    175|}
+   14|       |
+   15|    878|auto contains(const CellRange& range, CellRef ref) noexcept -> bool {
+   16|    878|  return range.first.column <= ref.column && ref.column <= range.last.column &&
+   17|    754|         range.first.row <= ref.row && ref.row <= range.last.row;
+   18|    878|}
+   19|       |
+   20|    180|auto covered_definitions(const Ast& ast, const CellRange& range) -> std::vector<std::size_t> {
+   21|    180|  const auto cells = ast.cells();
+   22|    180|  std::vector<std::size_t> covered;
+   23|  1.05k|  for (std::size_t i = 0; i < cells.size(); ++i) {
+   24|    878|    if (contains(range, cells[i].target)) {
+   25|    471|      covered.push_back(i);
+   26|    471|    }
+   27|    878|  }
+   28|    633|  std::ranges::sort(covered, [&](std::size_t a, std::size_t b) {
+   29|    633|    const auto& lhs = cells[a].target;
+   30|    633|    const auto& rhs = cells[b].target;
+   31|    633|    return std::pair{lhs.row, lhs.column} < std::pair{rhs.row, rhs.column};
+   32|    633|  });
+   33|    180|  return covered;
+   34|    180|}
+   35|       |
+   36|       |}  // namespace sheet::detail
+
+/home/dva11/Documents/se-random-testing-template/sheet/src/invariant.hpp:
+    1|       |#pragma once
+    2|       |
+    3|       |// Internal invariants: conditions that earlier stages guarantee. A violation
+    4|       |// is a bug in the library, never a property of the input, so it aborts in
+    5|       |// every build mode (unlike assert, which NDEBUG removes).
+    6|       |
+    7|       |#include <optional>
+    8|       |#include <source_location>
+    9|       |#include <string_view>
+   10|       |#include <utility>
+   11|       |
+   12|       |namespace sheet::detail {
+   13|       |
+   14|       |[[noreturn]] auto invariant_failure(std::string_view message, std::source_location where) -> void;
+   15|       |
+   16|       |inline auto invariant(bool condition, std::string_view message,
+   17|  1.38k|                      std::source_location where = std::source_location::current()) -> void {
+   18|  1.38k|  if (!condition) {
+   19|      0|    invariant_failure(message, where);
+   20|      0|  }
+   21|  1.38k|}
+   22|       |
+   23|       |// Unwraps an optional that an earlier stage guarantees is engaged.
+   24|       |template <typename T>
+   25|       |[[nodiscard]] auto required(const std::optional<T>& value, std::string_view message,
+   26|       |                            std::source_location where = std::source_location::current())
+   27|      1|    -> const T& {
+   28|      1|  if (!value) {
+   29|      0|    invariant_failure(message, where);
+   30|      0|  }
+   31|      1|  return *value;  // NOLINT(bugprone-unchecked-optional-access): checked above
+   32|      1|}
+  ------------------
+  | _ZN5sheet6detail8requiredISt7variantIJdNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEbNS_10ErrorValueEEEEERKT_RKSt8optionalISB_ESt17basic_string_viewIcS6_ESt15source_location:
+  |   27|      1|    -> const T& {
+  |   28|      1|  if (!value) {
+  |   29|      0|    invariant_failure(message, where);
+  |   30|      0|  }
+  |   31|      1|  return *value;  // NOLINT(bugprone-unchecked-optional-access): checked above
+  |   32|      1|}
+  ------------------
+  | Unexecuted instantiation: type_check.cpp:_ZN5sheet6detail8requiredINS0_12_GLOBAL__N_14TypeEEERKT_RKSt8optionalIS4_ESt17basic_string_viewIcSt11char_traitsIcEESt15source_location
+  ------------------
+   33|       |
+   34|       |template <typename T>
+   35|       |[[nodiscard]] auto required(std::optional<T>&& value, std::string_view message,
+   36|    434|                            std::source_location where = std::source_location::current()) -> T {
+   37|    434|  if (!value) {
+   38|      0|    invariant_failure(message, where);
+   39|      0|  }
+   40|    434|  return *std::move(value);  // NOLINT(bugprone-unchecked-optional-access): checked above
+   41|    434|}
+  ------------------
+  | Unexecuted instantiation: _ZN5sheet6detail8requiredImEET_OSt8optionalIS2_ESt17basic_string_viewIcSt11char_traitsIcEESt15source_location
+  ------------------
+  | _ZN5sheet6detail8requiredINS0_12FunctionSpecEEET_OSt8optionalIS3_ESt17basic_string_viewIcSt11char_traitsIcEESt15source_location:
+  |   36|     18|                            std::source_location where = std::source_location::current()) -> T {
+  |   37|     18|  if (!value) {
+  |   38|      0|    invariant_failure(message, where);
+  |   39|      0|  }
+  |   40|     18|  return *std::move(value);  // NOLINT(bugprone-unchecked-optional-access): checked above
+  |   41|     18|}
+  ------------------
+  | _ZN5sheet6detail8requiredISt7variantIJdNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEbNS_10ErrorValueEEEEET_OSt8optionalISB_ESt17basic_string_viewIcS6_ESt15source_location:
+  |   36|    416|                            std::source_location where = std::source_location::current()) -> T {
+  |   37|    416|  if (!value) {
+  |   38|      0|    invariant_failure(message, where);
+  |   39|      0|  }
+  |   40|    416|  return *std::move(value);  // NOLINT(bugprone-unchecked-optional-access): checked above
+  |   41|    416|}
+  ------------------
+   42|       |
+   43|       |}  // namespace sheet::detail
+
+/home/dva11/Documents/se-random-testing-template/sheet/src/types.cpp:
+    1|       |#include "sheet/types.hpp"
+    2|       |
+    3|       |#include <algorithm>
+    4|       |#include <format>
+    5|       |#include <string>
+    6|       |
+    7|       |namespace sheet {
+    8|       |namespace {
+    9|       |
+   10|       |template <typename... Fs>
+   11|       |struct Overloaded : Fs... {
+   12|       |  using Fs::operator()...;
+   13|       |};
+   14|       |
+   15|       |}  // namespace
+   16|       |
+   17|    167|auto to_string(CellRef ref) -> std::string {
+   18|       |  // Bijective base 26: index 0 = A, 25 = Z, 26 = AA.
+   19|    167|  std::string letters;
+   20|    427|  for (auto n = ref.column.index() + 1; n > 0; n = (n - 1) / 26) {
+   21|    260|    letters.push_back(static_cast<char>('A' + (n - 1) % 26));
+   22|    260|  }
+   23|    167|  std::ranges::reverse(letters);
+   24|    167|  return std::format("{}{}", letters, ref.row.number());
+   25|    167|}
+   26|       |
+   27|      0|auto to_string(ErrorValue error) -> std::string_view {
+   28|      0|  switch (error.kind) {
+   29|      0|    case ErrorKind::DivZero: return "#DIV/0";
+   30|      0|    case ErrorKind::Ref: return "#REF";
+   31|      0|    case ErrorKind::Value: return "#VALUE";
+   32|      0|    case ErrorKind::Num: return "#NUM";
+   33|      0|  }
+   34|      0|  return "#ERROR";
+   35|      0|}
+   36|       |
+   37|      0|auto to_string(const Value& value) -> std::string {
+   38|      0|  return std::visit(
+   39|      0|      Overloaded{
+   40|      0|          [](double number) { return std::format("{}", number); },
+   41|      0|          [](const std::string& text) {
+   42|      0|            std::string quoted{"\""};
+   43|      0|            for (const char c : text) {
+   44|      0|              switch (c) {
+   45|      0|                case '"': quoted += "\\\""; break;
+   46|      0|                case '\\': quoted += "\\\\"; break;
+   47|      0|                case '\n': quoted += "\\n"; break;
+   48|      0|                case '\t': quoted += "\\t"; break;
+   49|      0|                default: quoted.push_back(c); break;
+   50|      0|              }
+   51|      0|            }
+   52|      0|            return quoted + "\"";
+   53|      0|          },
+   54|      0|          [](bool flag) { return std::string{flag ? "TRUE" : "FALSE"}; },
+   55|      0|          [](ErrorValue error) { return std::string{to_string(error)}; },
+   56|      0|      },
+   57|      0|      value);
+   58|      0|}
+   59|       |
+   60|       |}  // namespace sheet
+
+/home/dva11/Documents/se-random-testing-template/sheet/src/type_check.cpp:
+    1|       |// Stage Types: every expression has a static type (number, string or bool),
+    2|       |// checked cell by cell in evaluation order. The evaluator relies on these
+    3|       |// guarantees and treats a violation as a bug in the library.
+    4|       |
+    5|       |#include <cstdint>
+    6|       |#include <format>
+    7|       |#include <optional>
+    8|       |#include <string>
+    9|       |#include <string_view>
+   10|       |#include <utility>
+   11|       |#include <variant>
+   12|       |#include <vector>
+   13|       |
+   14|       |#include "analysis.hpp"
+   15|       |#include "functions.hpp"
+   16|       |#include "invariant.hpp"
+   17|       |
+   18|       |namespace sheet::detail {
+   19|       |namespace {
+   20|       |
+   21|       |enum class Type : std::uint8_t { Number, String, Bool };
+   22|       |
+   23|    150|[[nodiscard]] constexpr auto describe(Type type) noexcept -> std::string_view {
+   24|    150|  switch (type) {
+   25|     75|    case Type::Number: return "a number";
+   26|     35|    case Type::String: return "a string";
+   27|     40|    case Type::Bool: return "a boolean";
+   28|    150|  }
+   29|      0|  return "a value";
+   30|    150|}
+   31|       |
+   32|    757|[[nodiscard]] constexpr auto is_arithmetic(BinaryOp op) noexcept -> bool {
+   33|    757|  return op == BinaryOp::Add || op == BinaryOp::Sub || op == BinaryOp::Mul || op == BinaryOp::Div;
+   34|    757|}
+   35|       |
+   36|      8|[[nodiscard]] constexpr auto is_ordering(BinaryOp op) noexcept -> bool {
+   37|      8|  return op == BinaryOp::Lt || op == BinaryOp::Gt || op == BinaryOp::Le || op == BinaryOp::Ge;
+   38|      8|}
+   39|       |
+   40|       |class TypeChecker {
+   41|       |public:
+   42|       |  TypeChecker(const Ast& ast, const CellIndex& index)
+   43|    180|      : ast_{&ast}, index_{&index}, cell_types_(ast.cells().size()) {}
+   44|       |
+   45|    180|  auto run(std::span<const std::size_t> order) -> std::expected<void, Diagnostic> {
+   46|    575|    for (const auto definition : order) {
+   47|    575|      auto type = infer(ast_->cells()[definition].expression);
+   48|    575|      if (!type) {
+   49|     75|        return std::unexpected(std::move(type).error());
+   50|     75|      }
+   51|    500|      cell_types_[definition] = *type;
+   52|    500|    }
+   53|    105|    return {};
+   54|    180|  }
+   55|       |
+   56|       |private:
+   57|       |  using TypeResult = std::expected<Type, Diagnostic>;
+   58|       |
+   59|     75|  [[nodiscard]] auto error(NodeId node, std::string message) const -> Diagnostic {
+   60|     75|    return Diagnostic{Stage::Types, std::move(message), ast_->location(node)};
+   61|     75|  }
+   62|       |
+   63|      0|  [[nodiscard]] auto type_of_cell(std::size_t definition) const -> Type {
+   64|      0|    return required(cell_types_[definition], "cell read before its type was inferred");
+   65|      0|  }
+   66|       |
+   67|       |  // Requires `node` to have type `wanted`.
+   68|  1.81k|  auto expect(NodeId node, Type wanted, std::string_view context) -> std::expected<void, Diagnostic> {
+   69|  1.81k|    auto type = infer(node);
+   70|  1.81k|    if (!type) {
+   71|    144|      return std::unexpected(std::move(type).error());
+   72|    144|    }
+   73|  1.67k|    if (*type != wanted) {
+   74|     71|      return std::unexpected(
+   75|     71|          error(node, std::format("{} needs {}, not {}", context, describe(wanted), describe(*type))));
+   76|     71|    }
+   77|  1.60k|    return {};
+   78|  1.67k|  }
+   79|       |
+   80|  3.39k|  auto infer(NodeId node) -> TypeResult {
+   81|  3.39k|    const auto& current = ast_->node(node);
+   82|  3.39k|    if (std::holds_alternative<NumberLiteral>(current)) {
+   83|  1.08k|      return Type::Number;
+   84|  1.08k|    }
+   85|  2.30k|    if (std::holds_alternative<StringLiteral>(current)) {
+   86|     41|      return Type::String;
+   87|     41|    }
+   88|  2.26k|    if (std::holds_alternative<BoolLiteral>(current)) {
+   89|     58|      return Type::Bool;
+   90|     58|    }
+   91|  2.20k|    if (const auto* cell = std::get_if<CellReference>(&current)) {
+   92|      0|      return type_of_cell(index_->at(cell->ref));
+   93|      0|    }
+   94|  2.20k|    if (const auto* negate = std::get_if<Negate>(&current)) {
+   95|  1.43k|      if (auto checked = expect(negate->operand, Type::Number, "negation"); !checked) {
+   96|    104|        return std::unexpected(std::move(checked).error());
+   97|    104|      }
+   98|  1.32k|      return Type::Number;
+   99|  1.43k|    }
+  100|    773|    if (const auto* plus = std::get_if<UnaryPlus>(&current)) {
+  101|      0|      if (auto checked = expect(plus->operand, Type::Number, "unary plus"); !checked) {
+  102|      0|        return std::unexpected(std::move(checked).error());
+  103|      0|      }
+  104|      0|      return Type::Number;
+  105|      0|    }
+  106|    773|    if (const auto* binary = std::get_if<Binary>(&current)) {
+  107|    757|      return infer_binary(node, *binary);
+  108|    757|    }
+  109|     16|    if (const auto* call = std::get_if<Call>(&current)) {
+  110|     16|      return infer_call(node, *call);
+  111|     16|    }
+  112|      0|    invariant(false, "range outside a function argument");
+  113|      0|    return Type::Number;
+  114|     16|  }
+  115|       |
+  116|    757|  auto infer_binary(NodeId node, const Binary& binary) -> TypeResult {
+  117|    757|    const auto context = std::format("operator {}", to_string(binary.op));
+  118|    757|    if (is_arithmetic(binary.op)) {
+  119|    239|      if (auto lhs = expect(binary.lhs, Type::Number, context); !lhs) {
+  120|     93|        return std::unexpected(std::move(lhs).error());
+  121|     93|      }
+  122|    146|      if (auto rhs = expect(binary.rhs, Type::Number, context); !rhs) {
+  123|     17|        return std::unexpected(std::move(rhs).error());
+  124|     17|      }
+  125|    129|      return Type::Number;
+  126|    146|    }
+  127|       |
+  128|    518|    auto lhs = infer(binary.lhs);
+  129|    518|    if (!lhs) {
+  130|     45|      return lhs;
+  131|     45|    }
+  132|    473|    auto rhs = infer(binary.rhs);
+  133|    473|    if (!rhs) {
+  134|     10|      return rhs;
+  135|     10|    }
+  136|    463|    if (binary.op == BinaryOp::Concat) {
+  137|    451|      return Type::String;
+  138|    451|    }
+  139|     12|    if (*lhs != *rhs) {
+  140|      4|      return std::unexpected(error(node, std::format("{} cannot compare {} with {}", context,
+  141|      4|                                                     describe(*lhs), describe(*rhs))));
+  142|      4|    }
+  143|      8|    if (is_ordering(binary.op) && *lhs == Type::Bool) {
+  144|      0|      return std::unexpected(error(node, std::format("{} cannot order booleans", context)));
+  145|      0|    }
+  146|      8|    return Type::Bool;
+  147|      8|  }
+  148|       |
+  149|       |  // Every defined cell in the range must hold a number.
+  150|       |  auto expect_numeric_range(NodeId node, const RangeReference& range, std::string_view context)
+  151|      5|      -> std::expected<void, Diagnostic> {
+  152|      5|    const CellRange cells{range.first, range.last};
+  153|      5|    for (const auto covered : covered_definitions(*ast_, cells)) {
+  154|      0|      if (const auto type = type_of_cell(covered); type != Type::Number) {
+  155|      0|        return std::unexpected(error(
+  156|      0|            node, std::format("{} needs numbers, but cell {} holds {}", context,
+  157|      0|                              to_string(ast_->cells()[covered].target), describe(type))));
+  158|      0|      }
+  159|      0|    }
+  160|      5|    return {};
+  161|      5|  }
+  162|       |
+  163|     16|  auto infer_call(NodeId node, const Call& call) -> TypeResult {
+  164|     16|    const auto spec = required(find_function(call.name), "unknown function after resolution");
+  165|     16|    const auto& arguments = call.arguments;
+  166|       |
+  167|     16|    if (!spec.accepts_ranges) {
+  168|      1|      for (const auto argument : arguments) {
+  169|      1|        if (std::holds_alternative<RangeReference>(ast_->node(argument))) {
+  170|      0|          return std::unexpected(
+  171|      0|              error(argument, std::format("{} does not accept a range", spec.name)));
+  172|      0|        }
+  173|      1|      }
+  174|      1|    }
+  175|       |
+  176|     16|    switch (spec.id) {
+  177|      0|      case Function::Sum:
+  178|      0|      case Function::Min:
+  179|      3|      case Function::Max:
+  180|      3|      case Function::Average:
+  181|      5|        for (const auto argument : arguments) {
+  182|      5|          const auto* range = std::get_if<RangeReference>(&ast_->node(argument));
+  183|      5|          auto checked = range != nullptr ? expect_numeric_range(argument, *range, spec.name)
+  184|      5|                                          : expect(argument, Type::Number, spec.name);
+  185|      5|          if (!checked) {
+  186|      0|            return std::unexpected(std::move(checked).error());
+  187|      0|          }
+  188|      5|        }
+  189|      3|        return Type::Number;
+  190|       |
+  191|     12|      case Function::Count:
+  192|     12|      case Function::Concat:
+  193|       |        // Any values; ranges may hold anything.
+  194|     12|        for (const auto argument : arguments) {
+  195|     12|          if (std::holds_alternative<RangeReference>(ast_->node(argument))) {
+  196|      5|            continue;
+  197|      5|          }
+  198|      7|          if (auto type = infer(argument); !type) {
+  199|      7|            return type;
+  200|      7|          }
+  201|      7|        }
+  202|      5|        return spec.id == Function::Count ? Type::Number : Type::String;
+  203|       |
+  204|      0|      case Function::If: {
+  205|      0|        if (auto condition = expect(arguments[0], Type::Bool, "IF condition"); !condition) {
+  206|      0|          return std::unexpected(std::move(condition).error());
+  207|      0|        }
+  208|      0|        auto then_type = infer(arguments[1]);
+  209|      0|        if (!then_type) {
+  210|      0|          return then_type;
+  211|      0|        }
+  212|      0|        auto else_type = infer(arguments[2]);
+  213|      0|        if (!else_type) {
+  214|      0|          return else_type;
+  215|      0|        }
+  216|      0|        if (*then_type != *else_type) {
+  217|      0|          return std::unexpected(error(node, std::format("IF branches differ: {} and {}",
+  218|      0|                                                         describe(*then_type),
+  219|      0|                                                         describe(*else_type))));
+  220|      0|        }
+  221|      0|        return *then_type;
+  222|      0|      }
+  223|       |
+  224|      1|      case Function::Len:
+  225|      1|        if (auto text = expect(arguments[0], Type::String, "LEN"); !text) {
+  226|      1|          return std::unexpected(std::move(text).error());
+  227|      1|        }
+  228|      0|        return Type::Number;
+  229|       |
+  230|      0|      case Function::Round:
+  231|      0|        for (const auto argument : arguments) {
+  232|      0|          if (auto number = expect(argument, Type::Number, "ROUND"); !number) {
+  233|      0|            return std::unexpected(std::move(number).error());
+  234|      0|          }
+  235|      0|        }
+  236|      0|        return Type::Number;
+  237|     16|    }
+  238|      0|    invariant(false, "unhandled function");
+  239|      0|    return Type::Number;
+  240|     16|  }
+  241|       |
+  242|       |  const Ast* ast_;
+  243|       |  const CellIndex* index_;
+  244|       |  std::vector<std::optional<Type>> cell_types_;  // by definition index
+  245|       |};
+  246|       |
+  247|       |}  // namespace
+  248|       |
+  249|       |auto check_types(const Ast& ast, const CellIndex& index, std::span<const std::size_t> order)
+  250|    180|    -> std::expected<void, Diagnostic> {
+  251|    180|  return TypeChecker{ast, index}.run(order);
+  252|    180|}
+  253|       |
+  254|       |}  // namespace sheet::detail
+
+/home/dva11/Documents/se-random-testing-template/sheet/src/analysis.hpp:
+    1|       |#pragma once
+    2|       |
+    3|       |// Internal: the stages behind sheet::check, and helpers shared with the
+    4|       |// evaluator.
+    5|       |
+    6|       |#include <cstddef>
+    7|       |#include <expected>
+    8|       |#include <span>
+    9|       |#include <unordered_map>
+   10|       |#include <variant>
+   11|       |#include <vector>
+   12|       |
+   13|       |#include "sheet/ast.hpp"
+   14|       |#include "sheet/types.hpp"
+   15|       |
+   16|       |namespace sheet::detail {
+   17|       |
+   18|       |using CellIndex = std::unordered_map<CellRef, std::size_t, CellRefHash>;
+   19|       |
+   20|       |// A rectangle of cells with first at the top left and last at the bottom
+   21|       |// right. Build one with normalized(); a range may be written either way
+   22|       |// round (B3:B1 means B1:B3).
+   23|       |struct CellRange {
+   24|       |  CellRef first;
+   25|       |  CellRef last;
+   26|       |};
+   27|       |
+   28|       |[[nodiscard]] auto normalized(CellRef a, CellRef b) noexcept -> CellRange;
+   29|       |[[nodiscard]] auto contains(const CellRange& range, CellRef ref) noexcept -> bool;
+   30|       |
+   31|       |// Indices of the defined cells inside `range`, in row-major order (row by
+   32|       |// row, left to right). Undefined cells in a range are simply empty.
+   33|       |[[nodiscard]] auto covered_definitions(const Ast& ast, const CellRange& range)
+   34|       |    -> std::vector<std::size_t>;
+   35|       |
+   36|       |// Calls on_cell(CellRef) for every direct reference and on_range(CellRange)
+   37|       |// for every range in the expression rooted at `node`.
+   38|       |template <typename OnCell, typename OnRange>
+   39|  8.68k|auto for_each_reference(const Ast& ast, NodeId node, OnCell& on_cell, OnRange& on_range) -> void {
+   40|  8.68k|  const auto& current = ast.node(node);
+   41|  8.68k|  if (const auto* cell = std::get_if<CellReference>(&current)) {
+   42|      2|    on_cell(cell->ref);
+   43|  8.67k|  } else if (const auto* range = std::get_if<RangeReference>(&current)) {
+   44|    173|    on_range(normalized(range->first, range->last));
+   45|  8.50k|  } else if (const auto* negate = std::get_if<Negate>(&current)) {
+   46|  2.94k|    for_each_reference(ast, negate->operand, on_cell, on_range);
+   47|  5.55k|  } else if (const auto* plus = std::get_if<UnaryPlus>(&current)) {
+   48|      0|    for_each_reference(ast, plus->operand, on_cell, on_range);
+   49|  5.55k|  } else if (const auto* binary = std::get_if<Binary>(&current)) {
+   50|  2.15k|    for_each_reference(ast, binary->lhs, on_cell, on_range);
+   51|  2.15k|    for_each_reference(ast, binary->rhs, on_cell, on_range);
+   52|  3.40k|  } else if (const auto* call = std::get_if<Call>(&current)) {
+   53|    200|    for (const auto argument : call->arguments) {
+   54|    200|      for_each_reference(ast, argument, on_cell, on_range);
+   55|    200|    }
+   56|    187|  }
+   57|  8.68k|}
+  ------------------
+  | dependencies.cpp:_ZN5sheet6detail18for_each_referenceIZNKS0_12_GLOBAL__N_115DependencyGraph5readsEmEUlNS_7CellRefEE_ZNKS3_5readsEmEUlRKNS0_9CellRangeEE_EEvRKNS_3AstENS_6NodeIdERT_RT0_:
+  |   39|  6.11k|auto for_each_reference(const Ast& ast, NodeId node, OnCell& on_cell, OnRange& on_range) -> void {
+  |   40|  6.11k|  const auto& current = ast.node(node);
+  |   41|  6.11k|  if (const auto* cell = std::get_if<CellReference>(&current)) {
+  |   42|      2|    on_cell(cell->ref);
+  |   43|  6.11k|  } else if (const auto* range = std::get_if<RangeReference>(&current)) {
+  |   44|    171|    on_range(normalized(range->first, range->last));
+  |   45|  5.94k|  } else if (const auto* negate = std::get_if<Negate>(&current)) {
+  |   46|  1.81k|    for_each_reference(ast, negate->operand, on_cell, on_range);
+  |   47|  4.12k|  } else if (const auto* plus = std::get_if<UnaryPlus>(&current)) {
+  |   48|      0|    for_each_reference(ast, plus->operand, on_cell, on_range);
+  |   49|  4.12k|  } else if (const auto* binary = std::get_if<Binary>(&current)) {
+  |   50|  1.64k|    for_each_reference(ast, binary->lhs, on_cell, on_range);
+  |   51|  1.64k|    for_each_reference(ast, binary->rhs, on_cell, on_range);
+  |   52|  2.48k|  } else if (const auto* call = std::get_if<Call>(&current)) {
+  |   53|    198|    for (const auto argument : call->arguments) {
+  |   54|    198|      for_each_reference(ast, argument, on_cell, on_range);
+  |   55|    198|    }
+  |   56|    185|  }
+  |   57|  6.11k|}
+  ------------------
+  | evaluate.cpp:_ZN5sheet6detail18for_each_referenceIZNKS_12_GLOBAL__N_19Evaluator5readyEmEUlNS_7CellRefEE_ZNKS3_5readyEmEUlRKNS0_9CellRangeEE_EEvRKNS_3AstENS_6NodeIdERT_RT0_:
+  |   39|  2.56k|auto for_each_reference(const Ast& ast, NodeId node, OnCell& on_cell, OnRange& on_range) -> void {
+  |   40|  2.56k|  const auto& current = ast.node(node);
+  |   41|  2.56k|  if (const auto* cell = std::get_if<CellReference>(&current)) {
+  |   42|      0|    on_cell(cell->ref);
+  |   43|  2.56k|  } else if (const auto* range = std::get_if<RangeReference>(&current)) {
+  |   44|      2|    on_range(normalized(range->first, range->last));
+  |   45|  2.56k|  } else if (const auto* negate = std::get_if<Negate>(&current)) {
+  |   46|  1.13k|    for_each_reference(ast, negate->operand, on_cell, on_range);
+  |   47|  1.43k|  } else if (const auto* plus = std::get_if<UnaryPlus>(&current)) {
+  |   48|      0|    for_each_reference(ast, plus->operand, on_cell, on_range);
+  |   49|  1.43k|  } else if (const auto* binary = std::get_if<Binary>(&current)) {
+  |   50|    507|    for_each_reference(ast, binary->lhs, on_cell, on_range);
+  |   51|    507|    for_each_reference(ast, binary->rhs, on_cell, on_range);
+  |   52|    923|  } else if (const auto* call = std::get_if<Call>(&current)) {
+  |   53|      2|    for (const auto argument : call->arguments) {
+  |   54|      2|      for_each_reference(ast, argument, on_cell, on_range);
+  |   55|      2|    }
+  |   56|      2|  }
+  |   57|  2.56k|}
+  ------------------
+   58|       |
+   59|       |// Stage Resolve: unique definitions, defined references, known functions.
+   60|       |[[nodiscard]] auto resolve(const Ast& ast) -> std::expected<CellIndex, Diagnostic>;
+   61|       |
+   62|       |// Stage Dependencies: rejects cycles; returns definition indices in an order
+   63|       |// where every cell comes after the cells it reads.
+   64|       |[[nodiscard]] auto order_cells(const Ast& ast, const CellIndex& index)
+   65|       |    -> std::expected<std::vector<std::size_t>, Diagnostic>;
+   66|       |
+   67|       |// Stage Types: static types of every expression.
+   68|       |[[nodiscard]] auto check_types(const Ast& ast, const CellIndex& index,
+   69|       |                               std::span<const std::size_t> order)
+   70|       |    -> std::expected<void, Diagnostic>;
+   71|       |
+   72|       |}  // namespace sheet::detail
+
+/home/dva11/Documents/se-random-testing-template/sheet/src/evaluate.cpp:
+    1|       |// sheet::evaluate: computes every cell of a checked sheet.
+    2|       |//
+    3|       |// Cells are taken from a worklist seeded with check()'s evaluation order. A
+    4|       |// cell whose inputs are not ready yet goes to the back of the list; with a
+    5|       |// correct order that never happens, but it keeps evaluation independent of
+    6|       |// how the order was produced.
+    7|       |//
+    8|       |// Spreadsheet errors (#DIV/0, #NUM, ...) are values: an operation on an error
+    9|       |// produces that error, so errors propagate to every dependent cell.
+   10|       |
+   11|       |#include <algorithm>
+   12|       |#include <cmath>
+   13|       |#include <compare>
+   14|       |#include <cstddef>
+   15|       |#include <deque>
+   16|       |#include <format>
+   17|       |#include <limits>
+   18|       |#include <optional>
+   19|       |#include <string>
+   20|       |#include <string_view>
+   21|       |#include <utility>
+   22|       |#include <variant>
+   23|       |#include <vector>
+   24|       |
+   25|       |#include "analysis.hpp"
+   26|       |#include "functions.hpp"
+   27|       |#include "invariant.hpp"
+   28|       |#include "sheet/sheet.hpp"
+   29|       |
+   30|       |namespace sheet {
+   31|       |namespace {
+   32|       |
+   33|       |using detail::Function;
+   34|       |using detail::invariant;
+   35|       |
+   36|       |inline constexpr int max_round_digits = 15;
+   37|       |
+   38|  2.14k|[[nodiscard]] auto error_of(const Value& value) -> std::optional<ErrorValue> {
+   39|  2.14k|  if (const auto* error = std::get_if<ErrorValue>(&value)) {
+   40|      2|    return *error;
+   41|      2|  }
+   42|  2.14k|  return std::nullopt;
+   43|  2.14k|}
+   44|       |
+   45|    109|[[nodiscard]] auto number_or_error(double number) -> Value {
+   46|    109|  if (!std::isfinite(number)) {
+   47|      0|    return ErrorValue{ErrorKind::Num};
+   48|      0|  }
+   49|    109|  return number;
+   50|    109|}
+   51|       |
+   52|       |// The text a value contributes to & and CONCAT. Not used for errors.
+   53|    782|[[nodiscard]] auto text_of(const Value& value) -> std::string {
+   54|    782|  if (const auto* text = std::get_if<std::string>(&value)) {
+   55|     59|    return *text;
+   56|     59|  }
+   57|    723|  if (const auto* flag = std::get_if<bool>(&value)) {
+   58|      3|    return *flag ? "TRUE" : "FALSE";
+   59|      3|  }
+   60|    720|  return std::format("{}", std::get<double>(value));
+   61|    723|}
+   62|       |
+   63|       |class Evaluator {
+   64|       |public:
+   65|       |  explicit Evaluator(const CheckedSheet& sheet)
+   66|    105|      : sheet_{&sheet}, ast_{&sheet.ast()}, values_(sheet.ast().cells().size()) {}
+   67|       |
+   68|    105|  auto run() -> Values {
+   69|    105|    const auto& order = sheet_->evaluation_order();
+   70|    105|    std::deque<std::size_t> pending{order.begin(), order.end()};
+   71|    521|    while (!pending.empty()) {
+   72|    416|      const auto definition = pending.front();
+   73|    416|      pending.pop_front();
+   74|    416|      if (!ready(definition)) {
+   75|      0|        pending.push_back(definition);
+   76|      0|        continue;
+   77|      0|      }
+   78|    416|      values_[definition] = evaluate(ast_->cells()[definition].expression);
+   79|    416|    }
+   80|       |
+   81|    105|    std::map<CellRef, Value> results;
+   82|    105|    const auto cells = ast_->cells();
+   83|    521|    for (std::size_t i = 0; i < cells.size(); ++i) {
+   84|    416|      results.emplace(cells[i].target, detail::required(std::move(values_[i]), "cell left unevaluated"));
+   85|    416|    }
+   86|    105|    return Values{std::move(results)};
+   87|    105|  }
+   88|       |
+   89|       |private:
+   90|       |  // True when every cell that `definition` reads has a value.
+   91|    416|  [[nodiscard]] auto ready(std::size_t definition) const -> bool {
+   92|    416|    bool all_ready = true;
+   93|    416|    auto on_cell = [&](CellRef ref) { all_ready = all_ready && has_value(ref); };
+   94|    416|    auto on_range = [&](const detail::CellRange& range) {
+   95|      2|      for (const auto covered : detail::covered_definitions(*ast_, range)) {
+   96|      1|        all_ready = all_ready && values_[covered].has_value();
+   97|      1|      }
+   98|      2|    };
+   99|    416|    detail::for_each_reference(*ast_, ast_->cells()[definition].expression, on_cell, on_range);
+  100|    416|    return all_ready;
+  101|    416|  }
+  102|       |
+  103|      0|  [[nodiscard]] auto has_value(CellRef ref) const -> bool {
+  104|      0|    const auto definition = sheet_->definition_of(ref);
+  105|      0|    return definition && values_[*definition].has_value();
+  106|      0|  }
+  107|       |
+  108|      1|  [[nodiscard]] auto read(std::size_t definition) const -> const Value& {
+  109|      1|    return detail::required(values_[definition], "cell read before it was evaluated");
+  110|      1|  }
+  111|       |
+  112|      0|  [[nodiscard]] auto read(CellRef ref) const -> const Value& {
+  113|      0|    return read(detail::required(sheet_->definition_of(ref),
+  114|      0|                                 "reference to an undefined cell after resolution"));
+  115|      0|  }
+  116|       |
+  117|  1.38k|  [[nodiscard]] static auto number(const Value& value) -> double {
+  118|  1.38k|    const auto* result = std::get_if<double>(&value);
+  119|  1.38k|    invariant(result != nullptr, "type checker guaranteed a number");
+  120|  1.38k|    return *result;
+  121|  1.38k|  }
+  122|       |
+  123|      2|  [[nodiscard]] auto range_of(NodeId node) const -> const RangeReference* {
+  124|      2|    return std::get_if<RangeReference>(&ast_->node(node));
+  125|      2|  }
+  126|       |
+  127|      2|  [[nodiscard]] auto covered(const RangeReference& range) const -> std::vector<std::size_t> {
+  128|      2|    return detail::covered_definitions(*ast_, detail::normalized(range.first, range.last));
+  129|      2|  }
+  130|       |
+  131|  2.55k|  auto evaluate(NodeId node) -> Value {
+  132|  2.55k|    const auto& current = ast_->node(node);
+  133|  2.55k|    if (const auto* literal = std::get_if<NumberLiteral>(&current)) {
+  134|    911|      return literal->value;
+  135|    911|    }
+  136|  1.64k|    if (const auto* literal = std::get_if<StringLiteral>(&current)) {
+  137|      5|      return literal->value;
+  138|      5|    }
+  139|  1.64k|    if (const auto* literal = std::get_if<BoolLiteral>(&current)) {
+  140|      4|      return literal->value;
+  141|      4|    }
+  142|  1.63k|    if (const auto* cell = std::get_if<CellReference>(&current)) {
+  143|      0|      return read(cell->ref);
+  144|      0|    }
+  145|  1.63k|    if (const auto* negate = std::get_if<Negate>(&current)) {
+  146|  1.13k|      const auto operand = evaluate(negate->operand);
+  147|  1.13k|      if (const auto error = error_of(operand)) {
+  148|      0|        return *error;
+  149|      0|      }
+  150|  1.13k|      return -number(operand);
+  151|  1.13k|    }
+  152|    509|    if (const auto* plus = std::get_if<UnaryPlus>(&current)) {
+  153|      0|      return evaluate(plus->operand);
+  154|      0|    }
+  155|    509|    if (const auto* binary = std::get_if<Binary>(&current)) {
+  156|    507|      return evaluate_binary(*binary);
+  157|    507|    }
+  158|      2|    if (const auto* call = std::get_if<Call>(&current)) {
+  159|      2|      return evaluate_call(*call);
+  160|      2|    }
+  161|      0|    invariant(false, "range outside a function argument");
+  162|      0|    return ErrorValue{ErrorKind::Value};
+  163|      2|  }
+  164|       |
+  165|    507|  auto evaluate_binary(const Binary& binary) -> Value {
+  166|    507|    const auto lhs = evaluate(binary.lhs);
+  167|    507|    if (const auto error = error_of(lhs)) {
+  168|      1|      return *error;
+  169|      1|    }
+  170|    506|    const auto rhs = evaluate(binary.rhs);
+  171|    506|    if (const auto error = error_of(rhs)) {
+  172|      1|      return *error;
+  173|      1|    }
+  174|       |
+  175|    505|    switch (binary.op) {
+  176|      2|      case BinaryOp::Add: return number_or_error(number(lhs) + number(rhs));
+  177|     66|      case BinaryOp::Sub: return number_or_error(number(lhs) - number(rhs));
+  178|      2|      case BinaryOp::Mul: return number_or_error(number(lhs) * number(rhs));
+  179|     40|      case BinaryOp::Div:
+  180|     40|        if (number(rhs) == 0.0) {
+  181|      1|          return ErrorValue{ErrorKind::DivZero};
+  182|      1|        }
+  183|     39|        return number_or_error(number(lhs) / number(rhs));
+  184|    391|      case BinaryOp::Concat: return text_of(lhs) + text_of(rhs);
+  185|      0|      case BinaryOp::Eq: return lhs == rhs;
+  186|      0|      case BinaryOp::Ne: return lhs != rhs;
+  187|      1|      case BinaryOp::Lt: return compare(lhs, rhs) < 0;
+  188|      2|      case BinaryOp::Gt: return compare(lhs, rhs) > 0;
+  189|      0|      case BinaryOp::Le: return compare(lhs, rhs) <= 0;
+  190|      1|      case BinaryOp::Ge: return compare(lhs, rhs) >= 0;
+  191|    505|    }
+  192|      0|    invariant(false, "unhandled operator");
+  193|      0|    return ErrorValue{ErrorKind::Value};
+  194|    505|  }
+  195|       |
+  196|       |  // The type checker guarantees two numbers or two strings.
+  197|      4|  [[nodiscard]] static auto compare(const Value& lhs, const Value& rhs) -> std::partial_ordering {
+  198|      4|    const auto* left_number = std::get_if<double>(&lhs);
+  199|      4|    const auto* right_number = std::get_if<double>(&rhs);
+  200|      4|    if (left_number != nullptr && right_number != nullptr) {
+  201|      4|      return *left_number <=> *right_number;
+  202|      4|    }
+  203|      0|    const auto* left_text = std::get_if<std::string>(&lhs);
+  204|      0|    const auto* right_text = std::get_if<std::string>(&rhs);
+  205|      0|    invariant(left_text != nullptr && right_text != nullptr,
+  206|      0|              "type checker guaranteed two numbers or two strings");
+  207|      0|    return *left_text <=> *right_text;
+  208|      4|  }
+  209|       |
+  210|       |  // The numbers in the arguments of SUM, MIN, MAX and AVERAGE, or the first
+  211|       |  // error among them.
+  212|      0|  auto collect_numbers(const Call& call) -> std::variant<std::vector<double>, ErrorValue> {
+  213|      0|    std::vector<double> numbers;
+  214|      0|    for (const auto argument : call.arguments) {
+  215|      0|      if (const auto* range = range_of(argument)) {
+  216|      0|        for (const auto definition : covered(*range)) {
+  217|      0|          const auto& value = read(definition);
+  218|      0|          if (const auto error = error_of(value)) {
+  219|      0|            return *error;
+  220|      0|          }
+  221|      0|          numbers.push_back(number(value));
+  222|      0|        }
+  223|      0|        continue;
+  224|      0|      }
+  225|      0|      const auto value = evaluate(argument);
+  226|      0|      if (const auto error = error_of(value)) {
+  227|      0|        return *error;
+  228|      0|      }
+  229|      0|      numbers.push_back(number(value));
+  230|      0|    }
+  231|      0|    return numbers;
+  232|      0|  }
+  233|       |
+  234|      2|  auto count(const Call& call) -> Value {
+  235|      2|    double count = 0;
+  236|      2|    const auto add = [&](const Value& value) {
+  237|      1|      if (std::holds_alternative<double>(value)) {
+  238|      1|        ++count;
+  239|      1|      }
+  240|      1|    };
+  241|      2|    for (const auto argument : call.arguments) {
+  242|      2|      if (const auto* range = range_of(argument)) {
+  243|      2|        for (const auto definition : covered(*range)) {
+  244|      1|          add(read(definition));
+  245|      1|        }
+  246|      2|      } else {
+  247|      0|        add(evaluate(argument));
+  248|      0|      }
+  249|      2|    }
+  250|      2|    return count;
+  251|      2|  }
+  252|       |
+  253|       |  // Text that is already stored (string literals in the Ast, string values
+  254|       |  // of cells) is viewed in place. Other text is converted into `owned`, a
+  255|       |  // deque, so earlier strings never move while pieces refer to them.
+  256|      0|  auto concat(const Call& call) -> Value {
+  257|      0|    std::vector<std::string_view> pieces;
+  258|      0|    std::deque<std::string> owned;
+  259|      0|    for (const auto argument : call.arguments) {
+  260|      0|      if (const auto* literal = std::get_if<StringLiteral>(&ast_->node(argument))) {
+  261|      0|        pieces.emplace_back(literal->value);
+  262|      0|      } else if (const auto* range = range_of(argument)) {
+  263|      0|        for (const auto definition : covered(*range)) {
+  264|      0|          const auto& value = read(definition);
+  265|      0|          if (const auto error = error_of(value)) {
+  266|      0|            return *error;
+  267|      0|          }
+  268|      0|          if (const auto* text = std::get_if<std::string>(&value)) {
+  269|      0|            pieces.emplace_back(*text);
+  270|      0|          } else {
+  271|      0|            pieces.emplace_back(text_of(value));
+  272|      0|          }
+  273|      0|        }
+  274|      0|      } else {
+  275|      0|        const auto value = evaluate(argument);
+  276|      0|        if (const auto error = error_of(value)) {
+  277|      0|          return *error;
+  278|      0|        }
+  279|      0|        pieces.emplace_back(owned.emplace_back(text_of(value)));
+  280|      0|      }
+  281|      0|    }
+  282|       |
+  283|      0|    std::size_t length = 0;
+  284|      0|    for (const auto piece : pieces) {
+  285|      0|      length += piece.size();
+  286|      0|    }
+  287|      0|    std::string result;
+  288|      0|    result.reserve(length);
+  289|      0|    for (const auto piece : pieces) {
+  290|      0|      result.append(piece);
+  291|      0|    }
+  292|      0|    return result;
+  293|      0|  }
+  294|       |
+  295|      0|  auto round(const Call& call) -> Value {
+  296|      0|    const auto value = evaluate(call.arguments[0]);
+  297|      0|    if (const auto error = error_of(value)) {
+  298|      0|      return *error;
+  299|      0|    }
+  300|      0|    const auto digits_value = evaluate(call.arguments[1]);
+  301|      0|    if (const auto error = error_of(digits_value)) {
+  302|      0|      return *error;
+  303|      0|    }
+  304|      0|    const double digits = number(digits_value);
+  305|      0|    if (digits != std::trunc(digits) || std::abs(digits) > max_round_digits) {
+  306|      0|      return ErrorValue{ErrorKind::Num};
+  307|      0|    }
+  308|      0|    const double scale = std::pow(10.0, digits);
+  309|      0|    return number_or_error(std::round(number(value) * scale) / scale);
+  310|      0|  }
+  311|       |
+  312|      2|  auto evaluate_call(const Call& call) -> Value {
+  313|      2|    const auto spec =
+  314|      2|        detail::required(detail::find_function(call.name), "unknown function after resolution");
+  315|       |
+  316|      2|    switch (spec.id) {
+  317|      0|      case Function::Sum:
+  318|      0|      case Function::Min:
+  319|      0|      case Function::Max:
+  320|      0|      case Function::Average: {
+  321|      0|        auto collected = collect_numbers(call);
+  322|      0|        if (const auto* error = std::get_if<ErrorValue>(&collected)) {
+  323|      0|          return *error;
+  324|      0|        }
+  325|      0|        const auto& numbers = std::get<std::vector<double>>(collected);
+  326|      0|        if (spec.id == Function::Min || spec.id == Function::Max) {
+  327|      0|          if (numbers.empty()) {
+  328|      0|            return 0.0;  // as in common spreadsheet applications
+  329|      0|          }
+  330|      0|          return spec.id == Function::Min ? std::ranges::min(numbers) : std::ranges::max(numbers);
+  331|      0|        }
+  332|      0|        double sum = 0.0;
+  333|      0|        for (const auto n : numbers) {
+  334|      0|          sum += n;
+  335|      0|        }
+  336|      0|        if (spec.id == Function::Sum) {
+  337|      0|          return number_or_error(sum);
+  338|      0|        }
+  339|      0|        if (numbers.empty()) {
+  340|      0|          return ErrorValue{ErrorKind::DivZero};
+  341|      0|        }
+  342|      0|        return number_or_error(sum / static_cast<double>(numbers.size()));
+  343|      0|      }
+  344|      2|      case Function::Count: return count(call);
+  345|      0|      case Function::If: {
+  346|      0|        const auto condition = evaluate(call.arguments[0]);
+  347|      0|        if (const auto error = error_of(condition)) {
+  348|      0|          return *error;
+  349|      0|        }
+  350|      0|        const auto* flag = std::get_if<bool>(&condition);
+  351|      0|        invariant(flag != nullptr, "type checker guaranteed a boolean condition");
+  352|      0|        return evaluate(call.arguments[*flag ? 1 : 2]);
+  353|      0|      }
+  354|      0|      case Function::Concat: return concat(call);
+  355|      0|      case Function::Len: {
+  356|      0|        const auto text = evaluate(call.arguments[0]);
+  357|      0|        if (const auto error = error_of(text)) {
+  358|      0|          return *error;
+  359|      0|        }
+  360|      0|        const auto* string = std::get_if<std::string>(&text);
+  361|      0|        invariant(string != nullptr, "type checker guaranteed a string");
+  362|      0|        return static_cast<double>(string->size());
+  363|      0|      }
+  364|      0|      case Function::Round: return round(call);
+  365|      2|    }
+  366|      0|    invariant(false, "unhandled function");
+  367|      0|    return ErrorValue{ErrorKind::Value};
+  368|      2|  }
+  369|       |
+  370|       |  const CheckedSheet* sheet_;
+  371|       |  const Ast* ast_;
+  372|       |  std::vector<std::optional<Value>> values_;  // by definition index
+  373|       |};
+  374|       |
+  375|       |}  // namespace
+  376|       |
+  377|    105|Values::Values(std::map<CellRef, Value> values) : values_{std::move(values)} {}
+  378|       |
+  379|      0|auto Values::at(CellRef ref) const -> std::optional<Value> {
+  380|      0|  if (const auto found = values_.find(ref); found != values_.end()) {
+  381|      0|    return found->second;
+  382|      0|  }
+  383|      0|  return std::nullopt;
+  384|      0|}
+  385|       |
+  386|    105|auto evaluate(const CheckedSheet& sheet) -> std::expected<Values, Diagnostic> {
+  387|    105|  return Evaluator{sheet}.run();
+  388|    105|}
+  389|       |
+  390|       |}  // namespace sheet
+
+/home/dva11/Documents/se-random-testing-template/sheet/src/check.cpp:
+    1|       |// sheet::check: name resolution, dependency analysis and type checking.
+    2|       |
+    3|       |#include <utility>
+    4|       |
+    5|       |#include "analysis.hpp"
+    6|       |#include "sheet/sheet.hpp"
+    7|       |
+    8|       |namespace sheet {
+    9|       |
+   10|       |CheckedSheet::CheckedSheet(Ast ast, std::vector<std::size_t> evaluation_order)
+   11|    105|    : ast_{std::move(ast)}, evaluation_order_{std::move(evaluation_order)} {
+   12|    105|  const auto cells = ast_.cells();
+   13|    105|  definitions_.reserve(cells.size());
+   14|    521|  for (std::size_t i = 0; i < cells.size(); ++i) {
+   15|    416|    definitions_.emplace(cells[i].target, i);
+   16|    416|  }
+   17|    105|}
+   18|       |
+   19|      0|auto CheckedSheet::definition_of(CellRef ref) const -> std::optional<std::size_t> {
+   20|      0|  if (const auto found = definitions_.find(ref); found != definitions_.end()) {
+   21|      0|    return found->second;
+   22|      0|  }
+   23|      0|  return std::nullopt;
+   24|      0|}
+   25|       |
+   26|    439|auto check(Ast ast) -> std::expected<CheckedSheet, Diagnostic> {
+   27|    439|  auto index = detail::resolve(ast);
+   28|    439|  if (!index) {
+   29|    226|    return std::unexpected(std::move(index).error());
+   30|    226|  }
+   31|    213|  auto order = detail::order_cells(ast, *index);
+   32|    213|  if (!order) {
+   33|     33|    return std::unexpected(std::move(order).error());
+   34|     33|  }
+   35|    180|  if (auto typed = detail::check_types(ast, *index, *order); !typed) {
+   36|     75|    return std::unexpected(std::move(typed).error());
+   37|     75|  }
+   38|    105|  return CheckedSheet{std::move(ast), std::move(*order)};
+   39|    180|}
+   40|       |
+   41|       |}  // namespace sheet
+
+/home/dva11/Documents/se-random-testing-template/sheet/src/ast.cpp:
+    1|       |#include "sheet/ast.hpp"
+    2|       |
+    3|       |#include <limits>
+    4|       |#include <stdexcept>
+    5|       |#include <utility>
+    6|       |
+    7|       |namespace sheet {
+    8|       |
+    9|    757|auto to_string(BinaryOp op) -> std::string_view {
+   10|    757|  switch (op) {
+   11|     10|    case BinaryOp::Add: return "+";
+   12|    110|    case BinaryOp::Sub: return "-";
+   13|     49|    case BinaryOp::Mul: return "*";
+   14|     70|    case BinaryOp::Div: return "/";
+   15|    466|    case BinaryOp::Concat: return "&";
+   16|      4|    case BinaryOp::Eq: return "==";
+   17|      0|    case BinaryOp::Ne: return "<>";
+   18|      5|    case BinaryOp::Lt: return "<";
+   19|      5|    case BinaryOp::Gt: return ">";
+   20|     15|    case BinaryOp::Le: return "<=";
+   21|     23|    case BinaryOp::Ge: return ">=";
+   22|    757|  }
+   23|      0|  return "?";
+   24|    757|}
+   25|       |
+   26|    767|Ast::Ast(std::string source) : source_{std::make_unique<const std::string>(std::move(source))} {}
+   27|       |
+   28|  52.8k|auto Ast::add(Node node, SourceLocation location) -> NodeId {
+   29|  52.8k|  if (nodes_.size() >= std::numeric_limits<std::uint32_t>::max()) {
+   30|      0|    throw std::length_error{"too many AST nodes"};
+   31|      0|  }
+   32|  52.8k|  const NodeId id{static_cast<std::uint32_t>(nodes_.size())};
+   33|  52.8k|  nodes_.push_back(std::move(node));
+   34|  52.8k|  locations_.push_back(location);
+   35|  52.8k|  return id;
+   36|  52.8k|}
+   37|       |
+   38|  2.27k|auto Ast::add_cell(CellDefinition definition) -> void { cells_.push_back(definition); }
+   39|       |
+   40|  23.7k|auto Ast::node(NodeId id) const -> const Node& { return nodes_[id.value]; }
+   41|       |
+   42|    524|auto Ast::location(NodeId id) const -> SourceLocation { return locations_[id.value]; }
+   43|       |
+   44|       |}  // namespace sheet
+
+/home/dva11/Documents/se-random-testing-template/sheet/src/functions.hpp:
+    1|       |#pragma once
+    2|       |
+    3|       |// The built-in functions. Resolution checks names and arity against this
+    4|       |// table; the type checker and evaluator dispatch on Function.
+    5|       |
+    6|       |#include <algorithm>
+    7|       |#include <array>
+    8|       |#include <cstddef>
+    9|       |#include <cstdint>
+   10|       |#include <optional>
+   11|       |#include <string_view>
+   12|       |
+   13|       |namespace sheet::detail {
+   14|       |
+   15|       |enum class Function : std::uint8_t { Sum, Min, Max, Average, Count, If, Concat, Len, Round };
+   16|       |
+   17|       |struct FunctionSpec {
+   18|       |  Function id;
+   19|       |  std::string_view name;
+   20|       |  std::size_t min_arity;
+   21|       |  std::size_t max_arity;
+   22|       |  bool accepts_ranges;
+   23|       |};
+   24|       |
+   25|       |inline constexpr std::size_t max_arguments = 255;
+   26|       |
+   27|       |inline constexpr auto functions = std::array{
+   28|       |    FunctionSpec{Function::Sum, "SUM", 1, max_arguments, true},
+   29|       |    FunctionSpec{Function::Min, "MIN", 1, max_arguments, true},
+   30|       |    FunctionSpec{Function::Max, "MAX", 1, max_arguments, true},
+   31|       |    FunctionSpec{Function::Average, "AVERAGE", 1, max_arguments, true},
+   32|       |    FunctionSpec{Function::Count, "COUNT", 1, max_arguments, true},
+   33|       |    FunctionSpec{Function::If, "IF", 3, 3, false},
+   34|       |    FunctionSpec{Function::Concat, "CONCAT", 1, max_arguments, true},
+   35|       |    FunctionSpec{Function::Len, "LEN", 1, 1, false},
+   36|       |    FunctionSpec{Function::Round, "ROUND", 2, 2, false},
+   37|       |};
+   38|       |
+   39|    344|[[nodiscard]] constexpr auto find_function(std::string_view name) -> std::optional<FunctionSpec> {
+   40|    344|  const auto* found = std::ranges::find(functions, name, &FunctionSpec::name);
+   41|    344|  if (found == functions.end()) {
+   42|      1|    return std::nullopt;
+   43|      1|  }
+   44|    343|  return *found;
+   45|    344|}
+   46|       |
+   47|       |}  // namespace sheet::detail
+
+/home/dva11/Documents/se-random-testing-template/sheet/src/parser.cpp:
+    1|       |// Header check, lexing and recursive-descent parsing: sheet::parse.
+    2|       |
+    3|       |#include <algorithm>
+    4|       |#include <cerrno>
+    5|       |#include <charconv>  // defines __cpp_lib_to_chars when floating-point from_chars exists
+    6|       |#include <cstdlib>
+    7|       |#include <format>
+    8|       |#include <optional>
+    9|       |#include <span>
+   10|       |#include <string>
+   11|       |#include <utility>
+   12|       |#include <variant>
+   13|       |#include <vector>
+   14|       |
+   15|       |#include "lexer.hpp"
+   16|       |#include "sheet/sheet.hpp"
+   17|       |
+   18|       |namespace sheet {
+   19|       |namespace {
+   20|       |
+   21|       |using detail::Token;
+   22|       |using detail::TokenKind;
+   23|       |
+   24|       |// Deeper input is rejected rather than risking stack exhaustion, both while
+   25|       |// parsing (recursion depth) and in later stages, which walk the tree
+   26|       |// recursively (tree height; long chains such as 1+1+...+1 are deep trees
+   27|       |// even though the parser builds them with a loop).
+   28|       |inline constexpr std::size_t max_nesting_depth = 256;
+   29|       |inline constexpr std::uint32_t max_tree_height = 256;
+   30|       |
+   31|  3.71k|[[nodiscard]] auto parse_number(std::string_view text) -> std::optional<double> {
+   32|  3.71k|#if defined(__cpp_lib_to_chars)
+   33|  3.71k|  double value = 0.0;
+   34|  3.71k|  const auto [end, error] = std::from_chars(text.data(), text.data() + text.size(), value);
+   35|  3.71k|  if (error != std::errc{} || end != text.data() + text.size()) {
+   36|      1|    return std::nullopt;
+   37|      1|  }
+   38|  3.71k|  return value;
+   39|       |#else
+   40|       |  // Fallback for standard libraries without floating-point from_chars.
+   41|       |  const std::string copy{text};
+   42|       |  char* end = nullptr;
+   43|       |  errno = 0;
+   44|       |  const double value = std::strtod(copy.c_str(), &end);
+   45|       |  if (errno == ERANGE || end != copy.c_str() + copy.size()) {
+   46|       |    return std::nullopt;
+   47|       |  }
+   48|       |  return value;
+   49|       |#endif
+   50|  3.71k|}
+   51|       |
+   52|       |// Parses names such as "B12": uppercase column letters, then a row number
+   53|       |// without leading zeros. Returns nullopt for anything else or out of range.
+   54|  6.00k|[[nodiscard]] auto parse_cell_name(std::string_view text) -> std::optional<CellRef> {
+   55|  6.00k|  std::size_t letters = 0;
+   56|  21.9k|  while (letters < text.size() && text[letters] >= 'A' && text[letters] <= 'Z') {
+   57|  15.9k|    ++letters;
+   58|  15.9k|  }
+   59|  6.00k|  const auto digits = text.substr(letters);
+   60|  6.00k|  if (letters == 0 || digits.empty() || digits.front() == '0') {
+   61|     85|    return std::nullopt;
+   62|     85|  }
+   63|       |
+   64|       |  // Bijective base 26: A = 1 ... Z = 26, AA = 27; the stored index is 0-based.
+   65|  5.92k|  std::uint64_t column = 0;
+   66|  10.8k|  for (const char c : text.substr(0, letters)) {
+   67|  10.8k|    column = column * 26 + static_cast<std::uint64_t>(c - 'A' + 1);
+   68|  10.8k|  }
+   69|       |
+   70|  5.92k|  std::uint64_t row = 0;
+   71|  11.7k|  for (const char c : digits) {
+   72|  11.7k|    if (c < '0' || c > '9') {
+   73|      7|      return std::nullopt;
+   74|      7|    }
+   75|  11.7k|    row = row * 10 + static_cast<std::uint64_t>(c - '0');
+   76|  11.7k|    if (row > max_row_number) {
+   77|     58|      return std::nullopt;
+   78|     58|    }
+   79|  11.7k|  }
+   80|  5.85k|  return CellRef{Column{static_cast<std::uint32_t>(column - 1)},
+   81|  5.85k|                 Row{static_cast<std::uint32_t>(row)}};
+   82|  5.92k|}
+   83|       |
+   84|       |class DepthGuard {
+   85|       |public:
+   86|  47.2k|  explicit DepthGuard(std::size_t& depth) noexcept : depth_{depth} { ++depth_; }
+   87|  47.2k|  ~DepthGuard() { --depth_; }
+   88|       |  DepthGuard(const DepthGuard&) = delete;
+   89|       |  auto operator=(const DepthGuard&) -> DepthGuard& = delete;
+   90|       |  DepthGuard(DepthGuard&&) = delete;
+   91|       |  auto operator=(DepthGuard&&) -> DepthGuard& = delete;
+   92|       |
+   93|       |private:
+   94|       |  std::size_t& depth_;
+   95|       |};
+   96|       |
+   97|       |class Parser {
+   98|       |public:
+   99|    704|  Parser(std::span<const Token> tokens, Ast& ast) noexcept : tokens_{tokens}, ast_{&ast} {}
+  100|       |
+  101|    704|  auto parse_sheet() -> std::expected<void, Diagnostic> {
+  102|  2.97k|    while (true) {
+  103|  6.69k|      while (check(TokenKind::Newline)) {
+  104|  3.71k|        advance();
+  105|  3.71k|      }
+  106|  2.97k|      if (check(TokenKind::End)) {
+  107|    439|        return {};
+  108|    439|      }
+  109|  2.53k|      if (auto line = parse_definition(); !line) {
+  110|    265|        return line;
+  111|    265|      }
+  112|  2.53k|    }
+  113|    704|  }
+  114|       |
+  115|       |private:
+  116|       |  using NodeResult = std::expected<NodeId, Diagnostic>;
+  117|       |
+  118|   241k|  [[nodiscard]] auto current() const -> const Token& { return tokens_[position_]; }
+  119|  15.5k|  [[nodiscard]] auto peek_kind(std::size_t ahead) const -> TokenKind {
+  120|  15.5k|    const auto index = position_ + ahead;
+  121|  15.5k|    return index < tokens_.size() ? tokens_[index].kind : TokenKind::End;
+  122|  15.5k|  }
+  123|   118k|  [[nodiscard]] auto check(TokenKind kind) const -> bool { return current().kind == kind; }
+  124|       |
+  125|  75.0k|  auto advance() -> const Token& {
+  126|  75.0k|    const Token& token = current();
+  127|  75.0k|    if (token.kind != TokenKind::End) {
+  128|  75.0k|      ++position_;
+  129|  75.0k|    }
+  130|  75.0k|    return token;
+  131|  75.0k|  }
+  132|       |
+  133|    265|  [[nodiscard]] auto error(std::string message) const -> Diagnostic {
+  134|    265|    return Diagnostic{Stage::Parse, std::move(message), current().location};
+  135|    265|  }
+  136|       |
+  137|    111|  [[nodiscard]] auto unexpected_token(std::string_view expected) const -> Diagnostic {
+  138|    111|    return error(std::format("expected {}, found {}", expected, detail::to_string(current().kind)));
+  139|    111|  }
+  140|       |
+  141|  6.35k|  auto expect(TokenKind kind) -> std::expected<Token, Diagnostic> {
+  142|  6.35k|    if (!check(kind)) {
+  143|     36|      return std::unexpected(unexpected_token(detail::to_string(kind)));
+  144|     36|    }
+  145|  6.32k|    return advance();
+  146|  6.35k|  }
+  147|       |
+  148|  6.00k|  auto parse_cell(std::string_view role) -> std::expected<std::pair<CellRef, SourceLocation>, Diagnostic> {
+  149|  6.00k|    if (!check(TokenKind::Identifier)) {
+  150|      3|      return std::unexpected(unexpected_token(role));
+  151|      3|    }
+  152|  6.00k|    const Token& token = current();
+  153|  6.00k|    const auto ref = parse_cell_name(token.text);
+  154|  6.00k|    if (!ref) {
+  155|    150|      return std::unexpected(error(std::format("invalid cell reference '{}'", token.text)));
+  156|    150|    }
+  157|  5.85k|    advance();
+  158|  5.85k|    return std::pair{*ref, token.location};
+  159|  6.00k|  }
+  160|       |
+  161|  2.53k|  auto parse_definition() -> std::expected<void, Diagnostic> {
+  162|  2.53k|    auto target = parse_cell("a cell name");
+  163|  2.53k|    if (!target) {
+  164|     46|      return std::unexpected(std::move(target).error());
+  165|     46|    }
+  166|  2.49k|    if (auto assign = expect(TokenKind::Assign); !assign) {
+  167|      6|      return std::unexpected(std::move(assign).error());
+  168|      6|    }
+  169|  2.48k|    auto expression = parse_expression();
+  170|  2.48k|    if (!expression) {
+  171|    173|      return std::unexpected(std::move(expression).error());
+  172|    173|    }
+  173|  2.31k|    if (!check(TokenKind::Newline) && !check(TokenKind::End)) {
+  174|     40|      return std::unexpected(unexpected_token("end of line"));
+  175|     40|    }
+  176|  2.27k|    ast_->add_cell(CellDefinition{target->first, *expression, target->second});
+  177|  2.27k|    return {};
+  178|  2.31k|  }
+  179|       |
+  180|  6.82k|  auto parse_expression() -> NodeResult {
+  181|  6.82k|    const DepthGuard guard{depth_};
+  182|  6.82k|    if (depth_ > max_nesting_depth) {
+  183|      1|      return std::unexpected(error("expression is nested too deeply"));
+  184|      1|    }
+  185|  6.82k|    auto lhs = parse_additive();
+  186|  6.82k|    if (!lhs) {
+  187|  1.82k|      return lhs;
+  188|  1.82k|    }
+  189|  4.99k|    const auto op = comparison_op(current().kind);
+  190|  4.99k|    if (!op) {
+  191|  3.02k|      return lhs;
+  192|  3.02k|    }
+  193|  1.97k|    const auto location = advance().location;
+  194|  1.97k|    auto rhs = parse_additive();
+  195|  1.97k|    if (!rhs) {
+  196|    167|      return rhs;
+  197|    167|    }
+  198|  1.80k|    return make(Binary{*op, *lhs, *rhs}, location);
+  199|  1.97k|  }
+  200|       |
+  201|  8.80k|  auto parse_additive() -> NodeResult {
+  202|  8.80k|    auto lhs = parse_term();
+  203|  14.4k|    while (lhs) {
+  204|  12.6k|      const auto op = additive_op(current().kind);
+  205|  12.6k|      if (!op) {
+  206|  6.80k|        break;
+  207|  6.80k|      }
+  208|  5.86k|      const auto location = advance().location;
+  209|  5.86k|      auto rhs = parse_term();
+  210|  5.86k|      if (!rhs) {
+  211|    255|        return rhs;
+  212|    255|      }
+  213|  5.61k|      lhs = make(Binary{*op, *lhs, *rhs}, location);
+  214|  5.61k|    }
+  215|  8.54k|    return lhs;
+  216|  8.80k|  }
+  217|       |
+  218|  14.6k|  auto parse_term() -> NodeResult {
+  219|  14.6k|    auto lhs = parse_unary();
+  220|  23.5k|    while (lhs && (check(TokenKind::Star) || check(TokenKind::Slash))) {
+  221|  9.05k|      const auto op = check(TokenKind::Star) ? BinaryOp::Mul : BinaryOp::Div;
+  222|  9.05k|      const auto location = advance().location;
+  223|  9.05k|      auto rhs = parse_unary();
+  224|  9.05k|      if (!rhs) {
+  225|    189|        return rhs;
+  226|    189|      }
+  227|  8.86k|      lhs = make(Binary{op, *lhs, *rhs}, location);
+  228|  8.86k|    }
+  229|  14.4k|    return lhs;
+  230|  14.6k|  }
+  231|       |
+  232|  40.4k|  auto parse_unary() -> NodeResult {
+  233|  40.4k|    const DepthGuard guard{depth_};
+  234|  40.4k|    if (depth_ > max_nesting_depth) {
+  235|      2|      return std::unexpected(error("expression is nested too deeply"));
+  236|      2|    }
+  237|  40.4k|    if (!check(TokenKind::Minus)) {
+  238|  23.7k|      return parse_primary();
+  239|  23.7k|    }
+  240|  16.7k|    const auto location = advance().location;
+  241|  16.7k|    auto operand = parse_unary();
+  242|  16.7k|    if (!operand) {
+  243|    935|      return operand;
+  244|    935|    }
+  245|  15.8k|    return make(Negate{*operand}, location);
+  246|  16.7k|  }
+  247|       |
+  248|  23.7k|  auto parse_primary() -> NodeResult {
+  249|  23.7k|    const Token& token = current();
+  250|  23.7k|    switch (token.kind) {
+  251|  3.71k|      case TokenKind::Number: {
+  252|  3.71k|        const auto value = parse_number(token.text);
+  253|  3.71k|        if (!value) {
+  254|      1|          return std::unexpected(error(std::format("invalid number '{}'", token.text)));
+  255|      1|        }
+  256|  3.71k|        advance();
+  257|  3.71k|        return make(NumberLiteral{*value}, token.location);
+  258|  3.71k|      }
+  259|  2.60k|      case TokenKind::String:
+  260|  2.60k|        advance();
+  261|  2.60k|        return make(StringLiteral{detail::decode_string(token.text)}, token.location);
+  262|      0|      case TokenKind::Plus: {
+  263|      0|        auto operand = parse_primary();
+  264|      0|        if (!operand) {
+  265|      0|          return operand;
+  266|      0|        }
+  267|      0|        return make(UnaryPlus{*operand}, token.location);
+  268|      0|      }
+  269|  3.34k|      case TokenKind::LParen: {
+  270|  3.34k|        advance();
+  271|  3.34k|        auto inner = parse_expression();
+  272|  3.34k|        if (!inner) {
+  273|  1.61k|          return inner;
+  274|  1.61k|        }
+  275|  1.73k|        if (auto close = expect(TokenKind::RParen); !close) {
+  276|     15|          return std::unexpected(std::move(close).error());
+  277|     15|        }
+  278|  1.71k|        return inner;
+  279|  1.73k|      }
+  280|  14.0k|      case TokenKind::Identifier:
+  281|  14.0k|        if (peek_kind(1) == TokenKind::LParen) {
+  282|  2.34k|          return parse_call();
+  283|  2.34k|        }
+  284|  11.6k|        if (token.text == "TRUE" || token.text == "FALSE") {
+  285|  9.80k|          advance();
+  286|  9.80k|          return make(BoolLiteral{token.text == "TRUE"}, token.location);
+  287|  9.80k|        }
+  288|  1.87k|        return parse_cell_reference();
+  289|     32|      default:
+  290|     32|        return std::unexpected(unexpected_token("a value"));
+  291|  23.7k|    }
+  292|  23.7k|  }
+  293|       |
+  294|  1.87k|  auto parse_cell_reference() -> NodeResult {
+  295|  1.87k|    auto cell = parse_cell("a value");
+  296|  1.87k|    if (!cell) {
+  297|    100|      return std::unexpected(std::move(cell).error());
+  298|    100|    }
+  299|  1.77k|    return make(CellReference{cell->first}, cell->second);
+  300|  1.87k|  }
+  301|       |
+  302|  2.34k|  auto parse_call() -> NodeResult {
+  303|  2.34k|    const Token& name = advance();
+  304|  2.34k|    advance();  // '('
+  305|  2.34k|    Call call{.name = name.text, .arguments = {}};
+  306|  2.34k|    if (!check(TokenKind::RParen)) {
+  307|  1.79k|      while (true) {
+  308|  1.79k|        auto argument = parse_argument();
+  309|  1.79k|        if (!argument) {
+  310|    211|          return argument;
+  311|    211|        }
+  312|  1.58k|        call.arguments.push_back(*argument);
+  313|  1.58k|        if (!check(TokenKind::Comma)) {
+  314|    973|          break;
+  315|    973|        }
+  316|    607|        advance();
+  317|    607|      }
+  318|  1.18k|    }
+  319|  2.13k|    if (auto close = expect(TokenKind::RParen); !close) {
+  320|     15|      return std::unexpected(std::move(close).error());
+  321|     15|    }
+  322|  2.12k|    return make(std::move(call), name.location);
+  323|  2.13k|  }
+  324|       |
+  325|       |  // A range (B1:B9) is only allowed as a function argument.
+  326|  1.79k|  auto parse_argument() -> NodeResult {
+  327|  1.79k|    if (check(TokenKind::Identifier) && peek_kind(1) == TokenKind::Colon) {
+  328|    800|      auto first = parse_cell("a cell name");
+  329|    800|      if (!first) {
+  330|      1|        return std::unexpected(std::move(first).error());
+  331|      1|      }
+  332|    799|      advance();  // ':'
+  333|    799|      auto last = parse_cell("a cell name");
+  334|    799|      if (!last) {
+  335|      6|        return std::unexpected(std::move(last).error());
+  336|      6|      }
+  337|    793|      return make(RangeReference{first->first, last->first}, first->second);
+  338|    799|    }
+  339|    991|    return parse_expression();
+  340|  1.79k|  }
+  341|       |
+  342|       |  // Adds a node to the Ast, rejecting trees that grow too tall.
+  343|  52.8k|  auto make(Node node, SourceLocation location) -> NodeResult {
+  344|  52.8k|    std::uint32_t children = 0;
+  345|  52.8k|    const auto child = [&](NodeId id) { children = std::max(children, heights_[id.value]); };
+  346|  52.8k|    if (const auto* negate = std::get_if<Negate>(&node)) {
+  347|  15.8k|      child(negate->operand);
+  348|  37.0k|    } else if (const auto* plus = std::get_if<UnaryPlus>(&node)) {
+  349|      0|      child(plus->operand);
+  350|  37.0k|    } else if (const auto* binary = std::get_if<Binary>(&node)) {
+  351|  16.2k|      child(binary->lhs);
+  352|  16.2k|      child(binary->rhs);
+  353|  20.8k|    } else if (const auto* call = std::get_if<Call>(&node)) {
+  354|  2.12k|      std::ranges::for_each(call->arguments, child);
+  355|  2.12k|    }
+  356|  52.8k|    const auto height = children + 1;
+  357|  52.8k|    if (height > max_tree_height) {
+  358|      0|      return std::unexpected(Diagnostic{Stage::Parse, "expression is nested too deeply", location});
+  359|      0|    }
+  360|  52.8k|    heights_.push_back(height);
+  361|  52.8k|    return ast_->add(std::move(node), location);
+  362|  52.8k|  }
+  363|       |
+  364|  4.99k|  [[nodiscard]] static auto comparison_op(TokenKind kind) -> std::optional<BinaryOp> {
+  365|  4.99k|    switch (kind) {
+  366|    302|      case TokenKind::EqEq: return BinaryOp::Eq;
+  367|    276|      case TokenKind::NotEq: return BinaryOp::Ne;
+  368|    296|      case TokenKind::Lt: return BinaryOp::Lt;
+  369|    276|      case TokenKind::Gt: return BinaryOp::Gt;
+  370|    308|      case TokenKind::Le: return BinaryOp::Le;
+  371|    518|      case TokenKind::Ge: return BinaryOp::Ge;
+  372|  3.02k|      default: return std::nullopt;
+  373|  4.99k|    }
+  374|  4.99k|  }
+  375|       |
+  376|  12.6k|  [[nodiscard]] static auto additive_op(TokenKind kind) -> std::optional<BinaryOp> {
+  377|  12.6k|    switch (kind) {
+  378|  1.58k|      case TokenKind::Plus: return BinaryOp::Add;
+  379|  2.05k|      case TokenKind::Minus: return BinaryOp::Sub;
+  380|  2.23k|      case TokenKind::Amp: return BinaryOp::Concat;
+  381|  6.80k|      default: return std::nullopt;
+  382|  12.6k|    }
+  383|  12.6k|  }
+  384|       |
+  385|       |  std::span<const Token> tokens_;
+  386|       |  std::size_t position_ = 0;
+  387|       |  std::size_t depth_ = 0;
+  388|       |  std::vector<std::uint32_t> heights_;  // by node id
+  389|       |  Ast* ast_;  // never null
+  390|       |};
+  391|       |
+  392|       |}  // namespace
+  393|       |
+  394|    767|auto parse(std::string_view source) -> std::expected<Ast, Diagnostic> {
+  395|    767|  Ast ast{std::string{source}};
+  396|       |  // Lex the Ast's own copy so token views stay valid inside the Ast.
+  397|    767|  const auto text = ast.source();
+  398|       |
+  399|    767|  auto body = detail::check_header(text);
+  400|    767|  if (!body) {
+  401|      5|    return std::unexpected(std::move(body).error());
+  402|      5|  }
+  403|    762|  auto tokens = detail::lex(text, *body);
+  404|    762|  if (!tokens) {
+  405|     58|    return std::unexpected(std::move(tokens).error());
+  406|     58|  }
+  407|    704|  if (auto parsed = Parser{*tokens, ast}.parse_sheet(); !parsed) {
+  408|    265|    return std::unexpected(std::move(parsed).error());
+  409|    265|  }
+  410|    439|  return ast;
+  411|    704|}
+  412|       |
+  413|       |}  // namespace sheet
+
+/home/dva11/Documents/se-random-testing-template/sheet/src/invariant.cpp:
+    1|       |#include "invariant.hpp"
+    2|       |
+    3|       |#include <cstdlib>
+    4|       |#include "sheet/print.hpp"
+    5|       |
+    6|       |namespace sheet::detail {
+    7|       |
+    8|      0|auto invariant_failure(std::string_view message, std::source_location where) -> void {
+    9|       |  sheet::println(stderr, "sheet: invariant violated at {}:{}: {}", where.file_name(), where.line(),
+   10|      0|               message);
+   11|      0|  std::abort();
+   12|      0|}
+   13|       |
+   14|       |}  // namespace sheet::detail
+
+/home/dva11/Documents/se-random-testing-template/sheet/src/lexer.cpp:
+    1|       |#include "lexer.hpp"
+    2|       |
+    3|       |#include <format>
+    4|       |#include <string>
+    5|       |#include <utility>
+    6|       |
+    7|       |namespace sheet::detail {
+    8|       |namespace {
+    9|       |
+   10|   198k|[[nodiscard]] constexpr auto is_digit(char c) noexcept -> bool { return c >= '0' && c <= '9'; }
+   11|       |
+   12|   291k|[[nodiscard]] constexpr auto is_alpha(char c) noexcept -> bool {
+   13|   291k|  return (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z');
+   14|   291k|}
+   15|       |
+   16|   174k|[[nodiscard]] constexpr auto is_identifier_char(char c) noexcept -> bool {
+   17|   174k|  return is_alpha(c) || is_digit(c) || c == '_';
+   18|   174k|}
+   19|       |
+   20|       |class Lexer {
+   21|       |public:
+   22|       |  Lexer(std::string_view source, std::size_t offset) noexcept
+   23|    762|      : source_{source}, position_{offset} {}
+   24|       |
+   25|    762|  auto run() -> std::expected<std::vector<Token>, Diagnostic> {
+   26|   197k|    while (!at_end()) {
+   27|   196k|      const char c = peek();
+   28|   196k|      if (c == ' ' || c == '\t' || c == '\r') {
+   29|  66.3k|        advance();
+   30|   130k|      } else if (c == '#') {
+   31|  1.78k|        skip_comment();
+   32|   128k|      } else if (c == '\n') {
+   33|  5.81k|        emit(TokenKind::Newline, 1);
+   34|   122k|      } else if (is_digit(c)) {
+   35|  5.72k|        lex_number();
+   36|   117k|      } else if (is_alpha(c)) {
+   37|  31.6k|        lex_identifier();
+   38|  85.3k|      } else if (c == '"') {
+   39|  4.18k|        if (auto status = lex_string(); !status) {
+   40|     18|          return std::unexpected(std::move(status).error());
+   41|     18|        }
+   42|  81.1k|      } else if (auto status = lex_punctuation(); !status) {
+   43|     40|        return std::unexpected(std::move(status).error());
+   44|     40|      }
+   45|   196k|    }
+   46|    704|    tokens_.push_back(Token{TokenKind::End, source_.substr(position_, 0), location_});
+   47|    704|    return std::move(tokens_);
+   48|    762|  }
+   49|       |
+   50|       |private:
+   51|   300k|  [[nodiscard]] auto at_end() const noexcept -> bool { return position_ >= source_.size(); }
+   52|   380k|  [[nodiscard]] auto peek() const -> char { return source_[position_]; }
+   53|  81.1k|  [[nodiscard]] auto peek_next() const -> char {
+   54|  81.1k|    return position_ + 1 < source_.size() ? source_[position_ + 1] : '\0';
+   55|  81.1k|  }
+   56|       |
+   57|   434k|  auto advance() -> void {
+   58|   434k|    if (source_[position_] == '\n') {
+   59|  5.81k|      ++location_.line;
+   60|  5.81k|      location_.column = 1;
+   61|   429k|    } else {
+   62|   429k|      ++location_.column;
+   63|   429k|    }
+   64|   434k|    ++position_;
+   65|   434k|  }
+   66|       |
+   67|   128k|  auto emit(TokenKind kind, std::size_t length) -> void {
+   68|   128k|    tokens_.push_back(Token{kind, source_.substr(position_, length), location_});
+   69|   395k|    for (std::size_t i = 0; i < length; ++i) {
+   70|   267k|      advance();
+   71|   267k|    }
+   72|   128k|  }
+   73|       |
+   74|     58|  [[nodiscard]] auto error(std::string message) const -> Diagnostic {
+   75|     58|    return Diagnostic{Stage::Lex, std::move(message), location_};
+   76|     58|  }
+   77|       |
+   78|  1.78k|  auto skip_comment() -> void {
+   79|   103k|    while (!at_end() && peek() != '\n') {
+   80|   101k|      advance();
+   81|   101k|    }
+   82|  1.78k|  }
+   83|       |
+   84|  5.72k|  auto lex_number() -> void {
+   85|  5.72k|    auto end = position_;
+   86|  7.75k|    const auto digits = [&] {
+   87|  22.7k|      while (end < source_.size() && is_digit(source_[end])) {
+   88|  15.0k|        ++end;
+   89|  15.0k|      }
+   90|  7.75k|    };
+   91|  5.72k|    digits();
+   92|  5.72k|    if (end + 1 < source_.size() && source_[end] == '.' && is_digit(source_[end + 1])) {
+   93|  1.95k|      ++end;
+   94|  1.95k|      digits();
+   95|  1.95k|    }
+   96|  5.72k|    if (end < source_.size() && (source_[end] == 'e' || source_[end] == 'E')) {
+   97|    287|      auto exponent = end + 1;
+   98|    287|      if (exponent < source_.size() && (source_[exponent] == '+' || source_[exponent] == '-')) {
+   99|     20|        ++exponent;
+  100|     20|      }
+  101|    287|      if (exponent < source_.size() && is_digit(source_[exponent])) {
+  102|     80|        end = exponent;
+  103|     80|        digits();
+  104|     80|      }
+  105|    287|    }
+  106|  5.72k|    emit(TokenKind::Number, end - position_);
+  107|  5.72k|  }
+  108|       |
+  109|  31.6k|  auto lex_identifier() -> void {
+  110|  31.6k|    auto end = position_;
+  111|   174k|    while (end < source_.size() && is_identifier_char(source_[end])) {
+  112|   142k|      ++end;
+  113|   142k|    }
+  114|  31.6k|    emit(TokenKind::Identifier, end - position_);
+  115|  31.6k|  }
+  116|       |
+  117|  4.18k|  auto lex_string() -> std::expected<void, Diagnostic> {
+  118|  4.18k|    auto end = position_ + 1;  // past the opening quote
+  119|  14.4k|    while (end < source_.size()) {
+  120|  14.4k|      const char c = source_[end];
+  121|  14.4k|      if (c == '"') {
+  122|  4.16k|        emit(TokenKind::String, end + 1 - position_);
+  123|  4.16k|        return {};
+  124|  4.16k|      }
+  125|  10.2k|      if (c == '\n') {
+  126|     13|        break;
+  127|     13|      }
+  128|  10.2k|      if (c == '\\') {
+  129|    646|        const char escaped = source_[end + 1];
+  130|    646|        if (escaped != '"' && escaped != '\\' && escaped != 'n' && escaped != 't') {
+  131|      2|          return std::unexpected(error(std::format("unknown escape '\\{}'", escaped)));
+  132|      2|        }
+  133|    644|        end += 2;
+  134|    644|        continue;
+  135|    646|      }
+  136|  9.57k|      ++end;
+  137|  9.57k|    }
+  138|     16|    return std::unexpected(error("unterminated string literal"));
+  139|  4.18k|  }
+  140|       |
+  141|  81.1k|  auto lex_punctuation() -> std::expected<void, Diagnostic> {
+  142|  81.1k|    const char c = peek();
+  143|  81.1k|    const char next = peek_next();
+  144|  81.1k|    switch (c) {
+  145|  1.36k|      case ':': emit(TokenKind::Colon, 1); return {};
+  146|  1.17k|      case ',': emit(TokenKind::Comma, 1); return {};
+  147|  9.69k|      case '(': emit(TokenKind::LParen, 1); return {};
+  148|  6.75k|      case ')': emit(TokenKind::RParen, 1); return {};
+  149|  3.09k|      case '+': emit(TokenKind::Plus, 1); return {};
+  150|  31.3k|      case '-': emit(TokenKind::Minus, 1); return {};
+  151|  8.35k|      case '*': emit(TokenKind::Star, 1); return {};
+  152|  7.80k|      case '/': emit(TokenKind::Slash, 1); return {};
+  153|  3.53k|      case '&': emit(TokenKind::Amp, 1); return {};
+  154|  4.70k|      case '=':
+  155|  4.70k|        next == '=' ? emit(TokenKind::EqEq, 2) : emit(TokenKind::Assign, 1);
+  156|  4.70k|        return {};
+  157|  1.83k|      case '<':
+  158|  1.83k|        if (next == '>') {
+  159|    521|          emit(TokenKind::NotEq, 2);
+  160|  1.31k|        } else {
+  161|  1.31k|          next == '=' ? emit(TokenKind::Le, 2) : emit(TokenKind::Lt, 1);
+  162|  1.31k|        }
+  163|  1.83k|        return {};
+  164|  1.51k|      case '>':
+  165|  1.51k|        next == '=' ? emit(TokenKind::Ge, 2) : emit(TokenKind::Gt, 1);
+  166|  1.51k|        return {};
+  167|     40|      default: break;
+  168|  81.1k|    }
+  169|     40|    const auto byte = static_cast<unsigned>(static_cast<unsigned char>(c));
+  170|     40|    return std::unexpected(error(std::format("unexpected character (byte 0x{:02x})", byte)));
+  171|  81.1k|  }
+  172|       |
+  173|       |  std::string_view source_;
+  174|       |  std::size_t position_;
+  175|       |  SourceLocation location_{.line = 2, .column = 1};
+  176|       |  std::vector<Token> tokens_;
+  177|       |};
+  178|       |
+  179|       |}  // namespace
+  180|       |
+  181|    147|auto to_string(TokenKind kind) -> std::string_view {
+  182|    147|  switch (kind) {
+  183|      4|    case TokenKind::Number: return "number";
+  184|      1|    case TokenKind::String: return "string";
+  185|     33|    case TokenKind::Identifier: return "name";
+  186|      3|    case TokenKind::Colon: return "':'";
+  187|      2|    case TokenKind::Comma: return "','";
+  188|      2|    case TokenKind::LParen: return "'('";
+  189|     40|    case TokenKind::RParen: return "')'";
+  190|      0|    case TokenKind::Plus: return "'+'";
+  191|      1|    case TokenKind::Minus: return "'-'";
+  192|      2|    case TokenKind::Star: return "'*'";
+  193|      6|    case TokenKind::Slash: return "'/'";
+  194|      0|    case TokenKind::Amp: return "'&'";
+  195|     16|    case TokenKind::Assign: return "'='";
+  196|      2|    case TokenKind::EqEq: return "'=='";
+  197|      1|    case TokenKind::NotEq: return "'<>'";
+  198|      0|    case TokenKind::Lt: return "'<'";
+  199|      3|    case TokenKind::Gt: return "'>'";
+  200|      0|    case TokenKind::Le: return "'<='";
+  201|      0|    case TokenKind::Ge: return "'>='";
+  202|     29|    case TokenKind::Newline: return "end of line";
+  203|      2|    case TokenKind::End: return "end of input";
+  204|    147|  }
+  205|      0|  return "token";
+  206|    147|}
+  207|       |
+  208|    767|auto check_header(std::string_view source) -> std::expected<std::size_t, Diagnostic> {
+  209|    767|  const auto newline = source.find('\n');
+  210|    767|  auto first_line = source.substr(0, newline);
+  211|    767|  if (first_line.ends_with('\r')) {
+  212|      1|    first_line.remove_suffix(1);
+  213|      1|  }
+  214|    767|  if (first_line != header_line) {
+  215|      5|    return std::unexpected(Diagnostic{
+  216|      5|        Stage::Header, std::format("expected '{}' on the first line", header_line), {}});
+  217|      5|  }
+  218|    762|  return newline == std::string_view::npos ? source.size() : newline + 1;
+  219|    767|}
+  220|       |
+  221|       |auto lex(std::string_view source, std::size_t offset)
+  222|    762|    -> std::expected<std::vector<Token>, Diagnostic> {
+  223|    762|  return Lexer{source, offset}.run();
+  224|    762|}
+  225|       |
+  226|  2.60k|auto decode_string(std::string_view quoted) -> std::string {
+  227|       |  // The lexer guarantees the quotes and that every backslash starts a
+  228|       |  // complete, known escape.
+  229|  2.60k|  const auto body = quoted.substr(1, quoted.size() - 2);
+  230|  2.60k|  std::string decoded;
+  231|  2.60k|  decoded.reserve(body.size());
+  232|  8.73k|  for (std::size_t i = 0; i < body.size(); ++i) {
+  233|  6.13k|    if (body[i] != '\\') {
+  234|  5.74k|      decoded.push_back(body[i]);
+  235|  5.74k|      continue;
+  236|  5.74k|    }
+  237|    386|    ++i;
+  238|    386|    switch (body[i]) {
+  239|     95|      case 'n': decoded.push_back('\n'); break;
+  240|      5|      case 't': decoded.push_back('\t'); break;
+  241|    286|      default: decoded.push_back(body[i]); break;
+  242|    386|    }
+  243|    386|  }
+  244|  2.60k|  return decoded;
+  245|  2.60k|}
+  246|       |
+  247|       |}  // namespace sheet::detail
+
+/home/dva11/Documents/se-random-testing-template/sheet/src/resolve.cpp:
+    1|       |// Stage Resolve: unique definitions, references to defined cells, and known
+    2|       |// functions called with a valid number of arguments.
+    3|       |
+    4|       |#include <cstdint>
+    5|       |#include <format>
+    6|       |#include <string>
+    7|       |#include <utility>
+    8|       |#include <variant>
+    9|       |#include <vector>
+   10|       |
+   11|       |#include "analysis.hpp"
+   12|       |#include "functions.hpp"
+   13|       |
+   14|       |namespace sheet::detail {
+   15|       |namespace {
+   16|       |
+   17|       |class Resolver {
+   18|       |public:
+   19|       |  explicit Resolver(const Ast& ast)
+   20|    439|      : ast_{&ast}, columns_in_use_(std::size_t{max_column_index} + 1, 0) {}
+   21|       |
+   22|    439|  auto run() -> std::expected<CellIndex, Diagnostic> {
+   23|    439|    const auto cells = ast_->cells();
+   24|    439|    index_.reserve(cells.size());
+   25|  2.28k|    for (std::size_t i = 0; i < cells.size(); ++i) {
+   26|  1.85k|      const auto& definition = cells[i];
+   27|  1.85k|      if (!index_.emplace(definition.target, i).second) {
+   28|     11|        return std::unexpected(error(
+   29|     11|            std::format("cell {} is defined more than once", to_string(definition.target)),
+   30|     11|            definition.location));
+   31|     11|      }
+   32|  1.84k|      columns_in_use_[definition.target.column.index()] = 1;
+   33|  1.84k|    }
+   34|  1.07k|    for (const auto& definition : cells) {
+   35|  1.07k|      if (auto checked = check_node(definition.expression); !checked) {
+   36|    215|        return std::unexpected(std::move(checked).error());
+   37|    215|      }
+   38|  1.07k|    }
+   39|    213|    return std::move(index_);
+   40|    428|  }
+   41|       |
+   42|       |private:
+   43|    226|  [[nodiscard]] static auto error(std::string message, SourceLocation location) -> Diagnostic {
+   44|    226|    return Diagnostic{Stage::Resolve, std::move(message), location};
+   45|    226|  }
+   46|       |
+   47|       |  // Most references in a typical sheet point at used columns; checking the
+   48|       |  // column first avoids a hash lookup for the rest.
+   49|    127|  [[nodiscard]] auto is_defined(CellRef ref) const -> bool {
+   50|    127|    return columns_in_use_[ref.column.index()] != 0 && index_.contains(ref);
+   51|    127|  }
+   52|       |
+   53|  9.13k|  auto check_node(NodeId id) -> std::expected<void, Diagnostic> {
+   54|  9.13k|    const auto& node = ast_->node(id);
+   55|  9.13k|    if (const auto* cell = std::get_if<CellReference>(&node)) {
+   56|    127|      if (!is_defined(cell->ref)) {
+   57|    123|        return std::unexpected(
+   58|    123|            error(std::format("reference to undefined cell {}", to_string(cell->ref)),
+   59|    123|                  ast_->location(id)));
+   60|    123|      }
+   61|  9.00k|    } else if (const auto* negate = std::get_if<Negate>(&node)) {
+   62|  2.60k|      return check_node(negate->operand);
+   63|  6.40k|    } else if (const auto* plus = std::get_if<UnaryPlus>(&node)) {
+   64|      0|      return check_node(plus->operand);
+   65|  6.40k|    } else if (const auto* binary = std::get_if<Binary>(&node)) {
+   66|  2.90k|      if (auto lhs = check_node(binary->lhs); !lhs) {
+   67|    631|        return lhs;
+   68|    631|      }
+   69|  2.27k|      return check_node(binary->rhs);
+   70|  3.49k|    } else if (const auto* call = std::get_if<Call>(&node)) {
+   71|    326|      return check_call(*call, ast_->location(id));
+   72|    326|    }
+   73|       |    // Literals need nothing; a range may cover undefined (empty) cells.
+   74|  3.17k|    return {};
+   75|  9.13k|  }
+   76|       |
+   77|    326|  auto check_call(const Call& call, SourceLocation location) -> std::expected<void, Diagnostic> {
+   78|    326|    const auto spec = find_function(call.name);
+   79|    326|    if (!spec) {
+   80|      1|      return std::unexpected(error(std::format("unknown function {}", call.name), location));
+   81|      1|    }
+   82|    325|    const auto count = call.arguments.size();
+   83|    325|    if (count < spec->min_arity || count > spec->max_arity) {
+   84|     91|      const auto expected = spec->min_arity == spec->max_arity
+   85|     91|                                ? std::format("{}", spec->min_arity)
+   86|     91|                                : std::format("{} to {}", spec->min_arity, spec->max_arity);
+   87|     91|      return std::unexpected(error(
+   88|     91|          std::format("{} takes {} arguments, not {}", spec->name, expected, count), location));
+   89|     91|    }
+   90|    280|    for (const auto argument : call.arguments) {
+   91|    280|      if (auto checked = check_node(argument); !checked) {
+   92|     11|        return checked;
+   93|     11|      }
+   94|    280|    }
+   95|    223|    return {};
+   96|    234|  }
+   97|       |
+   98|       |  const Ast* ast_;
+   99|       |  CellIndex index_;
+  100|       |  std::vector<std::uint8_t> columns_in_use_;
+  101|       |};
+  102|       |
+  103|       |}  // namespace
+  104|       |
+  105|    439|auto resolve(const Ast& ast) -> std::expected<CellIndex, Diagnostic> {
+  106|    439|  return Resolver{ast}.run();
+  107|    439|}
+  108|       |
+  109|       |}  // namespace sheet::detail
+
