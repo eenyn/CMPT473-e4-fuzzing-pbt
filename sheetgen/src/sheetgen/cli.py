@@ -1,10 +1,9 @@
-"""Command-line interface for the generators. Do not change its interface:
-grading regenerates your corpora with it.
+"""Command-line interface for the generators.
 
     uv run sheetgen {naive,adapted} --count N --seed S --out DIR [--max-depth D]
-"""
 
-from __future__ import annotations
+Do not change this interface, because grading regenerates your corpora with it.
+"""
 
 import argparse
 import random
@@ -17,6 +16,8 @@ from sheetgen import adapted, naive
 
 
 class Generator(Protocol):
+    """A function that derives one sheet, such as naive.generate."""
+
     def __call__(self, rng: random.Random, *, max_depth: int = ...) -> str: ...
 
 

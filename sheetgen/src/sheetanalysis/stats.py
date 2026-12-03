@@ -1,19 +1,17 @@
 """Statistics for comparing fuzzing configurations across trials."""
 
-from __future__ import annotations
-
 from collections.abc import Sequence
 from dataclasses import dataclass
 
 from scipy import stats
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, slots=True)
 class MannWhitneyResult:
     u: float
     p_value: float
-    # Probability that a random trial of `a` beats a random trial of `b`
-    # (ties count half); 0.5 means no difference.
+    # The probability that a random trial of `a` beats a random trial of `b`,
+    # counting ties as half. A value of 0.5 means no difference.
     a_beats_b: float
 
 

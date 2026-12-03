@@ -27,6 +27,7 @@
 #include <unistd.h>
 
 #include <algorithm>
+#include <cerrno>
 #include <charconv>
 #include <csignal>
 #include <cstddef>
@@ -181,6 +182,10 @@ auto run_child(const Input& input, SharedResult& result, const Options& options)
 
   int status = 0;
   while (waitpid(pid, &status, 0) < 0) {
+    if (errno != EINTR) {  // e.g. ECHILD when SIGCHLD is ignored: never retry forever
+      std::perror("covtrace: waitpid");
+      std::exit(1);
+    }
   }
   if (WIFSIGNALED(status)) {
     return WTERMSIG(status) == SIGALRM ? "timeout" : std::format("signal:{}", WTERMSIG(status));
@@ -196,6 +201,8 @@ auto count_edges(std::span<const std::uint8_t> map) -> std::size_t {
 }
 
 auto run(std::span<char*> args) -> int {
+  // An inherited "ignore SIGCHLD" would make waitpid fail; children must be waitable.
+  std::signal(SIGCHLD, SIG_DFL);
   const auto options = parse_options(args);
   if (!options) {
     print_usage();

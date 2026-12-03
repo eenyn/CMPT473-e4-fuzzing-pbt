@@ -9,7 +9,7 @@ make one targeted change and measure its effect with run-trials and covtrace.
 You may reuse code from naive.py.
 """
 
-from __future__ import annotations
+# from __future__ import annotations
 
 import random
 
@@ -54,8 +54,6 @@ def generate(rng: random.Random, *, max_depth: int = 20) -> str:
                     gramTuple = rng.choice(cheapest_expansions(symbol))
                     rerolls += 1
 
-                # rerolls = 0     # reset for next probability manipulation
-
                 # if <line> --> comment or newline, reroll
                 while symbol == "<line>" \
                 and ("# a comment\n" in gramTuple or "\n" in gramTuple) \
@@ -77,8 +75,6 @@ def generate(rng: random.Random, *, max_depth: int = 20) -> str:
                     gramTuple = rng.choice(GRAMMAR[symbol])
                     rerolls += 1
 
-                # rerolls = 0     # reset for next probability manipulation
-
                 # if <line> --> comment or newline, reroll
                 while symbol == "<line>" \
                 and ("# a comment\n" in gramTuple or "\n" in gramTuple) \
@@ -98,7 +94,7 @@ def generate(rng: random.Random, *, max_depth: int = 20) -> str:
         else:
             if debug: print("symbol terminal, adding to input: "+symbol)
             input.append(symbol)
-            if debug: print("current input: "+''.join(input))
+            if debug: print("current input: \n"+''.join(input))
 
     # recombine strings into generated sheet string
     if debug: print("FINISHED SHEET GENERATION: \n"+''.join(input))

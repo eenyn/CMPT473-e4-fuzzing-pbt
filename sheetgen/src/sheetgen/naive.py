@@ -19,7 +19,7 @@ Hint: a stack of (symbol, depth) pairs, with each expansion pushed in
 reverse order, expands the leftmost symbol first.
 """
 
-from __future__ import annotations
+# from __future__ import annotations
 
 import random
 

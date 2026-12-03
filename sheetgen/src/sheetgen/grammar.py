@@ -1,20 +1,18 @@
 """The sheet language as a context-free grammar, provided as data.
 
 A grammar maps each nonterminal (a name in angle brackets, such as "<expr>")
-to its expansions. An expansion is a tuple of symbols; a symbol is either a
-nonterminal or terminal text that is copied to the output as-is. An empty
-tuple expands to nothing.
+to its expansions. An expansion is a tuple of symbols. A symbol is either a
+nonterminal or terminal text, which is copied to the output as it is. An
+empty tuple expands to nothing.
 
-This grammar describes syntax only. Some sheets it derives are still invalid:
-for example, it can reference a cell that is never defined. That is
+This grammar describes syntax only, so some sheets it derives are still
+invalid. For example, it can reference a cell that is never defined. That is
 deliberate, and part of what Phase 2 asks you to investigate.
 
 For depth control, cheapest_expansions(symbol) gives the expansions of a
-nonterminal that turn into text in the fewest steps (see the bottom of this
-file).
+nonterminal that turn into text in the fewest steps. They are defined at the
+bottom of this file.
 """
-
-from __future__ import annotations
 
 import string
 from collections.abc import Iterator, Mapping, Sequence
@@ -93,7 +91,7 @@ def referenced_nonterminals(grammar: Grammar) -> Iterator[str]:
 # --- Depth control --------------------------------------------------------------
 #
 # The cost of a symbol is the fewest expansion steps needed to turn it into
-# text: 0 for terminal text, and for a nonterminal 1 plus the cost of its
+# text. Terminal text costs 0, and a nonterminal costs 1 plus the cost of its
 # cheapest expansion. Choosing only cheapest expansions always finishes,
 # because every symbol in a cheapest expansion costs strictly less than the
 # symbol it replaces.
@@ -101,8 +99,8 @@ def referenced_nonterminals(grammar: Grammar) -> Iterator[str]:
 
 @cache
 def _costs() -> dict[str, int]:
-    # Fixed-point iteration: start every nonterminal at infinity and lower the
-    # costs until nothing changes. Unlike a recursive definition, this cannot
+    # Start every nonterminal at infinity and lower the costs until nothing
+    # changes. Unlike a recursive definition, this fixed-point iteration cannot
     # loop forever on left-recursive rules such as <additive>.
     infinity = float("inf")
     costs: dict[str, float] = dict.fromkeys(GRAMMAR, infinity)
@@ -134,7 +132,7 @@ def expansion_cost(expansion: Expansion) -> int:
     return sum(symbol_cost(symbol) for symbol in expansion)
 
 
-def cheapest_expansions(symbol: str) -> list[Expansion]:
+def cheapest_expansions(symbol: Symbol) -> list[Expansion]:
     """The expansions of the nonterminal `symbol` that finish in the fewest steps."""
     expansions = GRAMMAR[symbol]
     least = min(expansion_cost(expansion) for expansion in expansions)

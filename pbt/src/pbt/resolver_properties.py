@@ -1,4 +1,4 @@
-"""Main task, part 2 of your submission: properties of a resolution.
+"""Main task, part 2 of your submission, the properties of a resolution.
 
 TODO(students): implement is_valid_solution().
 
@@ -7,11 +7,9 @@ to the specification in pbt/resolver.py. Grading calls it with outputs of
 incorrect resolvers and of several correct ones, including correct resolvers
 that choose different solutions than the provided one.
 
-Hint: the specification has four conditions. A function that checks three
-of them will accept some incorrect resolvers.
+The specification has four conditions. A function that checks only three of
+them will accept some incorrect resolvers.
 """
-
-from __future__ import annotations
 
 from pbt.resolver import Problem, Solution
 

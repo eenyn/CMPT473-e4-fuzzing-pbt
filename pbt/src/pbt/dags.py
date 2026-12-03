@@ -1,11 +1,9 @@
 """A provided generator of directed acyclic graphs for the warm-up.
 
-Nodes get distinct integer labels in a random order; an edge may only go
+Nodes get distinct integer labels in a random order. An edge may only go
 from an earlier node to a later one in a hidden ordering, which guarantees
 there are no cycles. Duplicate edges are allowed.
 """
-
-from __future__ import annotations
 
 from hypothesis import strategies as st
 

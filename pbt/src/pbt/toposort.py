@@ -1,13 +1,13 @@
-"""Warm-up: topological sorting. Do not modify; grading may replace it.
+"""Warm-up, topological sorting.
+
+Do not modify this file, because grading may replace it.
 
 toposortish(nodes, edges) takes the nodes of a directed acyclic graph (DAG),
 labelled by distinct integers, and its directed edges as (source, target)
 pairs between those nodes. It returns a new list containing every node
 exactly once, in an order where each node comes before all of its
-successors. A DAG usually has many such orders and any of them is correct.
+successors. A DAG usually has many such orders, and any of them is correct.
 """
-
-from __future__ import annotations
 
 from collections.abc import Sequence
 from graphlib import TopologicalSorter

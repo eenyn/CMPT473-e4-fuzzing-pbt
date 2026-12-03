@@ -1,33 +1,34 @@
-"""Main task: package dependency resolution. Do not modify; grading replaces
-resolve() with other implementations, correct and incorrect.
+"""Main task, package dependency resolution.
+
+Do not modify this file. Grading replaces resolve() with other
+implementations, some correct and some not.
 
 A package index holds releases. Each release is one version of a package and
 may require other packages, each within an inclusive range of versions. A
-problem is an index plus the root requirements: what the user asked to
-install. This is a simplified version of what pip, npm or cargo do.
+problem is an index plus the root requirements, which are what the user asked
+to install. This is a simplified version of what pip, npm or cargo do.
 
 Specification
 -------------
 
-A solution maps package names to versions. It is valid for a problem when:
+A solution maps package names to versions. It is valid for a problem when
+all four of these conditions hold.
 
-  1. every chosen (package, version) is a release in the index;
-  2. every root requirement is satisfied: its package is chosen, at a
-     version inside the requirement's range;
-  3. every requirement of every chosen release is satisfied in the same way;
-  4. every chosen package is needed: it is reachable from the root
+  1. Every chosen (package, version) is a release in the index.
+  2. Every root requirement is satisfied. Its package is chosen, at a version
+     inside the requirement's range.
+  3. Every requirement of every chosen release is satisfied in the same way.
+  4. Every chosen package is needed. It is reachable from the root
      requirements by following the requirements of chosen releases.
 
 resolve(problem) returns a valid solution if one exists and None otherwise.
 When several valid solutions exist, any of them is correct.
 
-Requirements may name packages that have no releases at all (they cannot be
-satisfied), the same package may be required several times with different
-ranges, and requirements may form cycles (a release may even require its own
-package).
+Requirements may name packages that have no releases at all, and those
+requirements cannot be satisfied. The same package may be required several
+times with different ranges. Requirements may form cycles, and a release may
+even require its own package.
 """
-
-from __future__ import annotations
 
 from collections import defaultdict
 from collections.abc import Mapping
@@ -85,16 +86,16 @@ class Problem:
         return self._index.get((package, version))
 
     def versions(self, package: str) -> list[int]:
-        """The released versions of `package`, ascending (empty if none)."""
+        """The released versions of `package` in ascending order, possibly none."""
         return sorted(v for (p, v) in self._index if p == package)
 
 
 def resolve(problem: Problem) -> dict[str, int] | None:
     """Returns a valid solution for `problem`, or None if none exists.
 
-    Backtracking search: requirements are taken in order; a package's
-    version is chosen (newest first) when it is first required, and every
-    later requirement on it must accept that choice.
+    This is a backtracking search that takes requirements in order. A
+    package's version is chosen, newest first, when the package is first
+    required, and every later requirement on it must accept that choice.
     """
     candidates: dict[str, list[Release]] = defaultdict(list)
     for release in problem.releases:

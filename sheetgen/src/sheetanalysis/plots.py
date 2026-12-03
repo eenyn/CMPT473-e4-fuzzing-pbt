@@ -6,8 +6,6 @@ Every figure is produced from the covtrace CSVs alone, so graders can rerun
 this script on submitted data.
 """
 
-from __future__ import annotations
-
 import argparse
 import itertools
 import sys
@@ -22,7 +20,7 @@ from matplotlib.figure import Figure
 
 from sheetanalysis.load import STAGES, edges_on_grid, load_trials
 
-# Categorical slots, assigned in a fixed order by configuration name so a
+# Colours for configurations, assigned in a fixed order by name, so that a
 # configuration keeps its colour across figures and submissions.
 _SERIES: Final = ("#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300")
 _CONFIG_ORDER: Final = ("B0", "B1", "G0", "G1", "X")
@@ -33,19 +31,23 @@ _MUTED: Final = "#6b6a66"
 _GRID: Final = "#e4e3df"
 _GRID_POINTS: Final = 200
 _LABEL_GAP: Final = 0.05  # minimum gap between end labels, as a share of the y range
+# Stages that are not pipeline stages, drawn in a neutral colour with these labels.
 _STAGE_LABELS: Final = {"-": "crash or hang", "empty": "empty sheet"}
 
 
-def _colour(config: str, configs: list[str]) -> str:
-    """The configuration's fixed slot: its place in _CONFIG_ORDER, then any
-    other configurations alphabetically after those five."""
-    extra = sorted(c for c in configs if c not in _CONFIG_ORDER)
-    slot = _CONFIG_ORDER.index(config) if config in _CONFIG_ORDER else 5 + extra.index(config)
+def _colour(config: str, configs: Sequence[str]) -> str:
+    """The configuration's colour. The configurations in _CONFIG_ORDER take the
+    first colours in that order, and any others follow alphabetically."""
+    if config in _CONFIG_ORDER:
+        slot = _CONFIG_ORDER.index(config)
+    else:
+        extra = sorted(c for c in configs if c not in _CONFIG_ORDER)
+        slot = len(_CONFIG_ORDER) + extra.index(config)
     return _SERIES[slot % len(_SERIES)]
 
 
-def _spread(positions: list[float], gap: float) -> list[float]:
-    """Moves label positions apart so neighbours are at least `gap` apart."""
+def _spread(positions: Sequence[float], gap: float) -> list[float]:
+    """Moves label positions apart, so that neighbours are at least `gap` apart."""
     order = sorted(range(len(positions)), key=lambda i: positions[i])
     placed = list(positions)
     for previous, current in itertools.pairwise(order):
@@ -54,6 +56,7 @@ def _spread(positions: list[float], gap: float) -> list[float]:
 
 
 def _ordered_configs(trials: pl.DataFrame) -> list[str]:
+    """The configurations present, in _CONFIG_ORDER and then alphabetically."""
     present = set(trials["config"].unique().to_list())
     known = [c for c in _CONFIG_ORDER if c in present]
     return known + sorted(present - set(known))
@@ -69,13 +72,13 @@ def _style(ax: Axes) -> None:
     ax.set_axisbelow(True)
 
 
-def plot_coverage_over_time(trials: pl.DataFrame) -> Figure:
-    """Median edges over time per configuration, with a min-max band."""
+def _coverage_summary(trials: pl.DataFrame) -> pl.DataFrame:
+    """The median, minimum and maximum edges across trials, on a shared time grid."""
     end = float(max(trials["time_s"].to_list(), default=0.0))
     grid = [end * i / (_GRID_POINTS - 1) for i in range(_GRID_POINTS)]
-    sampled = edges_on_grid(trials, grid)
-    summary = (
-        sampled.group_by("config", "time_s")
+    return (
+        edges_on_grid(trials, grid)
+        .group_by("config", "time_s")
         .agg(
             pl.col("edges").median().alias("median"),
             pl.col("edges").min().alias("low"),
@@ -85,6 +88,19 @@ def plot_coverage_over_time(trials: pl.DataFrame) -> Figure:
         .sort("config", "time_s")
     )
 
+
+def _label_line_ends(ax: Axes, ends: Sequence[tuple[str, float, float]]) -> None:
+    """Names each line just past its last point, spreading labels that would overlap."""
+    top = ax.get_ylim()[1]
+    placed = _spread([y for _, _, y in ends], _LABEL_GAP * top)
+    nudge = 0.01 * (ax.get_xlim()[1] - ax.get_xlim()[0])
+    for (config, x, _), label_y in zip(ends, placed, strict=True):
+        ax.text(x + nudge, label_y, config, va="center", fontsize=9, color=_TEXT)
+
+
+def plot_coverage_over_time(trials: pl.DataFrame) -> Figure:
+    """Median edges over time per configuration, with a band from minimum to maximum."""
+    summary = _coverage_summary(trials)
     figure, ax = plt.subplots(figsize=(8, 4.5))
     _style(ax)
     configs = _ordered_configs(trials)
@@ -111,11 +127,7 @@ def plot_coverage_over_time(trials: pl.DataFrame) -> Figure:
         )
         ends.append((config, minutes[-1], float(rows["median"].to_list()[-1])))
     ax.set_ylim(bottom=0)
-    top = ax.get_ylim()[1]
-    placed = _spread([y for _, _, y in ends], _LABEL_GAP * top)
-    nudge = 0.01 * (ax.get_xlim()[1] - ax.get_xlim()[0])
-    for (config, x, _), label_y in zip(ends, placed, strict=True):
-        ax.text(x + nudge, label_y, config, va="center", fontsize=9, color=_TEXT)
+    _label_line_ends(ax, ends)
     ax.set_xlabel("Time (minutes)", color=_TEXT)
     ax.set_ylabel("Edges covered", color=_TEXT)
     ax.set_title(
@@ -142,7 +154,7 @@ def plot_stage_shares(trials: pl.DataFrame) -> Figure:
         total = int(rows["len"].sum())
         by_stage = dict(zip(rows["stage"].to_list(), rows["len"].to_list(), strict=True))
         shares = [100 * by_stage.get(stage, 0) / total if total else 0 for stage in stages]
-        colours = [_NEUTRAL if s in ("empty", "-") else _BAR for s in stages]
+        colours = [_NEUTRAL if s in _STAGE_LABELS else _BAR for s in stages]
         _style(ax)
         ax.grid(axis="y", visible=False)
         ax.grid(axis="x", color=_GRID, linewidth=0.8)

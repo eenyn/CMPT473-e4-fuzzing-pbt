@@ -25,6 +25,7 @@
 
 #include <algorithm>
 #include <array>
+#include <cerrno>
 #include <charconv>
 #include <csignal>
 #include <cstddef>
@@ -162,6 +163,10 @@ auto run_child(const std::string& source, SharedResult& shared, const Options& o
 
   int status = 0;
   while (waitpid(pid, &status, 0) < 0) {
+    if (errno != EINTR) {  // e.g. ECHILD when SIGCHLD is ignored: never retry forever
+      std::perror("sheet-stages: waitpid");
+      std::exit(1);
+    }
   }
   if (WIFSIGNALED(status) && WTERMSIG(status) == SIGALRM) {
     return Result{.label = "hang",
@@ -183,6 +188,8 @@ auto run_child(const std::string& source, SharedResult& shared, const Options& o
 }
 
 auto run(std::span<char*> args) -> int {
+  // An inherited "ignore SIGCHLD" would make waitpid fail; children must be waitable.
+  std::signal(SIGCHLD, SIG_DFL);
   for (const std::string_view arg : args) {
     if (arg == "-h" || arg == "--help") {
       print_usage();

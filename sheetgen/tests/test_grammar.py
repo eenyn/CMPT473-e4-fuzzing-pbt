@@ -37,7 +37,7 @@ def test_costs_of_simple_symbols() -> None:
 
 
 def test_cheapest_expansions_handle_left_recursion() -> None:
-    # <additive> := <term> | <additive> op <term>: the recursive option is never cheapest.
+    # <additive> expands to <term> or to <additive> op <term>. The recursive one is never cheapest.
     assert cheapest_expansions("<additive>") == [("<term>",)]
 
 

@@ -1,10 +1,8 @@
 """Loading covtrace output.
 
-run-trials writes one CSV per trial at TRIALS/CONFIG/trial-K/covtrace.csv,
-with the columns time_s, inputs, edges, stage, status, file.
+run_trials.py writes one CSV per trial at TRIALS/CONFIG/trial-K/covtrace.csv,
+with the columns time_s, inputs, edges, stage, status and file.
 """
-
-from __future__ import annotations
 
 from collections.abc import Sequence
 from pathlib import Path
@@ -21,6 +19,8 @@ SCHEMA: Final = {
     "file": pl.String,
 }
 
+# Where an input can stop, in pipeline order. "empty" is a sheet that passed
+# every stage but defines no cells, and "-" an input that crashed or hung.
 STAGES: Final = (
     "header",
     "lex",
@@ -62,9 +62,9 @@ def load_trials(root: Path) -> pl.DataFrame:
 def edges_on_grid(trials: pl.DataFrame, grid: Sequence[float]) -> pl.DataFrame:
     """Resamples cumulative edge counts onto a shared time grid.
 
-    Coverage is a step function: at time t, a trial's coverage is the edge
-    count of its last input with time_s <= t (0 before its first input).
-    Returns columns config, trial, time_s, edges, one row per grid point.
+    Coverage is a step function. At time t, a trial's coverage is the edge
+    count of its last input with time_s <= t, or 0 before its first input.
+    Returns the columns config, trial, time_s and edges, a row per grid point.
     """
     grid_frame = pl.DataFrame({"time_s": list(grid)}, schema={"time_s": pl.Float64})
     rows = []
