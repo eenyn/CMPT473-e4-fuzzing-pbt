@@ -1,0 +1,51 @@
+nohup: ignoring input
+[X] trial 1 at     0 s, started, 1800 s of fuzzing and then tracing
+[X] trial 1 at   303 s, libFuzzer has been running for 300 s
+[X] trial 1 at   603 s, libFuzzer has been running for 600 s
+[X] trial 1 at   903 s, libFuzzer has been running for 900 s
+[X] trial 1 at  1203 s, libFuzzer has been running for 1200 s
+[X] trial 1 at  1503 s, libFuzzer has been running for 1500 s
+[X] trial 1 at  1803 s, libFuzzer has been running for 1800 s
+[X] trial 1 at  1805 s, fuzzing finished
+[X] trial 1 at  1805 s, tracing the coverage of 851 corpus inputs
+[X] trial 1 at  1812 s, done, tracing took 6.9 s
+[X] trial 2 at     0 s, started, 1800 s of fuzzing and then tracing
+[X] trial 2 at   303 s, libFuzzer has been running for 300 s
+[X] trial 2 at   603 s, libFuzzer has been running for 600 s
+[X] trial 2 at   903 s, libFuzzer has been running for 900 s
+[X] trial 2 at  1203 s, libFuzzer has been running for 1200 s
+[X] trial 2 at  1503 s, libFuzzer has been running for 1500 s
+[X] trial 2 at  1803 s, libFuzzer has been running for 1800 s
+[X] trial 2 at  1804 s, fuzzing finished
+[X] trial 2 at  1804 s, tracing the coverage of 767 corpus inputs
+[X] trial 2 at  1811 s, done, tracing took 6.6 s
+[X] trial 3 at     0 s, started, 1800 s of fuzzing and then tracing
+[X] trial 3 at   304 s, libFuzzer has been running for 300 s
+[X] trial 3 at   604 s, libFuzzer has been running for 600 s
+[X] trial 3 at   904 s, libFuzzer has been running for 900 s
+[X] trial 3 at  1204 s, libFuzzer has been running for 1200 s
+[X] trial 3 at  1504 s, libFuzzer has been running for 1500 s
+[X] trial 3 at  1804 s, libFuzzer has been running for 1800 s
+[X] trial 3 at  1805 s, fuzzing finished
+[X] trial 3 at  1805 s, tracing the coverage of 746 corpus inputs
+[X] trial 3 at  1812 s, done, tracing took 6.3 s
+[X] trial 4 at     0 s, started, 1800 s of fuzzing and then tracing
+[X] trial 4 at   303 s, libFuzzer has been running for 300 s
+[X] trial 4 at   603 s, libFuzzer has been running for 600 s
+[X] trial 4 at   903 s, libFuzzer has been running for 900 s
+[X] trial 4 at  1203 s, libFuzzer has been running for 1200 s
+[X] trial 4 at  1503 s, libFuzzer has been running for 1500 s
+[X] trial 4 at  1803 s, libFuzzer has been running for 1800 s
+[X] trial 4 at  1805 s, fuzzing finished
+[X] trial 4 at  1805 s, tracing the coverage of 749 corpus inputs
+[X] trial 4 at  1813 s, done, tracing took 6.8 s
+[X] trial 5 at     0 s, started, 1800 s of fuzzing and then tracing
+[X] trial 5 at   303 s, libFuzzer has been running for 300 s
+[X] trial 5 at   603 s, libFuzzer has been running for 600 s
+[X] trial 5 at   903 s, libFuzzer has been running for 900 s
+[X] trial 5 at  1203 s, libFuzzer has been running for 1200 s
+[X] trial 5 at  1503 s, libFuzzer has been running for 1500 s
+[X] trial 5 at  1803 s, libFuzzer has been running for 1800 s
+[X] trial 5 at  1806 s, fuzzing finished
+[X] trial 5 at  1806 s, tracing the coverage of 751 corpus inputs
+[X] trial 5 at  1813 s, done, tracing took 6.2 s

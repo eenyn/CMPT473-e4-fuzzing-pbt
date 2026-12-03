@@ -1,0 +1,21 @@
+nohup: ignoring input
+[G0] trial 1 at     0 s, started, 1800 s of fuzzing and then tracing
+[G0] trial 1 at  1800 s, fuzzing finished
+[G0] trial 1 at  1800 s, tracing the coverage of 257 corpus inputs
+[G0] trial 1 at  1810 s, done, tracing took 2.3 s
+[G0] trial 2 at     0 s, started, 1800 s of fuzzing and then tracing
+[G0] trial 2 at  1802 s, fuzzing finished
+[G0] trial 2 at  1802 s, tracing the coverage of 236 corpus inputs
+[G0] trial 2 at  1810 s, done, tracing took 2.3 s
+[G0] trial 3 at     0 s, started, 1800 s of fuzzing and then tracing
+[G0] trial 3 at  1802 s, fuzzing finished
+[G0] trial 3 at  1802 s, tracing the coverage of 255 corpus inputs
+[G0] trial 3 at  1811 s, done, tracing took 2.0 s
+[G0] trial 4 at     0 s, started, 1800 s of fuzzing and then tracing
+[G0] trial 4 at  1804 s, fuzzing finished
+[G0] trial 4 at  1804 s, tracing the coverage of 257 corpus inputs
+[G0] trial 4 at  1812 s, done, tracing took 2.6 s
+[G0] trial 5 at     0 s, started, 1800 s of fuzzing and then tracing
+[G0] trial 5 at  1803 s, fuzzing finished
+[G0] trial 5 at  1803 s, tracing the coverage of 241 corpus inputs
+[G0] trial 5 at  1811 s, done, tracing took 1.9 s

@@ -1,0 +1,13 @@
+stopped at         inputs    share
+header                  3     1.0%
+lex                    62    21.3%
+parse                 154    52.9%
+resolve                21     7.2%
+dependencies            4     1.4%
+types                   1     0.3%
+eval                    0     0.0%
+done                   44    15.1%
+empty                   2     0.7%
+crash                   0     0.0%
+hang                    0     0.0%
+total                 291
