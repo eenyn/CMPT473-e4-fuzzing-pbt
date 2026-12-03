@@ -1,0 +1,4 @@
+#sheet v1
+
+HISDXH4 = ----A2 / -FALSE / --FALSE / "" * -TRUE
+R23 = IF() / (0 * ---TRUE * "" / ---FALSE - -COUNT() <> FALSE * ------FALSE) / -TRUE >= CNJU64 * AVERAGE()

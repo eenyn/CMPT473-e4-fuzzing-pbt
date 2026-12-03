@@ -1,0 +1,5 @@
+#sheet v1
+A1 = "tab \thb ?b \the"
+A1 = +"tab ?b \there"
+A0 = "tab ?b \the"
+A0 = "tab ?b \there"#sh)

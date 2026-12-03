@@ -1,0 +1,13 @@
+#sheet v1
+Z1 = 1
+AA1 = Z1 +AA1#sheet v1
+Z1 = +AA1#sheet v1
+Z1 = 1
+AA1 = Z1 +A1A  *3
+ 1
+AA1 = Z1 +A1A  *3
+AZ99 =2Z99 =2
+ * 3
+AZ99
+ * 3
+AZ99 =2

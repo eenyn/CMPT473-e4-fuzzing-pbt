@@ -1,0 +1,9 @@
+#sheet v1
+BOL94 = --TRUE * SRY98902 > -----FALSE
+# a comment
+
+P50 = FALSE <> "i" / TRUE
+# a comment
+BUZT8 = -"" * "8" * --2 / 759.8938 * MIN() * ---TRUE * -B4 <= "" / -(-TRUE / -TRUE < TRUE * -TRUE - -FALSE * 8) + ---9 / --FALSE
+# a comment
+# a comment

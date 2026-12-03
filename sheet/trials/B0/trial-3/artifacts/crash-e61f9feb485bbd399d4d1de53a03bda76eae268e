@@ -1,0 +1,8 @@
+#sheet v1
+A1 = 1
+A2 = "two"
+A1 = TRU_
+B1 = 1
+A#sheet v1
+A1 = "plain"
+A2 = "say \"hi\"\nlasay2UN \"hiT\

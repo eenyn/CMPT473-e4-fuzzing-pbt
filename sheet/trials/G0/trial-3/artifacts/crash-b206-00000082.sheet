@@ -1,0 +1,7 @@
+#sheet v1
+
+JPE5 = COUNT()
+# a comment
+STIJK7 = -----AVERAGE(TRUE <> TRUE, E1:S2, FALSE, FALSE) < 49.6 & "" / CONCAT(B1:K86, Z2:G4, R4:A2) + -TRUE & TRUE & -""
+Z52 = "2" - COUNT((TRUE) >= TRUE / TRUE - TRUE + TRUE * --FALSE, TRUE & FALSE & TRUE + TRUE * FALSE * -FALSE)
+

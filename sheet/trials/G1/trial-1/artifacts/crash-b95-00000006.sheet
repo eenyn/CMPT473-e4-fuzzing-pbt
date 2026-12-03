@@ -1,0 +1,4 @@
+#sheet v1
+AWBR4 = 7
+# a comment
+I3 = CONCAT(E3:B64, --TRUE * IF())

@@ -1,0 +1,6 @@
+#sheet v1
+Z1 = 1
+A2 =+ 2
+A4 = 3
+B1 = SUM(A3:A3)
+B2 = AVERAGE(A1:A1, 1/0)

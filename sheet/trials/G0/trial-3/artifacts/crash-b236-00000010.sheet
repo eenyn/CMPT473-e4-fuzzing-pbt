@@ -1,0 +1,4 @@
+#sheet v1
+# a comment
+
+NNEVT82 = -"" - IF() <= --IF(RSN8:R2, FALSE - FALSE & TRUE, V4:V7, FALSE, G9:O7, TRUE) - ---FALSE * -ROUND()

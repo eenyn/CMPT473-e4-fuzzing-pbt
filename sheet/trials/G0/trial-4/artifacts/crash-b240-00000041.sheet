@@ -1,0 +1,2 @@
+#sheet v1
+EL8 = FALSE <> (HMIM5742 / TRUE / GRU93) * -IF(K5:VPEI9)

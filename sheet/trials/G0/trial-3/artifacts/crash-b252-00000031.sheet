@@ -1,0 +1,8 @@
+#sheet v1
+
+# a comment
+KG449 = -TRUE / -CUFR10 / -NM80 / TRUE + -87 > FALSE / COUNT(H41040:M7)
+
+HKM53 = TRUE + -CONCAT(FALSE >= FALSE / TRUE - TRUE * TRUE / FALSE, TRUE & FALSE / FALSE)
+# a comment
+

@@ -1,0 +1,3 @@
+#sheet v1
+XTUCO2 = -SUM(T988:T11, LEN()) < -SUM(N4:HB6, FALSE / -TRUE - --FALSE / -5 < (FALSE) * L8, FYMX81:Q6317, EWQ5:S95, TRUE - TRUE > TRUE / TRUE) / TRUE
+# a comment

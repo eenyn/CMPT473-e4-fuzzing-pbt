@@ -1,0 +1,4 @@
+#sheet v1
+FCHIA38 = 213
+# a comment
+VRV566 = FALSE / ---"" / "" * SUM(O850:P6, RL1217:DZZ9, TRUE + TRUE * TRUE - FALSE / FALSE / TRUE, FALSE) * ---FALSE

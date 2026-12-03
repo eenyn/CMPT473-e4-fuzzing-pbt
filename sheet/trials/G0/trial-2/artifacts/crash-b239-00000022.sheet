@@ -1,0 +1,3 @@
+#sheet v1
+MQNI6 = "D" / -F2 * M27 <> FALSE * -TRUE - --SUM() & -75
+

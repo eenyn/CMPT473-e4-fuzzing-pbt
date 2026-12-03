@@ -1,0 +1,5 @@
+#sheet v1
+
+VCGR1 = (--TRUE / -(TRUE - TRUE - FALSE) * FALSE >= -(TRUE <> TRUE * -TRUE)) / FALSE
+# a comment
+AB3 = (ROUND(TRUE) * FALSE + -3.81 >= -MIN())

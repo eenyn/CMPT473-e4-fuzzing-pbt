@@ -1,0 +1,3 @@
+#sheet v1
+C1 =FALSE# Ranges gay coD7 = ROUND(C1, 1)
+D4 = COUNT(C2:G5)

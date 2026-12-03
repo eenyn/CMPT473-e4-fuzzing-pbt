@@ -1,0 +1,5 @@
+#sheet v1
+A12= 1
+A2 = "tweet v1o"
+A1 = TRUE
+B2 = COUNT(A2:I6)

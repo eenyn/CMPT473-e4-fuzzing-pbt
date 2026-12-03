@@ -1,0 +1,9 @@
+#sheet v1
+BH10 = -T221 == -"" / --SUM(6.0) * "8"
+# a comment
+
+
+JG9 = (TRUE * FALSE * -FALSE > TRUE) * (TRUE - TRUE * TRUE - TRUE * TRUE * -FALSE & MIN() <> FALSE + -TRUE & -FALSE) / ---S53 * TRUE + -COUNT(R6:NKE4, FALSE - TRUE == TRUE, FALSE == FALSE, TRUE > FALSE)
+# a comment
+WRCW70 = --TRUE >= --LEN(TRUE) / 4230.2 + ---FALSE * "" / --MIN(FALSE, TRUE) / -L97 - "t" / -----FALSE * TRUE / ----LEN()
+# a comment

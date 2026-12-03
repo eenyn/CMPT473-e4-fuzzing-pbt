@@ -1,0 +1,3 @@
+#sheet v1
+# a comment
+RKWR4 = -7 * CONCAT(F5:Z4) / -FALSE / AVERAGE() / -8.0 / 70 / IF(-FALSE / "" > TRUE, EV7:W8) - TRUE + -------AVERAGE(P7:X2) + TRUE > -""

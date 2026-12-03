@@ -1,0 +1,4 @@
+#sheet v1
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA1 = 7
+B1 = IF(A1 > 5, IF(A1 > 10, "large", "m++++++++++++++++edium"), "smalÎ")
+B3 = IF(A1 == 8, 1, 0)

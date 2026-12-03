@@ -1,0 +1,4 @@
+#sheet v1
+G3 = "!" * TRUE * -(-"" <= COUNT()) - ----TRUE
+
+RDME6 = ---FALSE + AVERAGE() / -("" == -TRUE / --FALSE / ---FALSE) / TRUE / (--FALSE - -3 == -TRUE * -TRUE * --TRUE / --TRUE * -"A" / "T") * COUNT() < FALSE * (8553) * ""

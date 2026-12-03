@@ -1,0 +1,5 @@
+#sheet v1
+# a comment
+EU8 = --""
+GTYD25 = AVERAGE(WP1:YDG6, GQT1:L10, FALSE + TRUE - TRUE & TRUE / -FALSE == TRUE * FALSE, TRUE & TRUE - TRUE) / IF()
+

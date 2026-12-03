@@ -1,0 +1,4 @@
+#sheet v1
+
+QYINMC3 = ---("" / "" + "v") + ("" / ---FALSE * -TRUE * SUM() / MIN(FALSE >= FALSE, O3:K6) * 9 * 44) <> "" & FALSE & 8.270
+HU3 = ---FALSE == -3 / LEN()

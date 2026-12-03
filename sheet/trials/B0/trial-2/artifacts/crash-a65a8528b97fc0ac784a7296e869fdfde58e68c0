@@ -1,0 +1,3 @@
+#sheet v1
+C11 = MIN(C2, 1)
+D4 =+ COUNT(C1:C/)

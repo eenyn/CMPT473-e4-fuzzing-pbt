@@ -1,0 +1,2 @@
+#sheet v1
+NLXSC95 = U25 & -MAX(FALSE + TRUE + FALSE / TRUE / -TRUE & -TRUE + (FALSE <= TRUE)) * MIN(M8:TR62) / -TRUE <> MAX(U8:ST2)

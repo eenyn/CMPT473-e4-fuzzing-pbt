@@ -1,0 +1,4 @@
+#sheet v1
+A1 = "plain"
+A2= 2.754 + CONCAT("a", + CONCAT("a", "X")
+ "X")

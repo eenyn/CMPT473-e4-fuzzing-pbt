@@ -1,0 +1,7 @@
+#sheet v1
+# a comment
+SU4 = ------FALSE
+# a comment
+# a comment
+
+GHJD9 = COUNT() >= SUM() * --TRUE * ----(TRUE) * ----TRUE * -(FALSE / -FALSE * (FALSE) < --FALSE) * -FALSE

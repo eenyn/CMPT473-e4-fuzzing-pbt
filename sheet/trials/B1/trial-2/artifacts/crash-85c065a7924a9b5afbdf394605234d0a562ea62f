@@ -1,0 +1,3 @@
+#sheet v1
+C1 =AKAK2#C6 = MAX(C3>CA1)
+D3 = ROUNT(C1:C2)

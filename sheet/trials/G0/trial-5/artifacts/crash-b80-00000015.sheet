@@ -1,0 +1,4 @@
+#sheet v1
+# a comment
+# a comment
+YCQG10 = CONCAT() * -(--TRUE + ---TRUE * ---FALSE - -9.3 / COUNT(M3:B8)) * TRUE

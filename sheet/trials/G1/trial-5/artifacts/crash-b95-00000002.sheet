@@ -1,0 +1,11 @@
+#sheet v1
+V79 = COUNT()
+I5 = M2 > "" + MIN(UN1610:R616722) + -"" / 3.8 * -ROUND() * -"QWb"
+
+U5 = "q" >= "" / ---KW2 * (SUM() - TRUE / TRUE / TRUE * TRUE / V7 & FALSE / AVERAGE() / -"") / FALSE - FALSE / -FALSE / "3" * TRUE
+S1 = -TRUE
+DDGE2 = -CONCAT() & "" & -----5 & -TRUE - AVERAGE()
+KB6 = -FALSE >= U9 / "k" / "w" / -FALSE - -"" / --(TRUE <= TRUE) / --LEN() * 116 + --SUM(J8:X6)
+W10 = --TRUE / COUNT(X1:G6) - ---(TRUE - TRUE)
+PC72 = -FALSE == FALSE * "" & EG1934
+K4 = FALSE

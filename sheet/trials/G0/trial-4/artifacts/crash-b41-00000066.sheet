@@ -1,0 +1,2 @@
+#sheet v1
+NEMKM3 = ROUND(T3:A6) / -"W" - ---""

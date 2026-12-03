@@ -1,0 +1,2 @@
+#sheet v1
+EKSUPI3999 = FALSE + LEN(QDHBG1:E969, V9 * "")

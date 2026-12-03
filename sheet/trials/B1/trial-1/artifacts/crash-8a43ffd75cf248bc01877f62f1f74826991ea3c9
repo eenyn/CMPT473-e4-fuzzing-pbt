@@ -1,0 +1,3 @@
+#sheet v1
+A1 =FFFFFFFFFFFFFFFF78
+B1 = ROUND(A1,   0.5)

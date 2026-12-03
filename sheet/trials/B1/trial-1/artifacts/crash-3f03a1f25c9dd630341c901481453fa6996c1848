@@ -1,0 +1,6 @@
+#sheet v1
+C1 = 2.75
+I2 =+-1.5e1
+D1 = MIN(C1, C1)
+D2 = MAX(C1:C1)
+D3 = ROU#sh

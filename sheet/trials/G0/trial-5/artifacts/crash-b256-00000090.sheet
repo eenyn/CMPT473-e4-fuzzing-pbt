@@ -1,0 +1,4 @@
+#sheet v1
+
+TGSM911 = AVERAGE(X7:NKV76) / -"" * COUNT(F9:JCGU962, FALSE / TRUE / FALSE * TRUE == FALSE + FALSE - TRUE - FALSE & (TRUE), GHU6:SXL861) * 6964.2 / "0" == FALSE
+# a comment

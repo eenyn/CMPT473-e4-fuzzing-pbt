@@ -1,0 +1,2 @@
+#sheet v1
+JTAQE7 = "zpZ" & --SUM(TRUE + FALSE / FALSE <> FALSE * TRUE / -TRUE, FALSE, FALSE, FALSE >= FALSE) / TRUE * FALSE / IF()

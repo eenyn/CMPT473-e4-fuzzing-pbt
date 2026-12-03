@@ -1,0 +1,5 @@
+#sheet v1
+A1 = 1234.5678
+
+B2 = ROUND(A12)
+BROUNDUND3 = ROUNDUND(A2, 0.5)

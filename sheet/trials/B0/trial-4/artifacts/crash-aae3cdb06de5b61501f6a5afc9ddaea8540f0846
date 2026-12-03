@@ -1,0 +1,2 @@
+#sheet v1
+C5= MIN(C1, CCC1+C2, CCC1++C1, CCC1+C2, CCC2)

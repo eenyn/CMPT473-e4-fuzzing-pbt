@@ -1,0 +1,5 @@
+#sheet v1
+# a comment
+L947 = 31 & RCBD5 & --------FALSE * FALSE / TRUE
+YP2 = FALSE <= AVERAGE()
+Z4 = --LEN()

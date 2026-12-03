@@ -1,0 +1,6 @@
+#sheet v1
+
+SVOR8 = -COUNT(K5:O3702, W9 + TRUE * B4 / --TRUE > -9, JYJ743:R5) < 5.3 / -TRUE / ((TRUE * TRUE * -TRUE * TRUE <> FALSE * TRUE - FALSE * TRUE * -FALSE & -TRUE) * "T" < --9.5 * --"")
+
+# a comment
+

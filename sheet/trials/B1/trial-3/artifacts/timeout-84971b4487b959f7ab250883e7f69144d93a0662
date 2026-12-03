@@ -1,0 +1,4 @@
+#sheet v1
+A1 = 1
+A2 = "twZo"
+A3 = COUNT(A5:A3)

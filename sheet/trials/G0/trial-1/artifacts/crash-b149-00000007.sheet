@@ -1,0 +1,6 @@
+#sheet v1
+# a comment
+
+# a comment
+NXGBM34 = -CONCAT(Q6:T4, FALSE) * -TRUE / KE6 / (COUNT(FALSE) * -AVERAGE() <> -(TRUE == FALSE) / -----TRUE) * 8
+V9 = --"!"

@@ -1,0 +1,8 @@
+#sheet v1
+L26 = -N165 + -MAX() * "" * ----A3
+EKBPR4 = FALSE + --AV3 <> TRUE / --TRUE * P2 * L8 / FALSE
+G2 = --FALSE & TRUE / (-S2 / ----FALSE & ---3 - --O6) - -TRUE * (SUM() * "" / ----TRUE * ---9 + -----TRUE + T68402 == (TRUE & FALSE + TRUE * TRUE & -FALSE + FALSE * TRUE * -FALSE / "" > -FALSE * -FALSE))
+
+# a comment
+
+L1 = -1 / KG9 / IF() * --08 * -(FALSE / TRUE - TRUE * FALSE) / "" >= G17 - --FALSE

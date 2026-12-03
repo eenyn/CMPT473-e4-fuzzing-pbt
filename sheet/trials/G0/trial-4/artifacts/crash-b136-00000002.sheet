@@ -1,0 +1,4 @@
+#sheet v1
+SIRJAF42 = -(LEN(FALSE, TRUE - TRUE, TRUE < FALSE, O1:A1, TRUE, TRUE) <> -FALSE)
+# a comment
+

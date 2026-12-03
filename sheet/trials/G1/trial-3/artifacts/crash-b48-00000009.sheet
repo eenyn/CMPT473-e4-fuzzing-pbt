@@ -1,0 +1,4 @@
+#sheet v1
+LMAT9 = "" > -"!" & -(---(FALSE) * "" * G5 & -TRUE > (FALSE + FALSE < FALSE & FALSE) / -TRUE / S62 * FALSE & -COUNT())
+B8 = (--(FALSE & TRUE / TRUE <> FALSE - TRUE - TRUE) & FALSE / -Z7 / -IF(TRUE, FALSE) * TRUE * ----FALSE * -I4)
+

@@ -1,0 +1,4 @@
+#sheet v1
+ISIV6 = --FALSE > --TRUE / --((TRUE) & -TRUE & -FALSE * F3 / --D5 + -(TRUE) / -(FALSE & TRUE <> FALSE & FALSE) > TRUE / --FALSE * (TRUE) / -AVERAGE(TRUE) * (FALSE & TRUE + FALSE == TRUE + FALSE - TRUE)) & "" / TRUE + ----""
+# a comment
+

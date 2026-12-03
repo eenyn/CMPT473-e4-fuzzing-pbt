@@ -1,0 +1,9 @@
+#sheet v1
+
+D69759 = 9.51
+G1 = "J" / VSSAI380
+# a comment
+C9 = -23 * -(TRUE + FALSE * TRUE / FALSE * FALSE + -FALSE * TRUE / COUNT(FALSE) <= FALSE / TRUE + TRUE / TRUE / FALSE & TRUE / FALSE * TRUE * --FALSE - (FALSE)) - -TRUE >= TRUE / -TRUE * E5 * --"" * -XT8 / --LEN() * ROUND(L6:I5, TRUE > TRUE, A2:B6, TRUE) * FALSE & 35735.52 + "h"
+
+MR4 = 54
+# a comment

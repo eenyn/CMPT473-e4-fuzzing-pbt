@@ -1,0 +1,3 @@
+#sheet v1
+WCUV7 = --MIN(PC4:D8168, SUL7:B7, ER83:TH58, X1:K1) / -3 - FALSE
+# a comment

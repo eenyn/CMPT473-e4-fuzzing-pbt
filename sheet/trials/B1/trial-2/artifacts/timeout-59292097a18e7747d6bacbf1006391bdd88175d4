@@ -1,0 +1,3 @@
+#sheet v1
+C1 =FALSE# Ranges may co#sheet v ROUND(C1, 1)
+D4 = COUNT(C4:G2)

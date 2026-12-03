@@ -1,0 +1,6 @@
+#sheet v1
+
+V49 = ---94.25 - -TRUE / -(7.7)#sheet v1
+
+V49 = ---94.25 - -TRUE / -(7.7) + IF() * LEN() < "m" & ---2
+FA7 = 8 * KSE1 & -CU89 / -MAX(P2:O24) * + IF() * LEN R

@@ -1,0 +1,2 @@
+#sheet v1
+QTUS5 = "" / -FALSE * IF() > TRUE / -"" + TRUE * FALSE & MAX(AKZ1:WM8)

@@ -1,0 +1,4 @@
+#sheet v1
+A1 = 7
+BMIN1 = IF(A1 > 5, IF(A1 > -0, "large", "Àmedium"), "smalÎ")
+B2 = IF(A5 == 7, 1, 0)

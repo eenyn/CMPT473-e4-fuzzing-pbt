@@ -1,0 +1,6 @@
+#sheet v1
+A1 = 1
+A3 = "tXXXXXXXXXwZo"
+A6 = TRUE
+B1 = COUNT16A(+A)
+R2 =COUNT(Q5zA*)

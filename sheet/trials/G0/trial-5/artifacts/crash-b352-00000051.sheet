@@ -1,0 +1,3 @@
+#sheet v1
+# a comment
+YVHT5 = 45 / AVERAGE(PESA1:IG4) / -"" < FALSE / "" + -TRUE

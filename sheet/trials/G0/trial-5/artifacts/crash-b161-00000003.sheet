@@ -1,0 +1,2 @@
+#sheet v1
+ONCM7 = CONCAT(G964:DY6, EH6:H68, W8:M3, B2:I3) - -FALSE - --COUNT() - --IF() - --ROUND() / 6.5 / -FALSE / (CONCAT() * --8 / --I4 & -35.590 + (TRUE <= TRUE / TRUE) * -0 - FALSE) - I18 * TRUE > "" & 8590 + T44

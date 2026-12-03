@@ -1,0 +1,5 @@
+#sheet v1
+SKEM6 = --JD3677 * P635 & ---TRUE / ---"ke" - JPK6 * --FALSE < --R33167 / TRUE - "" / ---TRUE
+Q1 = MAX() == -(MIN(V9:D2))
+# a comment
+

@@ -1,0 +1,3 @@
+#sheet v1
+APCC6 = --44.3 == SUM(PGBB61:BBXH57, G86:OD1, -FALSE <> TRUE * TRUE & -TRUE, FALSE > TRUE) / --"" & ----"Rs" / -"" * (-MAX() <> ----85) + -TRUE / 5 * FALSE
+ED87 = TRUE / -8.0 * -0 == TRUE

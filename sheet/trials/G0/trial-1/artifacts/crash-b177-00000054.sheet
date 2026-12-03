@@ -1,0 +1,6 @@
+#sheet v1
+
+# a comment
+
+H4 = TSQO3 / SUM(FALSE * -FALSE)
+RT96466 = --MAX(T2:X2) & -"" & VI4 + ROUND()

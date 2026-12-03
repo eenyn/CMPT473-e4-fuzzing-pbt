@@ -1,0 +1,3 @@
+#sheet v1
+EWLXD158 = COUNT() * "" / TRUE + -6 > -3.356 + TRUE
+Z7 = --S285 & R2 <= H1 * TRUE & AVERAGE(RJMK2:OZ786)

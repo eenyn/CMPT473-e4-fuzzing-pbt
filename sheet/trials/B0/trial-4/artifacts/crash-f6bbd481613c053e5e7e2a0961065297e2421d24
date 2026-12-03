@@ -1,0 +1,5 @@
+#sheet v1
+A1 = "pl= Lii \"hi\"\n"
+A6 = LEN(A1)
+A4 = zCONCALEN(A1)
+ALDN4 = zCONCT("a", "b")

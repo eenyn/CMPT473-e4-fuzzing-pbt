@@ -1,0 +1,2 @@
+#sheet v1
+S96 = MAX(B7:KG4) * --52 & TRUE / --DLOM7 / -TRUE < --""

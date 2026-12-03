@@ -1,0 +1,5 @@
+#sheet v1
+# a comment
+L1 = MTCY1 * -U6
+# a comment
+P5 = TRUE * (FALSE / -FALSE - -FALSE * -FALSE + ---TRUE + -"" + -4.0 <> "I" / --(FALSE)) / T1 <> "" & "" / -"" & ---FALSE / "" * -35.6 * -1.940 * COUNT(M6:F5) / TRUE / -----"" / ----9.9 + -5.83

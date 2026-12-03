@@ -1,0 +1,14 @@
+#sheet v1
+
+MS408 = AVERAGE(GG504:D7, TRUE & -FALSE * (+TRUE - TRUE) > "e")
+
+Y40 = 01 * IL4 & FALSE * AVERAGE() * -LEN() * (---TRUE / (FALSE > TRUE) & ---TRUE * FALSE) / GZG3
+OB5 = TRUE / --FALSE * ---MIN(FALSE == TRUE + TRUE)
+# a comment
+Z6 = TRUE * FALSE + TRUE - --TRUE + "" / TRUwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwE + --TRUE / (TRUE <> FALSE & TRUE) & -AVERAGE() / 96.2 * ---FALSE - M406 + -92.0 + JCF5 / "Pk" / IF() G504:D7, TRUE & -FALSE * (TRUE - TRUE) > "e")
+
+Y40 = 01 * IL4 & FALSE * AVERAGE() * -LEN() * (---TRUE / (FALSE > TRUE) & ---TRUE * FALSE) / GZG3
+OB5 = TRUE / --FALSE * ---MIN(FALSE == TRUE + TRUE)
+# a comment
+Z6 = TRUE * FALSE + TRUE - --TRUE + "" / TRUwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwE + --TRUE / (TRUE <> FALSE & TRUE) & -AVERAGE() / 96.2 * --* ----FALSE
+

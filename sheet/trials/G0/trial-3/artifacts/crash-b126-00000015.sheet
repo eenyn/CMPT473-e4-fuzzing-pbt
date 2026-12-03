@@ -1,0 +1,4 @@
+#sheet v1
+# a comment
+CCJQ9 = AVERAGE() * CONCAT() & CONCAT(BEHR877:U8) * S90
+KN5 = --TRUE & 360.3107

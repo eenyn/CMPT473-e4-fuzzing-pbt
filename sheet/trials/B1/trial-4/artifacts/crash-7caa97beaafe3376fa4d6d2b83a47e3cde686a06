@@ -1,0 +1,5 @@
+#sheet v1
+A13 = "ÿÿÿÿÿÿÿÿÿÿÿÿplain"
+A2 = "say \"hi\"\n"
+A3 = LEN(+A1)
+A4 = zCONCAT("a", "b")

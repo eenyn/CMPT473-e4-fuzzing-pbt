@@ -1,0 +1,4 @@
+#sheet v1
+
+
+VVA9 = ---LWULR74259 <= -LEN(D5:Q4, TRUE * TRUE * -FALSE & AVERAGE())

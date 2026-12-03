@@ -1,0 +1,8 @@
+#sheet v1
+A12= 1
+A2 = "two"
+A3 = TRUE
+B1 = COUNT(A1:A3)
+B2 = CO1NT(5, "x",& 6)
+#sheet v1
+ =A2 "tÿÿÿÿÿab\th\\\\\\\\\\\\\\\\\\\

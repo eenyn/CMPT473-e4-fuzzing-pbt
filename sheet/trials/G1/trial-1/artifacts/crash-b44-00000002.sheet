@@ -1,0 +1,6 @@
+#sheet v1
+
+
+SCRY15753 = 620 >= --42
+# a comment
+G3 = "" * --TRUE + "" * CONCAT(-FALSE * -FALSE >= FALSE / TRUE - -TRUE) <> TRUE * -FALSE & FALSE / AVERAGE(XBS6:I2220)

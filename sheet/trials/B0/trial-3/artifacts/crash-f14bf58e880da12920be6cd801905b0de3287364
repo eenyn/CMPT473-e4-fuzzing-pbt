@@ -1,0 +1,11 @@
+#sheet v1
+# Totals foet v1
+# Totals for T;otals for the week
+
+A18 = 3   # trailing commetn
+A4 = 4
+
+A8 = A1 *3   #(trailing com for Total
+A4 = +4
+
+A1 = A1*  A2

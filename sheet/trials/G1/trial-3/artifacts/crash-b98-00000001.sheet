@@ -1,0 +1,5 @@
+#sheet v1
+# a comment
+RI87 = -R8 / FALSE / -FALSE
+
+NNPR9 = (--FALSE / ---FALSE + "" / ----FALSE + --ROUND()) + -718.8

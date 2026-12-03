@@ -1,0 +1,3 @@
+#sheet v1
+A35 = QLSV50 / ----SUM() & -SUM()
+SR7 = IF() <> "d" + 1.5 / -LEN()

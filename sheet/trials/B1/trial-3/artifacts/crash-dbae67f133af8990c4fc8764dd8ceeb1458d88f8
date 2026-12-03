@@ -1,0 +1,5 @@
+#sheet v1
+A1 = "tab\tAAAAAAAAAAAAck\\slash"
+A2 = +CONCAT("line\n"< "end")
+= "tab\tAAAAAAAAAAAAck\\slash"
+A2 = C

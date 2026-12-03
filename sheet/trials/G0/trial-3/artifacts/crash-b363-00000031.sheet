@@ -1,0 +1,3 @@
+#sheet v1
+RYVP3026 = ---CONCAT(XD43:M83) * -AVERAGE() * -"" & O1 * -9.1 / ---E1 / SUM(N7:BC8, FALSE * FALSE * -TRUE + T8 & -TRUE * 1.7, ES3:O2461, FALSE + TRUE + FALSE / TRUE & -FALSE) * "o" / --G3 < "ToopC9" + -FALSE
+M2 = "C4" > TRUE - (FALSE / TRUE + -TRUE + -FALSE & --FALSE - TRUE <> FALSE / TRUE * --TRUE / E7 - "" * "N") & "" - FALSE * MIN() * ----QHUF9083 / TU9 - TRUE * S662 & -08.8

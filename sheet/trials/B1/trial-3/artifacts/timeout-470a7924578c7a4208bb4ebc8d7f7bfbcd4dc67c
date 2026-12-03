@@ -1,0 +1,6 @@
+#sheet v1
+A1 = 1
+A2 = "twZo"
+F6 = TRUE
+B1 = COUNT(C1:A6)
+#2 =COU²¯(A1:As)

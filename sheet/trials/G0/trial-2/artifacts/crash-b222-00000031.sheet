@@ -1,0 +1,5 @@
+#sheet v1
+# a comment
+JMMT1 = -MIN(J35:ZU8) == -1 + --COUNT()
+Z6124 = TRUE / -TRUE * -SUM() / "!M5m" < -84 * CONCAT()
+

@@ -1,0 +1,3 @@
+#sheet v1
+
+D655 = --AKRL17 * --IF(FOT31:IUS2, "" > -TRUE / --FALSE, TRUE + TRUE - TRUE - TRUE / FALSE * FALSE, TRUE - FALSE * FALSE) > "" / -(--TRUE / LF2 * (FALSE / FALSE * FALSE)) & -"" / -ROUND()

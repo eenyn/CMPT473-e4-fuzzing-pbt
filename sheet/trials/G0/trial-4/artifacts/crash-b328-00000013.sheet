@@ -1,0 +1,8 @@
+#sheet v1
+LRXRD81 = AVERAGE() > -V551
+JI36 = -1 * JB81 * X1 / X74 > FALSE
+
+
+
+
+# a comment

@@ -1,0 +1,8 @@
+#sheet v1
+# a comment
+
+VGSX9 = -TRUE & FALSE + -""
+E8 = (-TRUE == FALSE & TRUE * -(FALSE <= TRUE + FALSE))
+O7 = -"" & JC10 - ---FALSE & 9.9 + -NN6 - -----1 / 292.4 * 505.279
+N27 = MIN() / 8.3 == ("" * ---FALSE * ---TRUE)
+

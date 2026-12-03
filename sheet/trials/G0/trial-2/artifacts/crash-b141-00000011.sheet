@@ -1,0 +1,3 @@
+#sheet v1
+# a comment
+SVEDE92 = (AVERAGE(W7:Z1, TRUE, FALSE, TRUE) * TRUE) - (TRUE * --FALSE * --TRUE / ----FALSE / -TRUE + TRUE / --(TRUE / TRUE < FALSE / FALSE) - -FALSE / -(TRUE / FALSE * -TRUE) * TRUE) <= -"" & ---CONCAT() * -TRUE / -TRUE * TRUE

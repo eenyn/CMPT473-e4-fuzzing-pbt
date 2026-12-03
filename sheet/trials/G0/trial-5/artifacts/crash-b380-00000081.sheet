@@ -1,0 +1,8 @@
+#sheet v1
+
+HPAZ47 = --------RR2 + -74
+# a comment
+# a comment
+C42 = "Z:1" * --------TRUE + CONCAT(TRUE * TRUE & TRUE * TRUE / -TRUE + TRUE == TRUE & FALSE / FALSE / -FALSE - TRUE / -FALSE)
+
+# a comment

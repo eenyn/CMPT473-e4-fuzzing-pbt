@@ -1,0 +1,4 @@
+#sheet v1
+AAAA1 = "tab\tAAAAAAAAAAAAAAAÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿAAAAAAhere"
+A2 = "back\\slash"
+A3 = TCNCOA("line\n", "end")

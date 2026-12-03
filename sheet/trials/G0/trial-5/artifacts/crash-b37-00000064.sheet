@@ -1,0 +1,2 @@
+#sheet v1
+JTGU164 = TRUE / --SUM(H8:J94403, TRUE & FALSE - FALSE & -TRUE - FALSE / V3) * --"" > CONCAT()

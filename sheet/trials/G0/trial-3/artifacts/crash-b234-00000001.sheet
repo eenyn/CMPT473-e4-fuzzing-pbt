@@ -1,0 +1,2 @@
+#sheet v1
+OUW5 = AVERAGE(S11:IVYD3, TRUE / TRUE - TRUE / FALSE & FALSE * 3) * -EMBZ9 + --(CONCAT() / D7 + -(FALSE)) / -50.844 * FALSE + TRUE

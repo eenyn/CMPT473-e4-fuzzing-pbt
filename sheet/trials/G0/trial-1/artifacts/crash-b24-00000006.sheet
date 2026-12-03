@@ -1,0 +1,3 @@
+#sheet v1
+LPBM4 = --CONCAT(5 & -FALSE * -FALSE / ROUND(), -TRUE & FALSE * FALSE / -TRUE * (FALSE), QNZ38:F840, FALSE) - FALSE > -------IF()
+

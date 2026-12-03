@@ -1,0 +1,4 @@
+#sheet v1
+FA7 = -U68
+XMV9 = -AVERAGE(KT5:KYE9, -"", NW957:YJOK9, FALSE <= TRUE) >= "\tXz" - --TRUE
+# a comment

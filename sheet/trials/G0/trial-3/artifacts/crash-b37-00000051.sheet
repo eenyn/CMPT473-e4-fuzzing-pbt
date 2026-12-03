@@ -1,0 +1,3 @@
+#sheet v1
+DHYYR9 = -TRUE & MIN(LB404:M9) / "" + TRUE * IF() <> -R3651
+

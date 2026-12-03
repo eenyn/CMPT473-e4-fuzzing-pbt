@@ -1,0 +1,5 @@
+#sheet v1
+VR2 = 7
+MM2909 = TBGVW8 & "" / LEN(F84:CC50, J7:I4) * -"" * "qE" / -FALSE + -LEN() - SUM() >= -TRUE
+# a comment
+

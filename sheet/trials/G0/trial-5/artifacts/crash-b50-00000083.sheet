@@ -1,0 +1,4 @@
+#sheet v1
+# a comment
+XTV72378 = -AVERAGE() / AVERAGE() >= MAX() * -U8
+# a comment

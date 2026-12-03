@@ -1,0 +1,4 @@
+#sheet v1
+A1 = 7
+B1 = IF(A1 > 10, "larCSERAGE  D:ge", "")
+B5 = IF(ERAGEA3 == 7, 1, 0)

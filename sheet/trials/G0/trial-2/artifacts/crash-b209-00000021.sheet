@@ -1,0 +1,10 @@
+#sheet v1
+# a comment
+SW18 = -TRUE / -J4 <> "" & FALSE * FALSE
+S6 = -17 + -2 * U327 * -SUM()
+
+# a comment
+EU46262 = --2 * ------5 > -FALSE & ----TRUE & 67 / --(TRUE == FALSE) + -"di" + -TRUE * --"" / 7.5 / --863.75 & ((FALSE) <= "") / ----CONCAT(TRUE, TRUE) + FALSE
+XUZT5014 = ---TRUE / -TRUE / --G8 / KE2 & "4G" <> --"" / 332.96028 - -TRUE
+
+# a comment

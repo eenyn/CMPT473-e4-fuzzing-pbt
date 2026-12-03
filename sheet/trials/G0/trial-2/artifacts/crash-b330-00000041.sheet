@@ -1,0 +1,2 @@
+#sheet v1
+YXN6 = LEN(C1:KGI7) <= -ROUND()

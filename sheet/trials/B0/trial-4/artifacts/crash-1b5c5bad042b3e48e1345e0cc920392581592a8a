@@ -1,0 +1,4 @@
+#sheet v1
+A* = "plain"
+ LEN(A1)
+A4 = CONCAT("a",z"b\t\

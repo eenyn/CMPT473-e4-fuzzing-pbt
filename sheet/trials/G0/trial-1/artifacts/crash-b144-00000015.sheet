@@ -1,0 +1,4 @@
+#sheet v1
+EEIK7001 = -----"2" <= --0 / -FALSE
+W5 = "1!E" + --COUNT() <> "" + "e" + TRUE * (TRUE * -FALSE & "" / ---TRUE / TRUE * 13 / FALSE & -MIN(FALSE, TRUE, FALSE) / --FALSE >= ----TRUE - AL33113) * FALSE
+

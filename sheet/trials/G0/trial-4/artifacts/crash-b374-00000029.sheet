@@ -1,0 +1,4 @@
+#sheet v1
+NT6 = TRUE > "pzP" * 9.98 & FALSE
+
+NJJI1189 = -(TRUE * TRUE * TRUE + TRUE / -FALSE * MAX() & TRUE - TRUE / FALSE + -COUNT(TRUE)) / ROUND() <= -TRUE

@@ -1,0 +1,3 @@
+#sheet v1
+A1 = 1
+A7 =  COUNT(A22:AH2)

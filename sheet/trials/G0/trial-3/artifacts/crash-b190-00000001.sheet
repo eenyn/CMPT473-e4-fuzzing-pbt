@@ -1,0 +1,6 @@
+#sheet v1
+
+# a comment
+MLSPK4 = -AVERAGE(T5:R624, TRUE - TRUE & TRUE * FALSE, J9:W6, E3:O8, S8:P9, TRUE) / --97 - FALSE / "" * -47 > "v"
+V553 = -1281.7 + -T8 * (FALSE * -TRUE * --FALSE / FALSE >= 05.03) & -(TRUE / -TRUE) * -"" * -7 * MIN(FALSE - FALSE * FALSE & -FALSE + FALSE * TRUE / -TRUE * "") & (--IF()) / ---FALSE / ((TRUE) & "" * -ROUND() + -(FALSE) + -TRUE)
+# a comment

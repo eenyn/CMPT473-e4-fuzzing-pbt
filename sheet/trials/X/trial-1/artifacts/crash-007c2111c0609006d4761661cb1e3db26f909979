@@ -1,0 +1,8 @@
+#sheet v1
+M8 = TRUE / ( AVERAGE(+5:D3, U5:K4) -TRUE - ""
+# a comment
+C35 = TRUE & TRUE &2FALSE * TRUE
+H18 = TRUE + TRUE <= FALSE
+Q1 = TRUE
+X3 = FALSE
+

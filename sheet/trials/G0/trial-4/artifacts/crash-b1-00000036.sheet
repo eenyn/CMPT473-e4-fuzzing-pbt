@@ -1,0 +1,4 @@
+#sheet v1
+HQHPD71 = TRUE / ----LEN(FALSE * FALSE, QC3:A9, TRUE <> TRUE & FALSE, J6:T3, E9:Z8, TRUE, FALSE) / -4 >= MIN() / "o" - -FALSE
+
+FI3501 = "h"

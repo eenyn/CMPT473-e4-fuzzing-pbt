@@ -1,0 +1,2 @@
+#sheet v1
+SWXF28 = LEN(R12:U1, B91:Z9) * X3 / 1.9 * FALSE / 5.35

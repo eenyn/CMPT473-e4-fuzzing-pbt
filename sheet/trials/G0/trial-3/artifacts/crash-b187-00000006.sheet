@@ -1,0 +1,5 @@
+#sheet v1
+# a comment
+CPNO388 = LEN(-S4 + --TRUE * TRUE * ----TRUE <= ---ROUND(), TK174:J8, -5 > "" & -MIN(), -FALSE * L7, K3:FG205)
+
+# a comment

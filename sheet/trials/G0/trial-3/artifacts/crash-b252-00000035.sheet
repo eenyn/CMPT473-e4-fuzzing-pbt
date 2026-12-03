@@ -1,0 +1,5 @@
+#sheet v1
+E4 = --"WS" * "" / -----"HL" * "" <= ((FALSE <> TRUE) * ---FALSE * FALSE * 4 / FALSE - ---TRUE * ----TRUE / -0.8580 <> "" * 9782.8) * FALSE
+
+HFBNW20 = -TRUE * 37.7 * (---(TRUE <= TRUE) & -TRUE)
+POI363 = --"" <= MAX()

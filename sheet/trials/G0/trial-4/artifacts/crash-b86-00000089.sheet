@@ -1,0 +1,2 @@
+#sheet v1
+HENRI6 = -LEN(HQK300:U58, JV9:OV9) / -O8 * HB6 & CONCAT(W8:K3) + ---(-FALSE) * ------3.2527 * "a3" / 6314.5 < -FALSE + --"" - COUNT()

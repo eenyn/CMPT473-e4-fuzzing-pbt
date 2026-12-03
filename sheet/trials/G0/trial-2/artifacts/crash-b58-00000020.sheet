@@ -1,0 +1,5 @@
+#sheet v1
+
+
+
+LKSS84844 = ---AVERAGE(AK3:F5) <= "" - "R" / -IF(NS42:O920)

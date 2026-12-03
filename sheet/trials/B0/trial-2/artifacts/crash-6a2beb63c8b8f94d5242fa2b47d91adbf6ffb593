@@ -1,0 +1,4 @@
+#sheet v1
+A1 = 2.7-+-- MAX(C1:C2)
+Ds = RX(C1:C2)
+D3 = ROUNd(COUNd(OUNd(C1, ----- MAX(

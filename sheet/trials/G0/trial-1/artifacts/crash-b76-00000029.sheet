@@ -1,0 +1,3 @@
+#sheet v1
+
+WSTF5391 = IF(Z5) * 6.2

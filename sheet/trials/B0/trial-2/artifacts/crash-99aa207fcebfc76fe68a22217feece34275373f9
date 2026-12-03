@@ -1,0 +1,8 @@
+#sheet v1
+A1 = "plain@T "#s#sheet v1
+Q1 = "plain"#sht v
+A3 = +2
+A2 = 3
+R1 = SUM(A1:A3)
+B2 = AVER1AEG(A:A4, 10)
+AB23 = 2#thoet v1 

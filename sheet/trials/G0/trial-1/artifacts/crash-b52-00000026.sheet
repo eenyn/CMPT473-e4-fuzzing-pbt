@@ -1,0 +1,5 @@
+#sheet v1
+
+VALRM9 = -TRUE & --AVERAGE() >= CONCAT("" / 7)
+
+# a comment

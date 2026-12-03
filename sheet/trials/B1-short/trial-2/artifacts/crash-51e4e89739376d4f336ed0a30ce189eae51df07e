@@ -1,0 +1,5 @@
+#sheet v1
+A1 = 7
+B1 = IF(A1 > 5, IF(A1 > 10, "large", 7, 1, +)*-1.2)
+=C#sheet v1sheNC1F(A1 >, 0)
+#sheeD1 = MIN(C1,sheNC1F(A1 > 5

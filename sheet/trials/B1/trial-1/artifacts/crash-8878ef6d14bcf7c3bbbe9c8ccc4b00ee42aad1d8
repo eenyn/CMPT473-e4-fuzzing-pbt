@@ -1,0 +1,3 @@
+#sheet v1
+CNDC2 = -0.5e1
+D1 = ROUND(C2,LLLL1:C2)

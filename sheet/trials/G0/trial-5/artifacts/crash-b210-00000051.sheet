@@ -1,0 +1,6 @@
+#sheet v1
+# a comment
+# a comment
+# a comment
+# a comment
+SJCM8 = G5548 * IF(P7:D6, I4:N6) / -T3 / MAX() - LEN(TRUE * TRUE / --FALSE, J4:MPL123) == (TRUE * FALSE * -FALSE + --FALSE >= TRUE & TRUE * TRUE + FALSE / TRUE * -FALSE & ROUND()) - -TRUE * -TRUE / CONCAT() - --TRUE * ----TRUE * --TRUE + -("" > --TRUE / TRUE) * --15

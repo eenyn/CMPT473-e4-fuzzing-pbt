@@ -1,0 +1,10 @@
+#sheet v1
+K2 = Z981 & FALSE / --TRUE
+# a comment
+A94 = "7" <> ""
+W16 = --TRUE == --TRUE & ----FALSE / -45 / LEN() / CONCAT(Q72:W6, T2:DK40) / -----MIN(TRUE, FALSE) * 3.7
+D36 = TRUE * (+ALSE + TRUE * TRUE) * TRUE & 29 * "" & --TRUE - -AVERAGE(FALSE >= TRUE + FALSE, W2:D8) * --TRUE - ---7.7
+
+ZW53 = (FALSE / TRUE - FALSE / FALSE / -FALSE - FALSE * --FALSE <> FALSE + -TRUE + FALSE * FALSE) - "" / RC26 * 3 * XWYO9 * (-TRUE) * --FALSE
+ES1010 = -FALSE
+MQO8 = TRUE * TRUE / 953.0558

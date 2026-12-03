@@ -1,0 +1,4 @@
+#sheet v1
+JDRRSU3 = 85.58
+U3 = -IF(H5919:QL19) / "" / --"A"
+JGV2 = -(-TRUE / -TRUE * MIN() >= 16) & "U3" - --TRUE / TRUE * -FALSE / -"" * ----TRUE / CONCAT(H921:C8)

@@ -1,0 +1,4 @@
+#sheet v1
+# a comment
+SFT9 = (IF() * ---FALSE + SUM() * ---"" & ---MAX(FALSE)) / 363.294 * ROUND() <> ROUND(-(TRUE) - --TRUE, G4:R2) * ("" / --FALSE)
+LFLXT31 = -B70 / ---COUNT(FALSE & FALSE & TRUE <> TRUE * FALSE, F7:O8) - ---"l"

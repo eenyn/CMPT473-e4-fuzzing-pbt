@@ -1,0 +1,5 @@
+#sheet v1
+# a comment
+# a comment
+XG7 = F1 & ---ROUND(DY19:O58, G6:A2) * TRUE
+RGTW394 = LEN(Y9:V39) & -TRUE

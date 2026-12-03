@@ -1,0 +1,5 @@
+#sheet v1
+G213 = -71087.5 - IF()
+WSNGMDSULTRC3 = FALSE & TRUE
+YV1 = -CONCAT(T8:Y81, FALSE, D3:G8, X2:C4) & "s" * "" + FALSE * --IF()
+T914 = (-"" * MIN() * SUM(FALSE, TRUE, FALSE) & --TRUE == "rI")

@@ -1,0 +1,3 @@
+#sheet v1
+ALEN1 = "apple" == "apple"
+B3 = LEN(A3) >= 6

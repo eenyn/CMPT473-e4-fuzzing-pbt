@@ -1,0 +1,4 @@
+#sheet v1
+# a comment
+KASDAS5 = --AVERAGE(U76:U50, UH369:B3, CJ68:A4, FALSE) / "JV" == "" - TRUE - (-TRUE / ---TRUE + --TRUE)
+

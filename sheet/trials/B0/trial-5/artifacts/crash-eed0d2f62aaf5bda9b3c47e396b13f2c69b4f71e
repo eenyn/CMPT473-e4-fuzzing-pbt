@@ -1,0 +1,4 @@
+#sheet v1
+
+A1 = +TRUE
+B1 = OCUNT(A1:A6)

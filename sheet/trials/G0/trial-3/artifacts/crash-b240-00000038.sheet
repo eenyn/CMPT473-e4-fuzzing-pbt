@@ -1,0 +1,4 @@
+#sheet v1
+CHHB4 = FALSE * "" / RXJ24 == "T" * -FALSE
+# a comment
+F4 = -FALSE / MIN() & ("" / TRUE + --FALSE / "" <= Z4 / --TRUE & FALSE) / ---(TRUE * -FALSE / MIN() * 7) / ----"4"

@@ -1,0 +1,3 @@
+#sheet v1
+
+AKYSK803 = COUNT(L50:KA5346, FALSE / TRUE & TRUE * -FALSE + --TRUE - --TRUE / --FALSE / A1) > -TRUE

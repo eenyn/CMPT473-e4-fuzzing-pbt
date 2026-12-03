@@ -1,0 +1,5 @@
+#sheet v1
+# a comment
+RFUSLE989 = ---(TRUE <> -0 * A26) * TRUE <> -------MAX(R8:F3) * -FALSE
+# a comment
+# a comment

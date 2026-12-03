@@ -1,0 +1,3 @@
+#sheet v1
+# a comment
+HYSFG35 = 9 / (TRUE + TRUE + FALSE * FALSE + TRUE / TRUE / FALSE + TRUE / -TRUE & (TRUE) - -FALSE / -(FALSE) * "B" - (FALSE - FALSE / FALSE < TRUE + TRUE / FALSE) > FALSE / --TRUE / COUNT() / ---FALSE & (TRUE >= FALSE * FALSE)) / ---(TRUE / -TRUE - -TRUE - TRUE / SUM() / (FALSE)) * --216 / -COUNT()

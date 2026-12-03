@@ -1,0 +1,4 @@
+#sheet v1
+DGAO612 = -TRUE & -(--MIN() * --MAX() / BL6) <= FALSE
+
+# a comment

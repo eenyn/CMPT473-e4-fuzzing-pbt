@@ -1,0 +1,4 @@
+#sheet v1
+# a comment
+USDK3 = --TRUE & -SUM(FALSE, N2:H6, TRUE, FALSE) * -----1 * 62.9 * --FALSE / -B4 * -VM8320 + 4
+# a comment

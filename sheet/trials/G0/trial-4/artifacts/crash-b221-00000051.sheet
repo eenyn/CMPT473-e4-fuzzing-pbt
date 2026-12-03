@@ -1,0 +1,5 @@
+#sheet v1
+# a comment
+# a comment
+
+LRCW2 = -TRUE * 72 * -0.2 == ROUND() * ""

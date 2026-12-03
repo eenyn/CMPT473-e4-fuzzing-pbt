@@ -1,0 +1,5 @@
+#sheet v1
+IMH1 = -CONCAT() / LEN(R3602:F4, TRUE / FALSE - FALSE * TRUE * -TRUE & E2 & (FALSE > TRUE)) * 4 / -CONCAT(FALSE) <> ---T2 * TRUE
+# a comment
+KPLS1 = --(-FALSE / H1 & TRUE * FALSE / FALSE / --FALSE * ---FALSE) + FALSE - TRUE / ---"" <> (COUNT(P9:K2, L4:B5, X1:R3, FALSE, TRUE) <> --XA7)
+

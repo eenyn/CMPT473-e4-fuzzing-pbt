@@ -1,0 +1,10 @@
+#sheet v1
+ZBM6 = FALSE + 3.7
+
+# a comment
+BCL80182 = --"or" / FALSE - --(FALSE & -TRUE + FALSE * -FALSE / --TRUE & (TRUE) / SUM() - 1.8 <= -(TRUE)) >= "" / ---12
+# a comment
+O7 = -TRUE / (FALSE & --FALSE - -TRUE * --TRUE * AVERAGE(FALSE) & -TRUE / -"" * TRUE)
+A67 = MIN(M4:Z8, FALSE == TRUE, L5:I4) & -MIN()
+
+R291 = --FALSE * --TRUE / "" - (FALSE * FALSE) + FALSE * -TRUE / 2 * --TRUE * -"" / (TRUE <= TRUE + TRUE - TRUE) * -H338 < "" / --"" * --""

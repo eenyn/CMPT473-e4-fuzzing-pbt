@@ -1,0 +1,4 @@
+#sheet v1
+HQOAA79 = G2132 * TRUE * -("" >= FALSE * MIN(Q3:V1) / -9.71) * ----T4 + -IF(SVNA5:V4, GC85:Z59, TRUE * TRUE * FALSE & "" & "")
+# a comment
+J8 = TRUE + -(FALSE + TRUE - FALSE & TRUE < FALSE) - TRUE / -8.35 * ---TRUE + (FALSE * FALSE - -TRUE) * 3 * TRUE * TRUE * --FALSE & -C92 * -FALSE / -----"" * -CONCAT(E2:XK1, FALSE * FALSE >= FALSE + TRUE & FALSE + TRUE * FALSE * FALSE, FALSE - FALSE / FALSE) - FALSE * FALSE * "" / FALSE

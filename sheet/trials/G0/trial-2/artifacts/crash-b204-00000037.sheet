@@ -1,0 +1,5 @@
+#sheet v1
+
+# a comment
+
+HD7718 = --SUM(U9:I8, F1:Z6, TRUE) / -37 / TRUE / --FALSE < "S" * UYDF28 * FALSE

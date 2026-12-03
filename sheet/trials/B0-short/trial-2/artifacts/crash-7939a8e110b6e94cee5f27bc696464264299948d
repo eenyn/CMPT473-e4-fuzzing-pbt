@@ -1,0 +1,9 @@
+#sheet v1
+A1=1 
+ A2 = 2
+A6 = -+
+B1 =heet v1
+A1 = 1
+A2 = 2
+A6 = 3
+B1 = SUM(A2:A3, 10) SUM(A2:A3, 10)IF(A1 > 5, IF(A1 > *10, "la1ge",

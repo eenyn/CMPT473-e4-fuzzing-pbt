@@ -1,0 +1,4 @@
+#sheet v1
+
+PGIH31 = -COUNT() / -FALSE * --M70
+G8 = --"t" / -TRUE * "qDs" * --FALSE - 7.9 & TRUE - -MIN()

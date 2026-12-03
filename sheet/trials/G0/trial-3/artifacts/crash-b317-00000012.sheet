@@ -1,0 +1,5 @@
+#sheet v1
+# a comment
+
+SDDAO1 = Q8 * "" * "S" / LEN(I2:B5) / --AVERAGE() / "" / FALSE > -BLYPK6 & -FALSE
+

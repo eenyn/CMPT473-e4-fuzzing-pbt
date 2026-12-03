@@ -1,0 +1,3 @@
+#sheet v1
+# a comment
+EFWVN2 = -SUM() / -AVERAGE(NCJ410:J77) / -TRUE

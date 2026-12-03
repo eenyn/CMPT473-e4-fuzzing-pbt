@@ -1,0 +1,6 @@
+#sheet v1
+
+
+
+QITN800 = --2 / -AVERAGE(FALSE / TRUE, N5:C6) * TRUE / -(TRUE * -TRUE * TRUE - -TRUE * -MAX() & TRUE - -"" * -"" < -CONCAT())
+Q63 = 7 * "" / --GOY80 > --SL28938 - -(TRUE <= FALSE / TRUE) / FALSE / FALSE * LEN() * -"f"

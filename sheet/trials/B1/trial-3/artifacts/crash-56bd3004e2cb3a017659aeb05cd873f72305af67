@@ -1,0 +1,6 @@
+#sheet v1
+Q1 = 1
+A2 = "twZo"
+A6 = TRUE
+BROUND1 = COUNT(A1:A6)
+B2 =COUNT0(A1:A3)

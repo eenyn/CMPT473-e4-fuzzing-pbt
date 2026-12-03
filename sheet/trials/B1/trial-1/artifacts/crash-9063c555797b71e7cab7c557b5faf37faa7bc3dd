@@ -1,0 +1,8 @@
+#sheet v1
+C1 = 2.7
+C1 =5
+C2 = -1.5e1
+D1 = +++678
+B12 = MAX(C2:C1)
+D3 = ROUND(C1, 1)
+F4 = COUNT(C1:C2)

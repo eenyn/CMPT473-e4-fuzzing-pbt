@@ -1,0 +1,2 @@
+#sheet v1
+YUC2 = SUM() & -G7 + -IF() * "Ne" & -"" < -1 / -FALSE

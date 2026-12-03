@@ -1,0 +1,3 @@
+#sheet v1
+OCE71 = --COUNT(S6:N5, X7:L9, FALSE, TRUE, TRUE) * FALSE * ---TRUE - FALSE & XUHTQ4805 - SUM() <> MAX() * FALSE
+I4 = ":5S" / "\t" / FALSE > -TRUE

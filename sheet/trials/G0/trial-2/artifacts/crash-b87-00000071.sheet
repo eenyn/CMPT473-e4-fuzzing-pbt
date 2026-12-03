@@ -1,0 +1,4 @@
+#sheet v1
+EKOL197 = COUNT(-ROUND() - P2 >= "a" * TRUE) & -72.9 < 0.4 & ----""
+
+

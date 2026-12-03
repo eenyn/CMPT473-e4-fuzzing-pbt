@@ -1,0 +1,5 @@
+#sheet v1
+
+N20 = (-TRUE)
+
+RSOL4 = -FALSE + FALSE / -MAX() * IF(FALSE * TRUE + TRUE >= TRUE / FALSE) / TRUE - COUNT(H3) == ROUND(MIN(), TRUE == TRUE / TRUE + TRUE, QW1:S9) / " "

@@ -1,0 +1,4 @@
+#sheet v1
+PEPV2 = -MIN() < IF()
+N7 = (FALSE + -TRUE * --TRUE + (TRUE == FALSE) - -L5 * FALSE - ---FALSE / ---FALSE + "" * --F7 / -"" + -(TRUE * TRUE <> TRUE) / LFT3 + (FALSE + TRUE - TRUE & TRUE / TRUE / FALSE & TRUE / COUNT() & FALSE / TRUE * FALSE * --FALSE / ROUND(TRUE)) <= FALSE)
+# a comment

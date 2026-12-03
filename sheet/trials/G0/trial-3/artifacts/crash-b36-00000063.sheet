@@ -1,0 +1,4 @@
+#sheet v1
+XIXKSF9644 = --AVERAGE(-TRUE / -V7 + ---FALSE > TRUE / --TRUE * CONCAT(FALSE) / --IF(), FALSE / TRUE * --TRUE > -TRUE / 0 + "", F896:MRE850, TRUE * TRUE / -TRUE >= -FALSE)
+
+

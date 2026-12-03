@@ -1,0 +1,3 @@
+#sheet v1
+
+GDDH801726 = --8 * LEN() <> -FS8 / N1 / LEN() * --((FALSE + FALSE * FALSE / FALSE == FALSE + FALSE - TRUE / TRUE))

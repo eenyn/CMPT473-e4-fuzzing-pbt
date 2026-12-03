@@ -1,0 +1,2 @@
+#sheet v1
+IQH72 = COUN11 & "" / 9.25 * LEN(N9:K65)

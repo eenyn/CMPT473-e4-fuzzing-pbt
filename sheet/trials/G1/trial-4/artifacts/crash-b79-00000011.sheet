@@ -1,0 +1,16 @@
+#sheet v1
+# a comment
+LS13779 = 28
+
+# a comment
+
+LWIH4 = 835 * V2
+Q68 = COUNT(H4:T9, FALSE) * TRUE
+
+# a comment
+# a comment
+VBR273 = --TRUE * AVERAGE(FALSE) / COUNT(FALSE, TRUE) < -FALSE + TRUE * -TRUE / -FALSE & AVERAGE() / -(TRUE) & FALSE / TRUE / TRUE / D5 / M6 / GC54
+# a comment
+S74889 = TRUE - TRUE & TRUE / TRUE + TRUE & FALSE
+B94 = TRUE / FALSE
+# a comment

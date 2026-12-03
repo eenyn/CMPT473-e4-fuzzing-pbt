@@ -1,0 +1,3 @@
+#sheet v1
+
+ERCZ3 = X4 * -SUM(FALSE & COUNT() + TRUE * FALSE / FALSE / FALSE * (FALSE < FALSE) + TRUE >= --FALSE + (TRUE) * -TRUE) < TRUE

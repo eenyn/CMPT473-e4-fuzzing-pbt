@@ -1,0 +1,3 @@
+#sheet v1
+GAAD296 = --C91 * (A6 & -"" + ---TRUE * -4 + ---TRUE / SUM() * (FALSE + TRUE <> FALSE - FALSE - FALSE * TRUE) - AVERAGE() / --COUNT() / TRUE / FALSE) + CONCAT(TRUE - TRUE * FALSE + TRUE < FALSE - FALSE - FALSE * -FALSE) / FALSE / -"" * 9.13 - ---TRUE & COUNT(I1:V8, PF4:CHX7) / PMMB1843
+# a comment

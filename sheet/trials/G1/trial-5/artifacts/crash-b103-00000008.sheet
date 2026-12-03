@@ -1,0 +1,8 @@
+#sheet v1
+AJTWRA4 = "" + CONCAT(H18:K6) - -SUM() - -FALSE
+H2 = PAPSA3 <> (--"" / ---D2 / --0 + -EF3 * LEN() - RFCKV86 >= TRUE * ----SUM(TRUE))
+J97 = Z381 - O6 <> "RNf"
+
+CMG2 = --AVERAGE() / (FALSE * --FALSE * -U4 * ----FALSE + (FALSE & FALSE < FALSE) * ROUND(B5:E2, FALSE, FALSE) >= 35 / COUNT())
+XZ8 = 19.2
+NE48 = -MAX() / TRUE * (-FALSE * -TRUE + TRUE)

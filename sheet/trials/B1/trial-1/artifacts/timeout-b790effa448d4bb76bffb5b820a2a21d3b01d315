@@ -1,0 +1,3 @@
+#sheet v1
+I1 =SUM(AG1:B2)
+C2 = MAX(E1:B3, 9)

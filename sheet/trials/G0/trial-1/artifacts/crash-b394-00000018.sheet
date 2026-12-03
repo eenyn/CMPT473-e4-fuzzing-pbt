@@ -1,0 +1,5 @@
+#sheet v1
+GE6980 = 0.5 / SUM(B58:V4, TRUE - -FALSE & FALSE * -FALSE) / 6277.385 - "iX" - TRUE / --"h" > AVERAGE()
+LUMF5 = -QKWSYD35 > -TRUE
+
+# a comment

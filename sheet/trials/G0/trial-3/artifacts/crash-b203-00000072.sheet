@@ -1,0 +1,3 @@
+#sheet v1
+# a comment
+QYCA1 = -FALSE & -LEN() >= AVERAGE() * -TRUE / --TRUE

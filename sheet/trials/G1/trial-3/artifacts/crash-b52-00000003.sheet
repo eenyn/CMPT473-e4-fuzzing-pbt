@@ -1,0 +1,11 @@
+#sheet v1
+DUP7 = -----FALSE
+# a comment
+T6 = -R8 <> CONCAT(-7 + (FALSE <> TRUE) * T72 > FALSE / LEN() - FALSE * TRUE / FALSE / ---TRUE + TRUE * FALSE * 1.2 / --F4)
+QZ3 = -MIN(VL2:FYY2295, NC250:ZH3, FALSE < TRUE * FALSE, X9:N8, TRUE == TRUE, FALSE)
+AH9 = -FALSE & LEN(TRUE * -FALSE / --TRUE)
+V1431 = YYQ347 / LEN(FALSE) * --TRUE / -4.51754 + FALSE / 3.8 / -COUNT() <= -FALSE * COUNT(FALSE <= TRUE, U8:T3, FALSE, FALSE) * "8Y" + FALSE + MAX()
+# a comment
+ID6 = ---TRUE / ----FALSE > CONCAT() & --FALSE / 1.0 / SUM() / FALSE * FALSE / ---COUNT()
+SRJLNDQ2 = TRUE * -"" + --(TRUE & FALSE)
+F4 = TRUE & -LEN() * ----FALSE <= ---(FALSE)

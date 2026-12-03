@@ -1,0 +1,4 @@
+#sheet v1
+ODFIPZN2 = -""
+T47 = -IF() * -SUM(V1719:K8, FE416:JF7, SLI28:BN1148)
+Y7575 = --IF() <> H879 - FALSE

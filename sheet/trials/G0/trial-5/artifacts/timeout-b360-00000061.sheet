@@ -1,0 +1,3 @@
+#sheet v1
+
+P1 = (CONCAT(W1:T11, TRUE & FALSE, S9:X9, R2:B1))

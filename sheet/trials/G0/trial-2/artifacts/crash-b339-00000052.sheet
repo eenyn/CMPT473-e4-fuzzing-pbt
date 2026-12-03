@@ -1,0 +1,6 @@
+#sheet v1
+# a comment
+O5 = (FALSE & COD19) * ----LEN(H5:UU7, FALSE, X2:J9) - -COUNT()
+D676 = 8.44 * -TRUE
+QTCBS1 = 9
+UJB730 = -80.2 / "w9u" / "s" * -TRUE + -ROUND(FALSE) - "b"

@@ -1,0 +1,3 @@
+#sheet v1
+# a comment
+BQYBC1 = TRUE & IB8 / -FALSE & COUNT() < MIN()

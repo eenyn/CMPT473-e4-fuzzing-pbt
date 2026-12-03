@@ -1,0 +1,3 @@
+#sheet v1
+
+UGLT420 = --(TRUE) <= D8 / ---LEN() * SUM(M6 + "" * (TRUE <> FALSE) + TRUE / TRUE * -FALSE / --TRUE * --TRUE / (FALSE - FALSE > FALSE) & -MAX())

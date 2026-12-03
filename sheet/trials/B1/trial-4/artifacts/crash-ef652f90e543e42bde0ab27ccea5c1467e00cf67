@@ -1,0 +1,4 @@
+#sheet v1
+A1 = "plain"
+SUMA2 = "say \"hi\"\n"
+A4 =T("a", "b")

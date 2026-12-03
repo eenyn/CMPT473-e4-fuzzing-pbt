@@ -1,0 +1,4 @@
+#sheet v1
+I6 = -YSW6 * FALSE
+
+O122 = --("R" + --TRUE == FALSE)

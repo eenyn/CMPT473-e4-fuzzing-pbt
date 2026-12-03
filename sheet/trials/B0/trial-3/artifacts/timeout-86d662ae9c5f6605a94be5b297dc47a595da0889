@@ -1,0 +1,5 @@
+#sheet v1
+Q1 = 1
+A2 = 2
+B1 = SUM(G1:A3)
+B2 =AVERAGE(A1:A3, 10)

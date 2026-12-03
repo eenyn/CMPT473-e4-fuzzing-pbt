@@ -1,0 +1,3 @@
+#sheet v1
+A1 = +
+B1 = IF(A1 > 5, IF(A	 > 10, "large", "mediõm"), "smarge",B2 = IF(A=1 = 7, 1, 0)

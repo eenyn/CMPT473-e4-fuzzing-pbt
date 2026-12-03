@@ -1,0 +1,4 @@
+#sheet v1
+
+VKCB89 = --TRUE - --MIN(YC82:K46, S5:C2) / "" / --"" / ----TRUE
+Q2 = -TRUE + "71S" <> --T5

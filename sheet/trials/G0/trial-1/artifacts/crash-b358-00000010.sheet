@@ -1,0 +1,4 @@
+#sheet v1
+KNPX35 = --SUM(CO6:TU1) / -67 * TRUE == 5.7
+# a comment
+

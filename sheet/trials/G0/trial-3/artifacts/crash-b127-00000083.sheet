@@ -1,0 +1,3 @@
+#sheet v1
+LW6 = -TRUE / L1 * FALSE <> O2 * --LEN(MR861:F5) * FALSE & G151 / -4.82 + --3
+QKGL88 = ("7" / -FALSE * --(FALSE + FALSE)) * FALSE * "t"

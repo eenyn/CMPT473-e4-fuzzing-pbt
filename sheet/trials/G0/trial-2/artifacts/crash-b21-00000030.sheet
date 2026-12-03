@@ -1,0 +1,3 @@
+#sheet v1
+RW847 = -(AVERAGE(TRUE, TRUE, TRUE) / (FALSE + FALSE + TRUE >= -TRUE) == MAX() & "3" - TRUE) + "" + ""
+VTUQ80 = TM1

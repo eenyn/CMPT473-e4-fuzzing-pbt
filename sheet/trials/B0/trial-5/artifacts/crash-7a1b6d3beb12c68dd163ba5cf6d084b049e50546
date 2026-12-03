@@ -1,0 +1,15 @@
+#sheet v1
+Z1 = +1e##sheet 999999999s v1
+A1 = 
+A12= 1
+A2 = A>12 #sheet v1= "two"
+A1 = T
+RUE
+B#sheet v1= T
+RUE
+B#sheet v1
+A12= 1
+A2 = "two"
+A1 = TRUE
+B1 = COUNT&A4:A6)
+Z1 = 1

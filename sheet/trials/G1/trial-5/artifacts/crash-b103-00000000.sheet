@@ -1,0 +1,12 @@
+#sheet v1
+H9785 = --LEN(MVS694:B528) * ---1.1 * "" - K9 == ("!" * "") / --FALSE - 28.2
+H63 = ---"p"
+
+PU5 = -TRUE
+Q1 = FALSE < ---"R" * FALSE + --TRUE * ----FALSE / D1 / -AVERAGE(FALSE < TRUE) * TRUE / AVERAGE(HD5:A11, SC6:A11, FALSE & FALSE, FALSE < FALSE, TRUE) - --FALSE
+GLCP1 = ---B7 / -(---TRUE <= TRUE / FALSE & TRUE + FALSE - FALSE * FALSE * FALSE * -TRUE / --TRUE)
+Y4 = --FALSE * (TRUE <> TRUE) / -(TRUE + FALSE > FALSE) / -(TRUE + TRUE / TRUE) & -(FALSE & FALSE) * -P7 * "" + -----(FALSE <= TRUE)
+
+CDU75 = TRUE > M8 - -P4 & (TRUE) - -FALSE + U5 * ----TRUE / -(TRUE & TRUE) / --E95
+# a comment
+

@@ -1,0 +1,6 @@
+#sheet v1
+TUSONMD4 = AVERAGE() * "w" * -TRUE / -TRUE <= 5 * TRUE
+
+
+
+

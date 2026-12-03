@@ -1,0 +1,6 @@
+#sheet v1
+
+# a comment
+
+MRST340 = -W9 / "" / -LEN(TRUE, TRUE) * ----Z3 / ("" == -TRUE & -FALSE) / -(TRUE & -TRUE * TRUE == -TRUE & (FALSE)) + ((FALSE) * TRUE <= FALSE / FALSE & TRUE + LEN() & FALSE / -FALSE * "" * -(FALSE)) / -(FALSE / -TRUE & (FALSE) - --FALSE <= FALSE * --FALSE & FALSE * --TRUE) & TRUE * "g" - IF(FALSE / TRUE / -TRUE < TRUE & TRUE & -TRUE, TRUE * FALSE == TRUE, TRUE + TRUE >= TRUE + FALSE) * -TRUE * C39
+

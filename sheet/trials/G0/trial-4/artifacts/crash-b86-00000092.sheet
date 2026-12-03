@@ -1,0 +1,5 @@
+#sheet v1
+G8 = -CONCAT(-FALSE) >= (--AVERAGE(V4:H4)) & -L8 / -""
+# a comment
+VPRJG5 = -FALSE == -TRUE / "FR" & -G3
+

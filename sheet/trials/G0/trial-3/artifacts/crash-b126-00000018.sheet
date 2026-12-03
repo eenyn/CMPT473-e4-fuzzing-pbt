@@ -1,0 +1,3 @@
+#sheet v1
+
+AUNVD1575 = AVERAGE() > -(FALSE - TRUE + TRUE / TRUE * -FALSE & FALSE / TRUE / (TRUE) & ---TRUE & -V4) / -AVERAGE() * ---FALSE / 6

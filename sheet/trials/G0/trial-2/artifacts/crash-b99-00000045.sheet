@@ -1,0 +1,9 @@
+#sheet v1
+
+# a comment
+# a comment
+# a comment
+C40 = --"m" & TRUE * TRUE * H9
+# a comment
+VQ6 = -(FALSE <= TRUE & FALSE) / --TRUE * -(-FALSE <> FALSE * --FALSE) >= -TRUE
+UREOK3 = TRUE / -FALSE / --TRUE - FALSE * (FALSE) * H2 - -MAX(FALSE) & "" - MIN(F5:M9, TRUE, TRUE, FALSE) - TRUE == "z"

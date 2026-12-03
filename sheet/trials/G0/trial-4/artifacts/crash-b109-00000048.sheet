@@ -1,0 +1,4 @@
+#sheet v1
+TORA79 = "" * -SUM(VS4:X8, TRUE == FALSE, Q6:V4) / "" / TRUE & FALSE + -22173.01 + LEN()
+
+# a comment

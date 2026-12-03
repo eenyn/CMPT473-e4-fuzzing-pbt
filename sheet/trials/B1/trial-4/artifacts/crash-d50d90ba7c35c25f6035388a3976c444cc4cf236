@@ -1,0 +1,3 @@
+#sheet v1
+AA3 = TRUE
+B2 = COUNT(+, "", x6)

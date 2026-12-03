@@ -1,0 +1,8 @@
+#sheet v1
+
+
+BRYWA7 = -SUM(VQ3996:W3, G69:M539, BP21:KK8, H8:K6, Y1:Z2, D8:K9, FALSE) / V82
+# a comment
+# a comment
+# a comment
+

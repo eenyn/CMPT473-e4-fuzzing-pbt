@@ -1,0 +1,2 @@
+#sheet v1
+EQCN7833 = ---"" / MAX(M3:O7) / AVERAGE() / (85 & (-TRUE) >= Z2 + -(FALSE / FALSE & FALSE * TRUE / -FALSE) * "" / ---COUNT(M3:Y5, TRUE)) <= ---FALSE / -""

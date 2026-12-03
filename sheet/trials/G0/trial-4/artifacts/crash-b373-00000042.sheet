@@ -1,0 +1,4 @@
+#sheet v1
+MCEL17 = "e" * FALSE / 8 / FALSE & ---ROUND() == --IBM5
+
+

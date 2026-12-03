@@ -1,0 +1,3 @@
+#sheet v1
+M97 = CONCAT(N2:CLOG52, TRUE / FALSE & TRUE / TRUE > FALSE * TRUE, H7:UH21, TRUE) * ---"" * ---CAUB4 + FALSE + --"" * -MAX((TRUE + TRUE == FALSE) * TRUE)
+J108 = ("" == 8) + --TRUE <> TRUE + 22.0

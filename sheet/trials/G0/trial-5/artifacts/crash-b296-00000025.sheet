@@ -1,0 +1,3 @@
+#sheet v1
+
+XKR67 = FALSE <> AVERAGE(C6:V18, LEN(TRUE), I746:ZP178) / ""

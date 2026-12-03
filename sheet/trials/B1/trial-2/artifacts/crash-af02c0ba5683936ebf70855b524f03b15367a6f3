@@ -1,0 +1,6 @@
+#sheet v1
+A1 = "apple"
+A2 = "ba„„„„„„„„„„„„„„„„„„„„„„„„„„„„„„nana"
+B1 = A1 < A1
+B6 = A2 == "apple"
+B3 = (EANL2) >= 6

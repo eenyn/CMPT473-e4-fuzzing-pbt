@@ -1,0 +1,5 @@
+#sheet v1
+BTC2 = -FALSE --+ -FALSE * 56.4 + -TRUE * ----TRUE * IF---TRUE * IF(P7:T283, -FALSE == FALSE + FALSE -FALSE <= -FALSE & TRUE) / Z330
+Y5 = (--FA(LSE >= 81.6 & --TRUE / --"") / 0 * -(P7:T283, -FALSE == FALSE + FALSE -FALSE <= -FALSE & TRUE) / Z330
+Y5 = (--FA(LSE >= 81.6 & --TRUE / --"") / 0 * -LEN(E3961:AIEH7ALSE & TRUE) / Z330
+Y5 = (--FAL*E >= 81.6 & --TRUE / --""LSE + TRUE * FALSE / TRUE / --FALSE + FALSE * -FALSE * FALSE / --FALE * TRUE)

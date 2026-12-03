@@ -1,0 +1,7 @@
+#sheet v1
+# a comment
+RRF332 = --FALSE * "x" <= -42.9 + MIN(W8:BQ1)
+XII6 = FALSE + -(FALSE & TRUE + FALSE * TRUE) / --TRUE / TRUE / (IF() / FALSE - --5) * AVERAGE() - 20.387 / TRUE / ROUND(-TRUE / MIN() / 5.9) & MAX(TRUE - FALSE / TRUE, TRUE * FALSE) / -FALSE * FALSE / "" <> -COUNT(FALSE / TRUE / FALSE & -FALSE - 8, -FALSE / -FALSE, TRUE / TRUE > TRUE + TRUE * TRUE & FALSE, O9:J63, TRUE & FALSE >= FALSE - TRUE, TRUE <> TRUE)
+# a comment
+
+

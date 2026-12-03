@@ -1,0 +1,3 @@
+#sheet v1
+CIIIIIIIIIIIIIIIII1 =FALSE# Ranges say sheet v1C1,1)
+D4 = COUNT(C1:C2)

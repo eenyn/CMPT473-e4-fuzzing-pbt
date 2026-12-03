@@ -1,0 +1,6 @@
+#sheet v1
+XSB92969 = -NE5
+O1 = TRUE == LEN(-U7, VRN5:PL32) * --("" <> ------FALSE)
+W8465 = -----"" & (----TRUE) * ------Q64 * FALSE
+DW94 = TRUE
+G568 = (-FALSE + UN7 < FALSE / -TRUE + V8 & (TRUE > TRUE) + M7 & (TRUE < TRUE * TRUE)) == H32

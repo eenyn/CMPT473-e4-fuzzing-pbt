@@ -1,0 +1,5 @@
+#sheet v1
+A1 = 2.0
+A2 = "total: " & A1
+A3 = LEN(A2)
+A4 = +ALSE & "!"

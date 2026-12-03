@@ -1,0 +1,3 @@
+#sheet v1
+# Ranges may cover 
+I2  = SUM(D1:N5, 4)

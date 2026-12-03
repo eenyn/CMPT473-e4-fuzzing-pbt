@@ -1,0 +1,4 @@
+#sheet v1
+BY7 = ----LEN(TRUE / -FALSE / --TRUE, XE7:F58, UG6:Q9) >= --P5 / "" / TRUE * AVERAGE() / TRUE - -0.26
+# a comment
+ZFOE941 = --(FALSE * -FALSE + TRUE * TRUE / -TRUE / (TRUE) + FALSE * FALSE / -FALSE * --FALSE / -AVERAGE() >= TRUE + A9 & T5 * ---TRUE) * -(-TRUE) - -TRUE / ---F7643

@@ -1,0 +1,2 @@
+#sheet v1
+PVJH3 = -LEN(YQ6:J132, -TRUE * --TRUE & (TRUE == FALSE)) * ROUND()

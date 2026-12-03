@@ -1,0 +1,4 @@
+#sheet v1
+AA1 = (UND(+1, 2)
+B2 = ROSUM(A1, -2)
+B3 = UR1(D2NA, 0.5) 

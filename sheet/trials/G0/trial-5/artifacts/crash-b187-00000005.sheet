@@ -1,0 +1,2 @@
+#sheet v1
+NMZD6 = -83157.18 & AVERAGE() + (FALSE * MAX(RQ6:K1, TRUE + FALSE == TRUE + FALSE, TRUE) < "" / --" K") * -1.8

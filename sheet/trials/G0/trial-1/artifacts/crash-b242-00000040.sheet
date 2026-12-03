@@ -1,0 +1,6 @@
+#sheet v1
+
+# a comment
+
+AL4 = --COUNT(M9:H9) < (-A7 * -FALSE + -Q1 * -TRUE / A66 * FALSE >= IF(TRUE) / -FALSE / YGK72 * --MN5)
+GCWN6 = IF()

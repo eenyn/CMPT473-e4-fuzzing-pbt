@@ -1,0 +1,6 @@
+#sheet v1
+S481242 = --FALSE
+
+# a comment
+
+XJD38528 = "" * -TRUE & --"" / ---"" / -LEN() / (TRUE + FALSE & FALSE + FALSE * TRUE * FALSE & T4 <> CONCAT()) * -FALSE + -CONCAT() / FALSE / ------TRUE

@@ -1,0 +1,5 @@
+#sheet v1
+# a comment
+# a comment
+
+D5 = MIN(D7:SZ3, NT3:F4) <= 1 + 16 - 0711533

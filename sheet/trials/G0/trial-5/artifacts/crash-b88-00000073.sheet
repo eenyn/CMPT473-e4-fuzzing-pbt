@@ -1,0 +1,3 @@
+#sheet v1
+# a comment
+PWRGI2 = TRUE + -------(TRUE <> FALSE) / --86 / IF(BGSH5:ID5, FC88:Z19566) & MIN(-I5 & LEN(TRUE)) * 4

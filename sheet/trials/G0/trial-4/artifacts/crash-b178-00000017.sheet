@@ -1,0 +1,4 @@
+#sheet v1
+KZMCSW5 = 039.42
+DT3 = --9.4 * (CONCAT() / TRUE) * TRUE
+

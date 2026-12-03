@@ -1,0 +1,5 @@
+#sheet v1
+A1 = 1& A1 *+ x#
+0
+A2 = A1 * 2 + 3
+A3 =xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx (A2 - A1) / 4

@@ -1,0 +1,5 @@
+#sheet v1
+A2 = "plain"
+KA6 = "ay \"šš_______ =______\"hi\"\n"
+AS3 = +LEN(A2)
+I4 = CONCAT(""," ba")

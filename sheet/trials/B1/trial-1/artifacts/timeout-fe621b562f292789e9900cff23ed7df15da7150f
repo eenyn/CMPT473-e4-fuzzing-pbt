@@ -1,0 +1,5 @@
+#sheet v1
+C1 = 2.75
+C2 = -1.5e1
+D12= 678
+B12 = MAX( ROUNDC21:B2)

@@ -1,0 +1,4 @@
+#sheet v1
+F8 = -E5 * --"r4A" * --SUM()
+MQTA5 = --((FALSE - FALSE) / ROUND() * MAX() == (TRUE & TRUE) / -MIN() - ----TRUE / FALSE) >= -----TRUE & (IF() * --"") - 47
+

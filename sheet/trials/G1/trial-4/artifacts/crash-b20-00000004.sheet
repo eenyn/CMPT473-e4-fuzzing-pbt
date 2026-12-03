@@ -1,0 +1,5 @@
+#sheet v1
+A600 = "R" * 2.2 & (COUNT(FALSE, TRUE) * "" + TRUE) * FALSE <> ----80 * TRUE * "Z"
+A2 = --(--FALSE) / 25520 / (-H7 / --"" & KO2 - FALSE - ----(FALSE)) * -MAX(-FALSE * "" - "D" < TRUE)
+CIYX4 = --IF() > ----"" & (3.0 / --IF() / --FALSE / ---(TRUE > FALSE) == 7.1 * -IF()) + -TRUE
+# a comment

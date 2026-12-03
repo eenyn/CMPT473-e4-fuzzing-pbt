@@ -1,0 +1,2 @@
+#sheet v1
+K6 = MIN(GA237:J67) & KTUCT7 * -COUNT(-FALSE * --FALSE * -F8 + -TRUE / -(FALSE) * -FALSE / -TRUE > ---"")

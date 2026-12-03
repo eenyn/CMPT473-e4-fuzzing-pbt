@@ -1,0 +1,5 @@
+#sheet v1
+
+# a comment
+B7 = ---AX1 / 5.5
+DLPF38 = J2 / --(FALSE) * -FALSE * TRUE & -FALSE / -MIN(VB7:E3, KOS18:VJ58)

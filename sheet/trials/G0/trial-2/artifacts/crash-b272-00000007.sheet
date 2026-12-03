@@ -1,0 +1,5 @@
+#sheet v1
+
+# a comment
+G96 = O6 - -SUM() - -LEN() + "g" & --COUNT(FALSE) & LEN(WG2:TD56, E2:L3, P8:O1, TRUE, FALSE) + -LEN() + 630.1 & TRUE & -FALSE * --626 <= KB5
+AERKGRX6 = "" / -"7v" / -FALSE

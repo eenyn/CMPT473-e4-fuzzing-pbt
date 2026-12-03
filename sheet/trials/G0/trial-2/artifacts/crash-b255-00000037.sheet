@@ -1,0 +1,4 @@
+#sheet v1
+# a comment
+
+NVHX1770 = --IF(YJTL522:E20) > -FALSE * COUNT(H3:UH2909, FALSE * TRUE, TRUE & TRUE * TRUE) / OP3 * FALSE

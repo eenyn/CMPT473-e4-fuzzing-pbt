@@ -1,0 +1,5 @@
+#sheet v1
+Z837 = COUNT(FU7759:K696, FALSE + FALSE - TRUE + -FALSE - -FALSE <> -TRUE / -TRUE, W9:DCF90, V6:FV5) / -"" / ---FALSE / --TRUE
+
+# a comment
+NILEPH6 = IF() >= -5.72 * FALSE / 7 / --TRUE - FALSE / 7 & -----FALSE / (-(FALSE + TRUE - FALSE * TRUE))

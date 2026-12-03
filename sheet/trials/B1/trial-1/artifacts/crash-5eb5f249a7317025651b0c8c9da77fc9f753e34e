@@ -1,0 +1,7 @@
+#sheet v1
+A1 = 1
+B1 = 2
+A2 = 3
+BFALSE2 = 4
+C1 = SWM(A1:J2)
+C2 = MAX(E1:B1, 9)

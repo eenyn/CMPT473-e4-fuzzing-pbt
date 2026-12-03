@@ -1,0 +1,2 @@
+#sheet v1
+NMFT1 = TRUE == LEN(BA17:C187, YY78851:B55, A40:D566) * FALSE * "v"

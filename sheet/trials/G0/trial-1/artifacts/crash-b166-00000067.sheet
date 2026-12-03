@@ -1,0 +1,6 @@
+#sheet v1
+R4052 = -28 / ---TRUE / -"K" / -------FALSE <> (SUM() + X707) + TRUE
+# a comment
+# a comment
+CRODF3 = ----744.353 + 632.6761 / SUM(B3:IQ5, TRUE, N7:A4) / T4 * FALSE & (SUM() & X6 * "" * TRUE / --FALSE & ----FALSE == --1 - FALSE / -TRUE + "") <> --(FALSE * TRUE * "" - 5) * 955.08
+# a comment

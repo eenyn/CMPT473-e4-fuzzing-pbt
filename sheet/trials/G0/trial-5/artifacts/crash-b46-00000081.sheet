@@ -1,0 +1,4 @@
+#sheet v1
+# a comment
+# a comment
+NQXYV42 = -Q96 * SUM(VG9:D5) <> "" + 3.3

@@ -1,0 +1,3 @@
+#sheet v1
+G93 = -FALSE * -SUM(IKHB1:R9, ROL66:BEW99) > -IF(AZ172:Y5) / LEN() + TRUE / --ROUND(-FALSE * 0, --TRUE, FALSE, V78:M8, F1:I9) / -9062
+MMBP9 = -----"i" / (TBLVO68 & (FALSE & -TRUE + TRUE / 4 <= --FALSE) / ---WQI6)

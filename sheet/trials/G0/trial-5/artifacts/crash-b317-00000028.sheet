@@ -1,0 +1,5 @@
+#sheet v1
+G190 = 52894 * -"vH" / -COUNT() - --"d" / --AVERAGE(E69:KU1, TRUE) + --"" - SUM() + "4" * -"" & ----83.6668107 >= 8 / -ROUND(KD9:ELTE5) * TRUE / 91.0
+GBFL2 = "N" * (-"" > TRUE & -FALSE * 3 / --FALSE - --FALSE) * -(FALSE * TRUE * --TRUE * -G4 & FALSE / "" * M6 / FALSE > "" + ----FALSE) * ROUND() & ---(SUM() / -7.3) + FALSE
+# a comment
+F3 = ----(FALSE / TRUE & FALSE / FALSE * --TRUE) >= -TRUE * (TRUE) / (FALSE <= TRUE) * MIN(TRUE) / ---TRUE * "" * COUNT(Y8:E7, C4:C9) * -838 + FALSE - TRUE & ((TRUE & FALSE <= TRUE) & 78 * -E4 - COUNT())

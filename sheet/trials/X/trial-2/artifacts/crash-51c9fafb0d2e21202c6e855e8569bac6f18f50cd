@@ -1,0 +1,2 @@
+#sheet v1
+Q13 =2 -((FALSE) * -"" / AVERAGE() - -(FALSE & + TRUE) + TRUE )   /---SUM(FALSE) / --IF(J6:G3, TRUE))

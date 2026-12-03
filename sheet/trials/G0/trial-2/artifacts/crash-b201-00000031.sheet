@@ -1,0 +1,5 @@
+#sheet v1
+
+# a comment
+LCKTXL4 = FALSE + ES76 & "1" * COUNT() <> "Q!:" / (SUM())
+# a comment

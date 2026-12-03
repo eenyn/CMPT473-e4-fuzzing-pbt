@@ -1,0 +1,7 @@
+#sheet v1
+C1 = 2.75
+C40= -1.5e1
+D1 = MIN(C1, C2)#sheet v1
+C1 = 2.75
+C40=+-1.5e1
+D1 = MIN(C11:CB1

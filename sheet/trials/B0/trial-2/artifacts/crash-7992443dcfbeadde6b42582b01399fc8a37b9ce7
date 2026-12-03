@@ -1,0 +1,10 @@
+#sheet v1
+A1 = 2.75
+
+A3 = 3
+R1 = +UM(A1:A3)
+B2 = AVERAGE(A1:A3, 10)#sheet v1
+Y1 = "plain"#sheet và1Þheet v1
+A1 = "plainT "#s#sheetA3 10)
+AB22 = 2#the v1
+A3

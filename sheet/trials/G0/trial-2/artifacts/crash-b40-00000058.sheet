@@ -1,0 +1,3 @@
+#sheet v1
+
+YBORG410834 = --4.9 * LEN(EV7:Z6, VJM8:C12)

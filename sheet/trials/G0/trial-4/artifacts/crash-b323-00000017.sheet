@@ -1,0 +1,3 @@
+#sheet v1
+FMGR7 = MAX() * TRUE > 9.8 / -FALSE
+

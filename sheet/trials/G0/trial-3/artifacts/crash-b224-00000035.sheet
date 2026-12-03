@@ -1,0 +1,4 @@
+#sheet v1
+X18 = FBOU2 + "w2" / ---COUNT(E8:U33)
+# a comment
+R800 = --FALSE & O97 * -FALSE / "" - MAX(FALSE / -TRUE + FALSE * -FALSE * (FALSE) * TRUE <= (TRUE) - FALSE, -TRUE - K1, TRUE / FALSE / TRUE) * ---N8 <= -TRUE + LU260 & -FALSE - TRUE & SUM() & CONCAT(---FALSE, FALSE * TRUE >= --FALSE, FALSE & TRUE + TRUE * TRUE + TRUE / -TRUE > FALSE * TRUE, L63:W72, FALSE + TRUE, TRUE, FALSE) * -""

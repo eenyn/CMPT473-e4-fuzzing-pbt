@@ -1,0 +1,2 @@
+#sheet v1
+EVGZASZ45 = 0.8 * -ROUND(U7:H2) <= -""

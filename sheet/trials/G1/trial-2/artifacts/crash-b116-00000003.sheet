@@ -1,0 +1,6 @@
+#sheet v1
+
+# a comment
+SC879 = (-A9 < TRUE) == CONCAT(J1:E4) * 44 * 3 - MIN(G8:I6, TRUE, FALSE) / 6.7 / TRUE * FALSE / ----"" & TRUE / 48.78059 / FALSE + MAX() * L59 * "" - -"K92d"
+ZXZ2 = -MK3 * -TRUE + ----MIN() * FALSE / -P81
+NP9 = MAX() / 8938.6 / EV68

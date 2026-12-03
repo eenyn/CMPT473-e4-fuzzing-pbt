@@ -1,0 +1,4 @@
+#sheet v1
+U6 = -VCUP4 < --52.76 & FALSE * -TRUE
+# a comment
+OU43 = "" <= TRUE & (SUM(TRUE) * COUNT() / TRUE / TRUE) - --FALSE

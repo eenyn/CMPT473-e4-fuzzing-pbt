@@ -1,0 +1,5 @@
+#sheet v1
+
+BBTB4 = ----AVERAGE(TRUE & FALSE > TRUE, TRUE, N7:W8, TRUE, TRUE) & "" + 1 / LEN(BW6:AF1) * -MIN(R59:ZW1) * -"6lTp3" * FALSE
+S6 = -TRUE > 71
+# a comment

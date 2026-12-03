@@ -1,0 +1,5 @@
+#sheet v1
+A8 = 1
+A2 = "two"
+A7 = TRUE
+B1 = COUNT(EEEE5< "x", 6)

@@ -1,0 +1,5 @@
+#sheet v1
+A12= 1
+A2 = "XPXXXbannaaXXXXXXXXXXXXtwo"
+A1 = TRUE
+B1 = COUNT(A1:I6)

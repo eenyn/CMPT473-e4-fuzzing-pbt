@@ -1,0 +1,8 @@
+#sheet v1
+KSJEV469 = TRUE / VB4 / Y4 / -AVERAGE(VVT23:OC6680, R207:C1, TRUE * FALSE, FALSE & FALSE, FALSE) + ---EUD8 * TRUE & L2 / "" & ---TRUE
+JC36 = 7 > FALSE
+# a comment
+Y5 = "" & 594 / -"f" <> "S"
+# a comment
+# a comment
+# a comment

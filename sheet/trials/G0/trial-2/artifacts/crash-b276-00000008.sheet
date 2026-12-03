@@ -1,0 +1,6 @@
+#sheet v1
+V945 = FALSE * -AVERAGE() / --COUNT(L9:M1) * -AVERAGE(TRUE == FALSE, N9:I5, I2:Q4) & TRUE / ----TRUE & -VG1 + 5 & FALSE / FALSE + FO3
+Z6 = -W5 * -W78 + --""
+WOYKG6 = AVERAGE(TRUE * TRUE * -FALSE >= FALSE * -FALSE, TRUE + FALSE - TRUE > FALSE) / TRUE / "SdY" * J8
+# a comment
+# a comment

@@ -1,0 +1,7 @@
+#sheet v1
+R21 = FALSE >= -E11 + -AVERAGE() * TRUE + 8.1
+TQ3 = -""
+# a comment
+
+PVHZX8 = --TRUE - "B" + -""
+I40 = TRUE >= -FALSE

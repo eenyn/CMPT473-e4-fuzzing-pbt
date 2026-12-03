@@ -1,0 +1,2 @@
+#sheet v1
+ZLGI5 = "" * --CONCAT() / COUNT(AT68:PN4) + -FALSE

@@ -1,0 +1,3 @@
+#sheet v1
+MPPB8 = ------TRUE * TRUE - 8923 * COUNT(J8:G44262) <= TRUE * ""
+X2 = -(-TRUE - -FALSE * ROUND() / LEN() - FALSE) * FALSE / -TRUE - ---FALSE

@@ -1,0 +1,6 @@
+#sheet v1
+
+SSXU89 = N8 & -LEN(A81:W8) * -"" / IF() <> -LEN(MKS5:W62, NM1:I8, TRUE & TRUE < FALSE, TRUE > TRUE) / -"eO" - -FALSE - (--W8 * ----FALSE * C6) / 84 / --FALSE
+
+
+

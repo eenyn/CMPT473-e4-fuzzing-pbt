@@ -1,0 +1,5 @@
+#sheet v1
+
+E9926 = -AVERAGE()
+M4 = TRUE == 2
+XUNC12 = -DCO37 > (-FALSE - --TRUE * MIN(FALSE) >= SUM()) * -AVERAGE(YH2:BW8, L7:M6, Z6:F5, D4:W3, TRUE) / -SUM() / --TRUE

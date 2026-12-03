@@ -1,0 +1,3 @@
+#sheet v1
+CEFK8672 = IF(-TRUE == -TRUE, B72:TK38) / -----TRUE
+GIR6 = ---"Zh" == "U"

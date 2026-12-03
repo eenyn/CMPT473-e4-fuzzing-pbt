@@ -1,0 +1,6 @@
+#sheet v1
+RSXUZ67 = -----LEN(D7:S7, Z3:P7) * FALSE / -IF()
+# a comment
+EL8 = 2 * --Y9 > --8 - -FALSE * -"t" * TRUE / (66.4 * TAA4 / TRUE) / FALSE
+# a comment
+

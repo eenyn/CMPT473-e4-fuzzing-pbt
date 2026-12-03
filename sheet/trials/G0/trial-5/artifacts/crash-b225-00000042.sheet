@@ -1,0 +1,5 @@
+#sheet v1
+# a comment
+C5 = FALSE
+
+NTQR6 = COUNT() <= SUM(YJPY3:XIX8, EC37:ND6, TRUE + FALSE * TRUE == TRUE * -FALSE, L7:JD37)

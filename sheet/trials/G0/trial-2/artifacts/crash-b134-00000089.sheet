@@ -1,0 +1,2 @@
+#sheet v1
+CPEW7 = CONCAT(AN6014:EQ3) - -FALSE / COUNT(-TRUE / --TRUE + "" * --FALSE) & MIN() - 73 / -"9" + TRUE / IF() >= TRUE / --109 & 1.43553 / ----LEN(FALSE) + --"" - ---(FALSE * TRUE - FALSE / TRUE / TRUE / H4 - --TRUE <> -FALSE / --FALSE + TRUE / "" * SUM()) / -66.048 / FALSE + ----TRUE * -Y4

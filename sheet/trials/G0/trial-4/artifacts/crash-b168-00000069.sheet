@@ -1,0 +1,4 @@
+#sheet v1
+# a comment
+A2 = TRUE & ---SUM(PKS8:UI5)
+XTD233 = --FALSE + HT5

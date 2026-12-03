@@ -1,0 +1,6 @@
+#sheet v1
+
+AW7 = --COUNT(-TRUE, -FALSE < FALSE / FALSE, ZF51:CJ9) / B9
+BGBM9 = --K9 * -TRUE < 98.1 + ----5.9
+
+W92 = --CONCAT() * --AVERAGE(TRUE * TRUE == FALSE + FALSE & TRUE * TRUE, B1:Z7, TRUE < FALSE)

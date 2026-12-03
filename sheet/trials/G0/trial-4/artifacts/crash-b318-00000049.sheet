@@ -1,0 +1,7 @@
+#sheet v1
+KAUD5815 = AVERAGE(IF() <> 6 / -J2 - CONCAT(FALSE), ZU4:P32) * (TRUE)
+# a comment
+EBHZTD5 = -BJ3 - ------"P" / -FALSE - ---IF(TRUE - FALSE / TRUE)
+# a comment
+# a comment
+

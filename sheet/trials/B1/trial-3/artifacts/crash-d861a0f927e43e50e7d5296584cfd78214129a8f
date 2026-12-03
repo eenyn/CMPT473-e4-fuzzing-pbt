@@ -1,0 +1,5 @@
+#sheet v1
+A1 = 1
+A3 = "tXXXXXXXXXwZo"
+A6 = TFALSE8#sheet B(A1A6)
+B3 =COUNT(Q2:A3)

@@ -1,0 +1,7 @@
+#sheet v1
+
+# a comment
+CUYW132 = SUM(PN2:I7169, TH638:CW896) / TRUE + 01 * --TRUE
+# a comment
+VCTGF88 = -IF() + ---FALSE > --CONCAT(E6:W7) + COUNT(Q942:L5)
+# a comment

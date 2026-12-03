@@ -1,0 +1,5 @@
+#sheet v1
+H67 = 9.7
+
+KX690 = -TRUE & RMBV66 - 7.5 * -"" < -SUM(N8:RK14)
+

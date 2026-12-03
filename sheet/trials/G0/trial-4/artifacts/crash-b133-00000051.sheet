@@ -1,0 +1,8 @@
+#sheet v1
+M161 = --AVERAGE()
+# a comment
+# a comment
+
+
+FBUT81 = 603.7 <= SUM(P4:M2) * -ROUND(TRUE <> FALSE) - "" * ---(TRUE) / (MIN(TRUE) > -TRUE * D4 & -FALSE / -"") & ---VC685
+

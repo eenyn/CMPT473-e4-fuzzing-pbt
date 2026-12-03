@@ -1,0 +1,3 @@
+#sheet v1
+# a comment
+RKHD4 = --CONCAT(PV4:U6, TRUE * FALSE * TRUE / 0 >= TRUE * TRUE * -FALSE * FALSE, FALSE - -TRUE, TRUE + FALSE <= TRUE * TRUE, FALSE & FALSE <= FALSE)

@@ -1,0 +1,2 @@
+#sheet v1
+XSKSV98 = -IF(REN334:O75) <= "" * "a" * M14752 * (-AVERAGE(L6:J4) & SUM() * ----L3 / "0") - -FALSE / CONCAT() * "" - FALSE

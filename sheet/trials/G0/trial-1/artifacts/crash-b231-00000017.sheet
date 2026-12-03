@@ -1,0 +1,8 @@
+#sheet v1
+# a comment
+TMWC2 = ""
+M70 = ----"" * 4 * LEN() / ----COUNT(TRUE <> FALSE, FALSE) / ROUND() & FALSE / ---"" == -----SUM() * "" / -TRUE / ---SUM(FALSE - FALSE <> TRUE - TRUE) * " FB" / --TRUE
+# a comment
+
+
+S483 = FALSE / ---TRUE / (TRUE & FALSE & FALSE * FALSE) + ----TRUE + (FALSE * -FALSE * -TRUE <= -FALSE * --TRUE) + (TRUE >= TRUE + TRUE / TRUE - -TRUE) / 2432.70 * -TRUE

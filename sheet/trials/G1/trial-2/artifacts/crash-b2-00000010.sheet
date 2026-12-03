@@ -1,0 +1,10 @@
+#sheet v1
+R1 = -FALSE
+SG669 = --FALSE / "" * ""
+R346 = -"" / --TRUE
+C27 = --LEN()
+# a comment
+# a comment
+K8 = 4.43 - -LEN(U5:E8) + FALSE * 73.5 <> TRUE / --TRUE / (FALSE) * -"" / -(TRUE == TRUE) * TRUE - TRUE * (FALSE & FALSE / -FALSE == TRUE) / 56861.008 - ----(FALSE - TRUE <= FALSE)
+XAAVSN1 = I3 - Z48
+S45 = LGV7 * FALSE

@@ -1,0 +1,3 @@
+#sheet v1
+# a comment
+HILWV936 = AVERAGE() <= 37681571 * COUNT()

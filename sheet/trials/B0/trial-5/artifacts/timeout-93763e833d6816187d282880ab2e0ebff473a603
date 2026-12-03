@@ -1,0 +1,3 @@
+#sheet v1
+Q12= 1
+C2 =COUNT(E1:A6)

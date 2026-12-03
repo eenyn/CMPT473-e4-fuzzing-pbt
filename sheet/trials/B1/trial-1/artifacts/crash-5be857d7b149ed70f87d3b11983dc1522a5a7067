@@ -1,0 +1,7 @@
+#sheet v1
+HC1 = 2.75
+C2 = -1.5e1
+DYYYYYYYYYYYYYY1 = -78
+B12 = MAX( ROUNDC1:D1)
+C7 = ROUND(C2, 1)
+D4 = COUNT(C1:MINB2)

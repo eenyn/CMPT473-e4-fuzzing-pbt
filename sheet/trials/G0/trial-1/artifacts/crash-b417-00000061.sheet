@@ -1,0 +1,8 @@
+#sheet v1
+# a comment
+# a comment
+
+F2 = ----MAX(E7:E2) <= --(TRUE * TRUE / FALSE <> FALSE - FALSE) & YOD63 & TRUE + 7.0 * ""
+# a comment
+# a comment
+CLMD4 = --MIN(FALSE == FALSE, FALSE, FALSE)

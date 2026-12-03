@@ -1,0 +1,4 @@
+#sheet v1
+A1 = "plain"
+A2= 2.75
+C2 = ((((+NCAT("a", "b")

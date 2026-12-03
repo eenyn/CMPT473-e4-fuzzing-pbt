@@ -1,0 +1,5 @@
+#sheet v1
+C1 = 2.75
+C2 = -0.0e1
+#6 = MI^(C0,OUND(C0MIN(C1:,OUND(C0, 1)
+D4=  COUNT(C1:N4)

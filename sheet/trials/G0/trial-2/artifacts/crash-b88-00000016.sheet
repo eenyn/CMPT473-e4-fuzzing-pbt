@@ -1,0 +1,3 @@
+#sheet v1
+TXKD102 = ---TRUE / --RLL4 * -COUNT(E8:Z8, -4.1 >= 04.39)
+# a comment

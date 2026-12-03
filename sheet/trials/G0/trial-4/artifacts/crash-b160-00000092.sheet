@@ -1,0 +1,9 @@
+#sheet v1
+# a comment
+
+C8 = ---TRUE < -"1R"
+# a comment
+
+# a comment
+YDL8 = TRUE / "" >= -1 & -TRUE - "" * "" & TRUE / TRUE * (TRUE) / 5 * (TRUE > FALSE) / ---1 / ---IF() + -"" / --"" & --TRUE / COUNT()
+

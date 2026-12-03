@@ -1,0 +1,4 @@
+#sheet v1
+# a c* -TRUE * -""
+X57 = --LEN(TRUE &+ TRUE / FALSE, FALSE, V1:R8) / --29.07 & -TRUE <= -SUM(ZUDW8:IM3, A63:W8, E4:I82, Y7:R6, W2:T7, W9:Q1, TRUE, TRUE) / (FALSE / "" * -"9" > -"l")
+D8 = --(T Y7:R6, W2:T7, W9:Q(T Y7:R6, W2:T7, W9:Q1, TRUE, TR

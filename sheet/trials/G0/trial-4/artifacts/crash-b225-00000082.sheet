@@ -1,0 +1,6 @@
+#sheet v1
+ZH11 = 4.36 * -IF()
+WXPH2 = --TRUE == FALSE / CONCAT(E174:I1) / FALSE + " e"
+F49 = -IF(S4:P1) - T23 / FALSE <> -MAX(--FALSE > FALSE) * FALSE
+
+# a comment

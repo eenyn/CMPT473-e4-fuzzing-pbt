@@ -1,0 +1,4 @@
+#sheet v1
+# a comment
+# a comment
+BTPSHU18392 = -LEN(FALSE > FALSE, K6:S8) / MIN(TRUE + FALSE & FALSE / TRUE + TRUE / -TRUE) * "" & FL1 + ---COUNT(L616:H46)

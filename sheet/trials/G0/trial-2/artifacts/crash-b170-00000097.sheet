@@ -1,0 +1,7 @@
+#sheet v1
+
+
+# a comment
+M34 = -ROUND() - --7 * SUM() + --8.25 / --LEN()
+IRHC6 = HC8 / ----TRUE * N5 / -"" * -"Y" * -FALSE * --FALSE > -TRUE / -""
+

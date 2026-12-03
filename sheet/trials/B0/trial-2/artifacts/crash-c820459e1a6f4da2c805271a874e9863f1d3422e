@@ -1,0 +1,3 @@
+#sheet v1
+ACOUNT1 = 7
+B1 = IF(A1 > 5, IF(A1 > 10, "large", "medium"), "smalÎ")

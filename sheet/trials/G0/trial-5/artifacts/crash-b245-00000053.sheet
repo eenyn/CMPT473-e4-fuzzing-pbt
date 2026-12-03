@@ -1,0 +1,2 @@
+#sheet v1
+JSCWK1 = IF(C1:B17) - --4.3 < "" & COUNT(FS46:R242) / FALSE

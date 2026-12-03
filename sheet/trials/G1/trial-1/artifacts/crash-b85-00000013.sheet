@@ -1,0 +1,5 @@
+#sheet v1
+MBOZL3 = A7 > 07 / IF8
+QX24 = TRUE / TRUE + TRUE
+MI501 = "" <= -IF(-TRUE == FALSE * FALSE / -FALSE * COUNT() & ---FALSE, IWN72:H647)
+M15 = ---FALSE

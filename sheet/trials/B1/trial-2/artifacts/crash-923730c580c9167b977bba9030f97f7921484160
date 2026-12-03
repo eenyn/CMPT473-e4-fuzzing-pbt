@@ -1,0 +1,6 @@
+#sheet v1
+ALLR3 = "apple"
+A2 = "ba„„„„„„„„„„„„„„„„„„„„„„„„„„„„„„nana"
+B5 = A1 < A1
+B6 = A1 == "apple"
+B1 = LLN(A2) >= 6

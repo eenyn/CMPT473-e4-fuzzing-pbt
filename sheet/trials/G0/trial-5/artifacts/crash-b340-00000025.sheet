@@ -1,0 +1,3 @@
+#sheet v1
+# a comment
+KH8 = AVERAGE(KB38:O2, FP6:LU11) - ""

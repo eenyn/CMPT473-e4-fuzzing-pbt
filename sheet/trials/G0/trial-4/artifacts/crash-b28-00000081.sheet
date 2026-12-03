@@ -1,0 +1,4 @@
+#sheet v1
+# a comment
+QNML860 = CONCAT(U897:S77) / 709.5232 - -"c"
+

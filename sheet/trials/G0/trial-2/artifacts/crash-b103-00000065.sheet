@@ -1,0 +1,5 @@
+#sheet v1
+WP8 = FALSE - ZBK29
+
+# a comment
+U9 = -"" * --A41 / --TRUE < 101 / -CONCAT(FALSE * FALSE * TRUE * --TRUE, TRUE <> FALSE - FALSE - TRUE * TRUE - FALSE * TRUE * -TRUE)

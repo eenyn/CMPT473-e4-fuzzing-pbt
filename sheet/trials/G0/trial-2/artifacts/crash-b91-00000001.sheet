@@ -1,0 +1,6 @@
+#sheet v1
+# a comment
+# a comment
+
+BLUA47 = "" * ----TRUE == -TRUE * ROUND(TRUE + FALSE * TRUE & FALSE + FALSE * FALSE / FALSE > FALSE * FALSE - TRUE * TRUE / TRUE - (TRUE)) + "5"
+PFOZ97 = ---IF()

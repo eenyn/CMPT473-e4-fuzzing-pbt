@@ -1,0 +1,8 @@
+#sheet v1
+Z1 = 1
+AA1 =+1 Z1 
+ AB12 = AA1 *(  - A15 * 
+AZ98 =et v1
+Z1 = 1
+AA1 = Z1 + 1
+AB12 = AA1 * AB12 - 2

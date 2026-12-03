@@ -1,0 +1,2 @@
+#sheet v1
+VDIAG19 = -AVERAGE(J7:WFEU8, FALSE / TRUE + -TRUE) * TRUE * "fD" - 5.179 / --MAX(ZD1:J2649)

@@ -1,0 +1,4 @@
+#sheet v1
+EA21 = -ROUND(O3:S5, TRUE / TRUE / -TRUE - -TRUE > FALSE) * -----"" - 3701.2
+
+PTLB15333 = -3 + "" * -------TRUE

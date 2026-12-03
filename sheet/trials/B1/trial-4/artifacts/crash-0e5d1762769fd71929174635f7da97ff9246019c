@@ -1,0 +1,5 @@
+#sheet v1
+A1 = "plain"
+A2 = "saÿÿÿñy \"i\"hi\"\n"
+A6 = LEN(A1)
+A4 = +AOCNT("a", "b")

@@ -1,0 +1,4 @@
+#sheet v1
+
+CIVLA8 = -IF(FALSE / -TRUE * "") / FALSE & IF()
+

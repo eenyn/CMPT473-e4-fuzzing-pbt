@@ -1,0 +1,3 @@
+#sheet v1
+BGOV2300 = ----2.8 < FALSE
+K7 = ----MAX(TRUE - FALSE / FALSE == TRUE + TRUE - FALSE, X5:C8) / ROUND() > --(CONCAT(FALSE) * --J1 <= FALSE * -ROUND() & FALSE & "N") * --ROUND()

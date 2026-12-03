@@ -1,0 +1,2 @@
+#sheet v1
+UYSF5 = --CONCAT(CO6:B65) >= -MIN() / --"" - 2

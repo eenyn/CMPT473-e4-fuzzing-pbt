@@ -1,0 +1,3 @@
+#sheet v1
+R80 = TRUE / --TVAI5 / ---(LEN(TRUE, TRUE) * -"" & FALSE)
+# a comment

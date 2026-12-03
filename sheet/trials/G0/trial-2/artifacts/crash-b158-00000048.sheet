@@ -1,0 +1,2 @@
+#sheet v1
+ZEP75 = -----AVERAGE() * CONCAT() + "" + FALSE > REC42

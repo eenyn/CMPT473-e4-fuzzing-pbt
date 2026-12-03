@@ -1,0 +1,3 @@
+#sheet v1
+OAUT275 = FALSE + SUM(NHS4:ZAZZ70, -TRUE + -IF(), FALSE + FALSE & FALSE + -TRUE & FALSE * "" > -TRUE) / FALSE / TRUE
+# a comment

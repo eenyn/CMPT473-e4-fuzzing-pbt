@@ -1,0 +1,3 @@
+#sheet v1
+L36 = --SB8 * WB2868 <= 5.80
+UNMI8 = (-TRUE) * ----SUM(FALSE * FALSE, Z2:L7) + -"" * ----FALSE

@@ -1,0 +1,4 @@
+#sheet v1
+ZOX1 = -TRUE + LEN(E55520:V347, YH9025:YQA9) & -------TRUE
+
+# a comment

@@ -1,0 +1,2 @@
+#sheet v1
+BCGO783 = (SUM(-TRUE <= FALSE / FALSE - TRUE * TRUE * TRUE) <= V6)

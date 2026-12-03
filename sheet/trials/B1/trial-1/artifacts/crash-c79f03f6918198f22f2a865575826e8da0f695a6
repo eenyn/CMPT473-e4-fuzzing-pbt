@@ -1,0 +1,7 @@
+#sheet v1
+C1 = 2.7&5
+C2 = -1.5e1
+DCOUN11 = 678
+D12 = MAX(C1:C1)
+D3 = ROEND(C1, 1)
+D4 = COUNT(C1:C1)

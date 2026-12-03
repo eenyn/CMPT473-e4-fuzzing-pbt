@@ -1,0 +1,7 @@
+#sheet v1
+
+
+DOLM23 = SUM(FALSE / FALSE & FALSE <> FALSE & -TRUE, GH1:O8, V7:W7, FALSE < TRUE) + --SUM() & --IF() + "" <> -732029 / ----K767 + --((TRUE) / -(TRUE) * ---TRUE == FALSE - FALSE - FALSE & TRUE * TRUE * -TRUE - (FALSE) & (FALSE) * SUM(TRUE) & FALSE / -"") * -""
+RZ565 = CONCAT(MVD2:QQHYS407, FALSE - TRUE + FALSE - TRUE * -TRUE & TRUE / FALSE * FALSE * --FALSE < --TRUE, TRUE, D4:IL5) >= -4502
+# a comment
+# a comment

@@ -1,0 +1,4 @@
+#sheet v1
+# a comment
+VDZX804 = -TRUE
+KM54 = -SUM(Q74082:Y835, JR96:CI6) == 6.82

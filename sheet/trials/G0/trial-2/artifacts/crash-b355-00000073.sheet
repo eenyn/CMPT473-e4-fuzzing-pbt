@@ -1,0 +1,4 @@
+#sheet v1
+# a comment
+PFDYSM4 = -M3 / -FALSE / FALSE / ---32 / -TRUE / -FALSE
+PLP2 = --WZ21 >= H7058 + ----(TRUE & TRUE & TRUE) * TRUE * -MAX() * -(COUNT(TRUE, TRUE) * ----TRUE * -----TRUE)

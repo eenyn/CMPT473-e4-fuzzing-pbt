@@ -1,0 +1,8 @@
+#sheet v1
+A1 = "plain"
+A2 = "say \"hiÿİ\n \"hiÿİ\n"
+A3 = LEN(A1)
+A4  = "plain"
+A2 = "say \"hiÿiÿİ\n"
+A1 =+LEN()A4
+A1  = "plaİb")

@@ -1,0 +1,8 @@
+#sheet v1
+M8 = TRUE / ((+ TRUE * - -TRUE - ""
+# a comment
+C35 = TRUE & TRUE & FALSE * TRUE
+H18 = TRUE + TRUE <= FALSE
+Q1 = TRUE
+X3 = FALSE
+

@@ -1,0 +1,2 @@
+#sheet v1
+HPMDM205 = --"E2" / (----TRUE & --IF() * K7 * 097.24 - -1 + TRUE - -K68 <> 2417) > -TRUE * AVERAGE() / FALSE

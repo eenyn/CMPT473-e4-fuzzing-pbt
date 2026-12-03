@@ -1,0 +1,5 @@
+#sheet v1
+A1 = "plain"
+A2 = "say \"i______–___ =___ˆ__\"hi\"\n"
+AS3 = LEN(A2)
+YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYA4 = CONCAT("a", "b")

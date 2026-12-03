@@ -1,0 +1,3 @@
+#sheet v1
+
+NRO623 = -"" * YLF19055 / -COUNT(I90:BDUIZ2) <> ROUND() / TRUE

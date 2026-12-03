@@ -1,0 +1,4 @@
+#sheet v1
+A122="  =two"
+A1 = TRUE
+B1 = COUNT(A1:D6)

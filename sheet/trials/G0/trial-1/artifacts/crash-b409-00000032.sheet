@@ -1,0 +1,6 @@
+#sheet v1
+# a comment
+# a comment
+# a comment
+XRY32 = LEN(QJDNK51:OM722) <> -"" / -CONCAT(TRUE - (FALSE), TRUE + TRUE + FALSE / TRUE + TRUE / -TRUE < FALSE, FALSE * TRUE)
+# a comment

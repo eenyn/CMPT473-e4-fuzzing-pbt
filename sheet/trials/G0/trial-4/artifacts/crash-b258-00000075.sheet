@@ -1,0 +1,5 @@
+#sheet v1
+ZB684 = TRUE * TRUE > 9 & -5.3922
+U95 = TRUE / 35.81
+QX3 = FALSE * TRUE / CONCAT(A61:F7) * (B3) * --SUM(-FALSE, S5:VG4) / -O963 <= 3.02
+MDHD81 = -(FALSE * FALSE <> FALSE - FALSE * TRUE) / --MIN() / ---(FALSE) / -6 + "4" * 9572.12 * 6 / -RH222 * 3.070 + TRUE

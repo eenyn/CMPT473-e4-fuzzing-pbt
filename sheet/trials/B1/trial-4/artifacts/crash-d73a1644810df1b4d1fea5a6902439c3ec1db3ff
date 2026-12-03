@@ -1,0 +1,5 @@
+#sheet v1
+C1 = 2.75
+C2 = -11
+D1 = MIN(C1,5, 1)
+DOOOOOOOOOO4 = COUNT(C1*C2)

@@ -1,0 +1,7 @@
+#sheet v1
+# a comment
+# a comment
+TIMQ5 = ---H227 / IF() - -ZEEXIT1 - --"" - COUNT() * "1l" * --95.92183 * --"G" / -TARE4 * ROUND()
+
+
+EQHS5 = LEN() <> S1 - -SUM(S9:B3, TRUE, TRUE) * -(FALSE * TRUE / FALSE >= TRUE / -FALSE) * AVERAGE() * ----TRUE

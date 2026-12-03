@@ -1,0 +1,4 @@
+#sheet v1
+UC5 = -ZCS1
+J5 = -"uvZ" * "J3" / S1 * -IF(-3.4)
+# a comment

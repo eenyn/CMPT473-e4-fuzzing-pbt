@@ -1,0 +1,4 @@
+#sheet v1
+XLP7465 = FALSE & 95.33 * IF() * CONCAT(Q3001:F7) <= -TRUE
+TSREDT9 = -40.61
+

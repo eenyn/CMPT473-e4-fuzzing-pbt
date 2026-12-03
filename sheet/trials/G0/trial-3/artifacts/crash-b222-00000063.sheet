@@ -1,0 +1,5 @@
+#sheet v1
+# a comment
+
+# a comment
+BCND6 = --FALSE <= LEN(GEB91:O2, RC81:DZ58, TRUE) / LEN() + 6.134 / TRUE * -"" / -----63.3 / --NC39

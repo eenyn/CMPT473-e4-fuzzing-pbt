@@ -1,0 +1,5 @@
+#sheet v1
+
+JE940 = -(QPOF90 & -N4 == TRUE)
+# a comment
+

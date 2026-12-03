@@ -1,0 +1,4 @@
+#sheet v1
+BM26 = -LEN(IX650:L8) / 66.4 & -(LEN(F6:G7) <> FALSE) * ----XHZS12 / -"1v!1"
+
+

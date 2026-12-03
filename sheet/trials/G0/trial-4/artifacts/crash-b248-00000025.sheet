@@ -1,0 +1,3 @@
+#sheet v1
+YPF5 = NL4468 / TRUE + AVERAGE() / -----COUNT(E8:DV5)
+# a comment

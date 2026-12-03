@@ -1,0 +1,3 @@
+#sheet v1
+
+MBOHIZ6 = ("" * "p" / TRUE / ---LEN() > MIN() + "J") / 9 * SUM(-TRUE / --FALSE * -TRUE * FALSE == TRUE * -FALSE & FALSE - FALSE / TRUE / -TRUE * "" * -FALSE * --(FALSE) * --CONCAT(FALSE))

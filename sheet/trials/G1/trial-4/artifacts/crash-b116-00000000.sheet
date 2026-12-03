@@ -1,0 +1,9 @@
+#sheet v1
+FG2 = --95 & TRUE
+
+M1 = ---TRUE / ---JA1 / FALSE * ---C8 > ---BL4
+# a comment
+CZ99 = -RA3 * -I7362 & EO889 * FALSE / ---CONCAT()
+XKG1 = "o" <= (TRUE >= "")
+N18 = --1
+

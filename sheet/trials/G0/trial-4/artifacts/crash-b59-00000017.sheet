@@ -1,0 +1,5 @@
+#sheet v1
+KLAG1787 = -TRUE * NY4 / --2.3 & --1 & AVERAGE() <= 7 * -"" * 3
+# a comment
+# a comment
+W49 = CONCAT(ZEL488:EB9) == --FALSE

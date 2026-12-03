@@ -1,0 +1,3 @@
+#sheet v1
+RAJZQ56 = -----15 / FALSE / "T" * -CONCAT(I23:K5) & TRUE
+VMT6 = TRUE * FALSE & 560.22 > ATDR18

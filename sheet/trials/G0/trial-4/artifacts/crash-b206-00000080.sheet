@@ -1,0 +1,4 @@
+#sheet v1
+# a comment
+L3 = ----LEN(Z28:US773)
+LNVF80 = ---(FALSE / FALSE / -TRUE) / FALSE * FALSE / --"6"

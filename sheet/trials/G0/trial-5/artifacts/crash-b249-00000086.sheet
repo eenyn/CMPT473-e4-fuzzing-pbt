@@ -1,0 +1,5 @@
+#sheet v1
+# a comment
+FXUG71188 = "S" + RI79 / (----FALSE) / -------E3 * TRUE * --(WN7 / ----TRUE) * ---"" <= (TRUE / FALSE * FALSE / --TRUE & TRUE / -TRUE / TRUE * (TRUE)) / --TRUE * TRUE * -"R" - CONCAT() * ----(FALSE * TRUE + FALSE * -FALSE & FALSE / -TRUE / -FALSE + -(FALSE) < TRUE / FALSE * -TRUE / -FALSE * FALSE) & FALSE / --(MIN() <= 0 - TRUE)
+
+TK24 = MIN() * (TRUE > C4 / -FALSE) * 278 / --"" - --TRUE * MAX(TBLL38:P5, E9, FALSE * -TRUE == TRUE + FALSE + TRUE * -TRUE, FALSE & FALSE * TRUE >= FALSE + FALSE + FALSE * TRUE, FALSE + TRUE == FALSE, FALSE, FALSE)

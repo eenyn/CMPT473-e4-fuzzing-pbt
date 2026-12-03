@@ -1,0 +1,4 @@
+#sheet v1
+KYLEB3 = CONCAT(P2:KY11, TRUE - FALSE & -FALSE & TRUE * FALSE + -(FALSE) & (TRUE) * 9.2) - (-FALSE + "" & C5 * -FALSE) * ROUND() <> 6.65 & --"fp"
+
+

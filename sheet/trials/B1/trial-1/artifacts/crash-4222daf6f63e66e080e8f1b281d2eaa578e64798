@@ -1,0 +1,4 @@
+#sheet v1
+A1 = 1
+B11 = SUM(A3:J22)
+C2 = MAX(E1:B1, 9)

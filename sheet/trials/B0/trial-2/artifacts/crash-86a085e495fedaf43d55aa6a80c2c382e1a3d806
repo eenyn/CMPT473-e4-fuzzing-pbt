@@ -1,0 +1,4 @@
+#sheet v1
+A1 = +T(5, "x", 2)
+D3 = RX(C1:C2)
+D3 = ROUNd(COUNd0OUNd(C1, )

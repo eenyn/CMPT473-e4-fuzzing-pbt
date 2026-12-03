@@ -1,0 +1,2 @@
+#sheet v1
+W3660 = UWTO60 & ROUND() * -"P9:" - -FALSE

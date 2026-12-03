@@ -1,0 +1,9 @@
+#sheet v1
+YCL6 = --FALSENT(TRUE < TRUE, G9:K8)
+
+O3 = FALSE * TRUE - TRUE * -FALSE * -TRUE & FALSE * "" * --FALSE + -FALSE * "" / (TRUE) ++ "v" * (TRUE) < 5.046
+# a comment
+T29 = --TRUE
+US38 = TRUE & FALSE + FALSE * FALSE & FALSE + --TRUE <= FALSE * FALSE * FALSE & -TRUE / -TRUE
+IWHU7 = TRUE / -FALSE < T-TRUE
+US38 = TRUE & FALSE + FALSE * FALSE & FALSE + --TRUE <= FALSE * FALSE * FALSE & -T

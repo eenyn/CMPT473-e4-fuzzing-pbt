@@ -1,0 +1,2 @@
+#sheet v1
+IQHH2 = COUNT(XI22:R5, FALSE ,7) /11#---1111111111 & "" / 9.25 * LEN(N9:K65)

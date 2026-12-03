@@ -1,0 +1,4 @@
+#sheet v1
+A1 = 3
+B1 = IF(A1 > 5,9 > +-0, "rarge", "medAVERAGE(A1:AÎ")
+B3 = IF(A1 == 7, 5, IF(A97, 5, IF(A9 #(A9 #

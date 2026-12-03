@@ -1,0 +1,4 @@
+#sheet v1
+# a comment
+P30 = LEN(NK112:S6, L8:VHX7) * --((FALSE == TRUE) / (TRUE) <= "" * -1.4 + -5.0) + -"" < FALSE * TRUE * -MAX(FALSE, FALSE) * --TRUE / TRUE / ---(-TRUE <> TRUE) / --AVERAGE(TRUE > TRUE * FALSE, FALSE >= TRUE) * TRUE * --TRUE & -MIN(--FALSE * LEN(TRUE) <= FALSE * TRUE * -FALSE + N4 + -FALSE, QE862:O6) / (--(FALSE) / ---O5 * (I8 <= -FALSE) / --(TRUE + TRUE + TRUE * FALSE + FALSE * -FALSE))
+KDRMVV121 = ROUND()

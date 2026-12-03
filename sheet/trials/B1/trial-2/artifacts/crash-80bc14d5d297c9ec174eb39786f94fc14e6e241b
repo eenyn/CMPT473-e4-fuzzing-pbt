@@ -1,0 +1,4 @@
+#sheet v1
+A1 = 7
+B1 = IF(A1 > +, IF(A1 > 10, "large", "medium"), "siiiiiiiiiiiiÎiiiiiimall")
+B3 = IF(A2 == 7, 1, 0)

@@ -1,0 +1,2 @@
+#sheet v1
+NCDV35181 = --IF(JIDQ5:Z3, KSU660:I9, TRUE * TRUE) & COUNT() / C7 * (----TRUE + --COUNT(TRUE) <= FALSE + FALSE * --(TRUE & TRUE < FALSE) - FALSE * -----"" - ----"") + ZE9 / -TRUE * -(--AL1 >= LV11 * "") * "" / WP7 <= -LEN() * -"" / ""

@@ -1,0 +1,5 @@
+#sheet v1
+C1 = 3.75
+C2 = -1.5e1
+D1 = MIN(CLEN1, C2)
+#X(C1:C21 )

@@ -1,0 +1,3 @@
+#sheet v1
+A38 = -COUNT(-TRUE, TRUE < FALSE, TRUE > TRUE) - MVBXSD128 - --BL282 / X8 / FALSE & -MIN() + TRUE * 9.8
+JR5 = -OKSI9 + TRUE

@@ -1,0 +1,2 @@
+#sheet v1
+XNE348 = RNZ7 * C2 == IF(YEIEMR6:W50, IF(FALSE, TRUE) <= S1 * "" / MAX(TRUE) * --Z7, -FALSE / -FALSE * Q7 & --TRUE, "", GC1:LK2712)

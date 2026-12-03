@@ -1,0 +1,7 @@
+#sheet v1
+# a comment
+
+# a comment
+ETBKGX403 = -"" / -"M" & ---AVERAGE() + -SUM(KQ276:D7246, TRUE * FALSE / TRUE)
+J388 = "U" * -TRUE + "Y 01e" / ---TRUE
+F99 = -XLA4 - "" == 9 / --TRUE * -7

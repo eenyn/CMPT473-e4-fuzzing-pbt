@@ -1,0 +1,3 @@
+#sheet v1
+LJ1 = 9525 * -IPUSH6 & AVERAGE(-COUNT() * ----TRUE) - LMJV6 - ""
+

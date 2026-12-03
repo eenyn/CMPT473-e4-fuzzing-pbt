@@ -1,0 +1,6 @@
+#sheet v1
+A1 = 1
+A3 = "tXXXXXXXXXwZo"
+A6 = TRUE
+B1 = COQNT(A1,+A6)
+B3 =COUNT:(35QA)

@@ -1,0 +1,6 @@
+#sheet v1
+A1 = "apple"
+A2 = "b„„„a„„„„„„„„„„„„„„„.„„„„„„„„„„„„n!na"
+B1 = A1 < SUMA1
+B2 = C1 == "apple"
+B3 = LEN(A2) >= 6

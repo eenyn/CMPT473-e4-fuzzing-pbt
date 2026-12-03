@@ -1,0 +1,4 @@
+#sheet v1
+
+# a comment
+HPOFE4 = FALSE / --IF() / ---D4158 & -----"G4" + --TRUE & (--TRUE / ---TRUE & (FALSE <> FALSE / TRUE) - (FALSE) / (TRUE - FALSE * TRUE + TRUE / TRUE * -FALSE <> FALSE & TRUE - FALSE / TRUE - FALSE * -TRUE) & -MIN(TRUE, FALSE) * -"OG" * TRUE) <> TRUE / FALSE & (FALSE / FALSE - TRUE / TRUE + TRUE * TRUE / FALSE / --TRUE < I1) / --TRUE + ----TRUE * -ZO906 / ----V4 * K184 / FALSE + -FALSE - CONCAT() + -------FALSE

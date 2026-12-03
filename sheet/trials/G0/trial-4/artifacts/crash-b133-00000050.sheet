@@ -1,0 +1,3 @@
+#sheet v1
+NFWU77 = IF(KG2:B6) >= "01wv"
+# a comment

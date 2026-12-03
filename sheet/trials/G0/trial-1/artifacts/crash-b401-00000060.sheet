@@ -1,0 +1,2 @@
+#sheet v1
+BIPX33 = "" / (ROUND(TRUE <= FALSE, D2:A4, TRUE)) / -SUM(-TRUE / FALSE <= TRUE / 5 & -FALSE / L7) + AVERAGE() - -(YPRVO8) * AVERAGE()

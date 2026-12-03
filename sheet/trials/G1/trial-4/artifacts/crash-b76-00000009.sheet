@@ -1,0 +1,7 @@
+#sheet v1
+N922 = "M" + -Z1
+# a comment
+E5 = -IF() / --(FALSE * TRUE - TRUE / FALSE / TRUE + -TRUE * "" - -(TRUE) & ---FALSE * "") * (---TRUE / CONCAT() * ---FALSE - 03.9498 > TRUE / TRUE * --FALSE / -FALSE / ---TRUE * -H9 * AVERAGE() + TRUE)
+# a comment
+R2 = TRUE
+GZUTQ9 = C5 / -(FALSE) + -TRUE <= "" * -"" / SUM(I8:I8) / ----(FALSE) / -MIN() * "" & -"" / --(TRUE + FALSE + TRUE / TRUE * -FALSE + FALSE / TRUE * L3)

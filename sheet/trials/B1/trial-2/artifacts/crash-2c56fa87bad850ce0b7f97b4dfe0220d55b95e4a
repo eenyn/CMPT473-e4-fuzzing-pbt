@@ -1,0 +1,4 @@
+#sheet v1
+A12 = 2
+COUNTA3 = 3
+B1 = SERAE(GA1:COUNT12, 10)

@@ -1,0 +1,4 @@
+#sheet v1
+A1 = "plai\n"
+A3 = (LENA1)
+A4 = CONCAT("a", "b")

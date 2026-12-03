@@ -1,0 +1,2 @@
+#sheet v1
+BBBD22 = COUNT() * -FALSE + MAX()

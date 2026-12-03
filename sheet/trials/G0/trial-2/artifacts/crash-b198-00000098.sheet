@@ -1,0 +1,4 @@
+#sheet v1
+SCNS764 = ----LEN() * --COUNT(C1:IYNH4)
+
+JZ1 = IF(S2:RO24) / --(9 - -TRUE & FALSE / TRUE * ---TRUE / ---CONCAT() <> --TRUE)

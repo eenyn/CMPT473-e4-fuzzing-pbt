@@ -1,0 +1,4 @@
+#sheet v1
+# a comment
+# a comment
+DLUC7 = "3W" / ---MIN(FALSE) * --1.62 / TRUE & LEN() / -COUNT(XE708:D7918) - (-"" / LEN(FALSE, TRUE) * 7 - 2 / COUNT() * --TRUE * SUM() / --GV37 + FALSE < ---4 & MAX(FALSE >= FALSE) - 4.5) <> -("" + ---FALSE / -----FALSE < FALSE / FALSE * TRUE + FALSE - -FALSE * --TRUE * ---FALSE & COUNT() & -IF(FALSE)) / FALSE

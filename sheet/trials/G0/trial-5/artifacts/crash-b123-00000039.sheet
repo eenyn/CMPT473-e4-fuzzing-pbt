@@ -1,0 +1,4 @@
+#sheet v1
+VOBI9 = (TRUE * FALSE <> C4 & --IF() & -TRUE * -"E" + TRUE / IF()) - -"" / -4 - AVERAGE() & AVERAGE(R4135:D8, TRUE / --FALSE) / --8 * -H1869 / 32761
+EQ1 = --(TRUE - TRUE + -TRUE / 2 & ROUND() * -Q9 & -"" / ----TRUE & ---TRUE / ---FALSE / "" & -LU56 <= ---G5 / TRUE)
+

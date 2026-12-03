@@ -1,0 +1,4 @@
+#sheet v1
+# a comment
+QRCYU1 = "b" * FO464 & -TRUE / -COUNT(SW27:S7) / SUM() * --"" * 5313863.1
+

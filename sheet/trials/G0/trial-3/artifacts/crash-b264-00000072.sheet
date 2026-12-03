@@ -1,0 +1,3 @@
+#sheet v1
+XWBI96 = "CnH" * COUNT(B2:E9)
+Q6 = -D2 & 5

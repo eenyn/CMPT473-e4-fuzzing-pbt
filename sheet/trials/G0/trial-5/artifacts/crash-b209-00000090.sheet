@@ -1,0 +1,5 @@
+#sheet v1
+C2 = -LSNMO5 > --FALSE
+K67 = AVERAGE(-TRUE / AVERAGE() & ---TRUE & ---FALSE, I7:E23777) + -TRUE
+
+SM3 = (-TRUE - K5 < FALSE * "") * 7.43 * ----COUNT() - ZHK3 * --2.5

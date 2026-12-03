@@ -1,0 +1,3 @@
+#sheet v1
+
+XTR3 = ---TRUE < 07 / --IF(R4:S9, FALSE, FALSE) / (FALSE & FALSE & TRUE + TRUE / TRUE / -TRUE & FALSE * -FALSE / TRUE - FALSE / FALSE / FALSE / --TRUE / 7.2 & --6 <> -"") * -7.6 * ROUND() / --"x" * L88

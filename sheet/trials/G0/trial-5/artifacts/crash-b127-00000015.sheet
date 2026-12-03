@@ -1,0 +1,7 @@
+#sheet v1
+IQMND83 = TRUE
+# a comment
+
+E88 = -------9 * SUM(TRUE * FALSE <= TRUE + TRUE / FALSE & FALSE * -TRUE & -TRUE) + --"s"
+
+# a comment

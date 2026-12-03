@@ -1,0 +1,8 @@
+#sheet v1
+# a comment
+# a comment
+
+BHPV47 = -LEN(TI9:U16) / -TRUE < --(-D2)
+
+U2 = "waz" * FALSE * --M40
+

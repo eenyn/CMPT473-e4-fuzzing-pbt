@@ -1,0 +1,4 @@
+#sheet v1
+
+LSP1 = "" / ---TRUE / PMGD732176 <= TRUE * CONCAT(R602:M3, Y77:QNK76) + --TRUE / TRUE / --TRUE - LEN()
+# a comment

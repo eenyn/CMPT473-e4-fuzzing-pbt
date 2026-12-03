@@ -1,0 +1,2 @@
+#sheet v1
+DPGBKN4 = IF() + -"" + --COUNT() * -DQW4 & B4 * --FALSE

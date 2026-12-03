@@ -1,0 +1,3 @@
+#sheet v1
+IZPPNA865 = -("K" & SUM(A8:R4, TRUE, FALSE, FALSE) * T8 > -COUNT(TRUE, FALSE) + --FALSE * -FALSE - ---(TRUE) * -MAX(FALSE, C7:M5) - "f")
+ZY4 = ---"m" == -400.617

@@ -1,0 +1,8 @@
+#sheet v1
+H767 = TRUE - --AA4 & --FALSE & -G6 * (--"bR" - DC1) >= -MIN(RQF5029:PQ97106, 4) - -TRUE & --"n"
+# a comment
+
+QAYP38 = --FALSE * FALSE == TRUE
+# a comment
+T7 = -------FALSE * 67 - U8 * --(J3 >= FALSE / TRUE + TRUE * FALSE * TRUE + --TRUE) > COUNT(Y4:O8) / FALSE + --MAX() * AVERAGE() * --CONCAT(E1:C5, C1:Y1)
+# a comment

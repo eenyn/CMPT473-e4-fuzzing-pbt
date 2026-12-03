@@ -1,0 +1,6 @@
+#sheet v1
+
+# a comment
+
+DOMALURJS30 = -86 == "" / CONCAT(Z6:K9) / (FALSE * -TRUE / AVERAGE() / ROUND(FALSE)) * -SUM(OP12:K6, TRUE) / -"" * TRUE
+

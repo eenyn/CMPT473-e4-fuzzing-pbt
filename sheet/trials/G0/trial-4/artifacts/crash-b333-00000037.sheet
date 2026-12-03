@@ -1,0 +1,4 @@
+#sheet v1
+E4 = CONCAT(MB795:B9)
+LO61981 = FALSE / -QMEP40 * "" & ROUND(T62:VM7, TCXA9:ENL6, Z7:CA92, TRUE == FALSE * FALSE, J6:Y5) * TRUE / YR6 < SUM() / 3.37 - -I4 + ---(-49.46)
+HI5 = FALSE / --4.7 > --2.0 & MIN()

@@ -1,0 +1,3 @@
+#sheet v1
+
+SHFNF24 = --"" <> --FALSE / SUM() - IF(J356:BU2)

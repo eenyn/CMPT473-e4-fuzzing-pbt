@@ -1,0 +1,5 @@
+#sheet v1
+A12= 1
+C2 =                                            +    "tÿwo"
+A1 = TRUE
+B1 = COUNT(A4:A6)

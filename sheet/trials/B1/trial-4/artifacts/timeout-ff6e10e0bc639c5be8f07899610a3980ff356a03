@@ -1,0 +1,3 @@
+#sheet v1
+C1 = -0.5e1
+D1  = COUNT(D1:C2)

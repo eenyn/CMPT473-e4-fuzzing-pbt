@@ -1,0 +1,5 @@
+#sheet v1
+AJTWRA4 = "" + CONCAT(H18:K6) - -SUM() - -FALSE
+H2 = PAPSA3 <> (--"" / ---D2 / --0 + -EF3 * LEN() - RFCKV86 >= TRUE * ----SUM(TRUE))
+# a comment
+# a comment

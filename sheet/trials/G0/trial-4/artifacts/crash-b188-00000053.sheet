@@ -1,0 +1,3 @@
+#sheet v1
+RLTZ4 = ---FALSE * (MAX(TRUE > TRUE + TRUE, A9:O5)) - ("" == K400) / -TRUE / -9.9
+

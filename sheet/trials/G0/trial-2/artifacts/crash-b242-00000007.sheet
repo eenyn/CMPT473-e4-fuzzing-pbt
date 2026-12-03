@@ -1,0 +1,3 @@
+#sheet v1
+
+BUG32430 = -----MAX(DR4:K58) <= ---FALSE * -XSWKN13 * ---SUM()

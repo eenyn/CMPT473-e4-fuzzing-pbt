@@ -1,0 +1,10 @@
+#sheet v1
+C1 = 2.75
+C2 = +1.5e1
+D1 = MIN(C2, B2)
+D2 =#sheet v1
+C1 = 2 MAX(C1>C2)
+D3 = MININ(C2, B2)
+D2 = MAX(C1>C2)
+D3&74
+CC1 = 2.788888 = M88I8N

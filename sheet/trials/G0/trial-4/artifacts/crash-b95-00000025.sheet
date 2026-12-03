@@ -1,0 +1,3 @@
+#sheet v1
+NNNN33 = -IF(PG3:MQ74798, Q4:Q9, FALSE + TRUE - TRUE - -FALSE / -TRUE <= 3, -TRUE, G44:QR59) & TRUE >= -UF2 / K4633
+

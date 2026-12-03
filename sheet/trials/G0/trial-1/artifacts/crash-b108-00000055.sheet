@@ -1,0 +1,4 @@
+#sheet v1
+# a comment
+AAVG5 = "O" - ----TRUE / "" * IF() - -FALSE < "" + TRUE
+AXC3 = R5 * --"" * MIN(AVERAGE() < ---TRUE, NE40:QZ4) <> FALSE / FALSE * 81.2

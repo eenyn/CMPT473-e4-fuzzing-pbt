@@ -1,0 +1,4 @@
+#sheet v1
+
+# a comment
+MOTIL8 = -(-"" / MIN(A5:I6, FALSE) * FALSE)

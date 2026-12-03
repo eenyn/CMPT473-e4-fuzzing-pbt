@@ -1,0 +1,3 @@
+#sheet v1
+HXHG8 = "L" & ROUND(PD88:VY5, WW117277:N40) <= --------TRUE
+# a comment

@@ -1,0 +1,3 @@
+#sheet v1
+BGBU2 = ---CONCAT(V9:DD2, I1:X3) * LEN() * --"B" / -" "
+JWN6458 = -8.4 * -FALSE / --T14004

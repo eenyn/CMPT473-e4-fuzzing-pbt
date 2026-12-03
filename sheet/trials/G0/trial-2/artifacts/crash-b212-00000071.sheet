@@ -1,0 +1,3 @@
+#sheet v1
+QXNSS3 = -FALSE * -COUNT()
+HDVMA339 = MIN(L68:XFWL1, "" * COUNT() < TRUE * -N4, MIN(), H275:FV5) & -COUNT() / TRUE / --FALSE

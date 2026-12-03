@@ -1,0 +1,6 @@
+#sheet v1
+YV74301 = ---(I2 > --FALSE) / -"l" & -TRUE * --COUNT() + E6
+
+N81622 = "" * IC90 <> "p" & -"n" & (IF(O2:Z2, Y5:J1, TRUE)) * ""
+EZHGVC75 = "" * -COUNT(PI21:J95, Z8:G8, TRUE == FALSE) * IF(-FALSE * 8) + ""
+

@@ -1,0 +1,3 @@
+#sheet v1
+HQVFAUJB6 = -CONCAT(F850:S873) - -----LEN(M4:F7) * ---TRUE - 8 < -AVERAGE()
+# a comment

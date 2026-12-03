@@ -1,0 +1,4 @@
+#sheet v1
+# a comment
+NCRWA9 = IF(FALSE, A9:N9, FALSE) / -"C" / -JG10 * FALSE & --AVERAGE() / -TRUE + -TRUE / R8 - -"Yr" / -(-TRUE * -6.5) & P2
+# a comment

@@ -1,0 +1,5 @@
+#sheet v1
+A1 = 3
+B1 = IF(A1 > 5, IF(A9 > +0, "large",#sheet v1
+A1 = 3
+B 

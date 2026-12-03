@@ -1,0 +1,3 @@
+#sheet v1
+K2488 = "" - TRUE <> FALSE
+OUTNU7 = --SUM() * ---LEN(H3040:UG10) >= -TRUE / -L23

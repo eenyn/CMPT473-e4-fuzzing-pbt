@@ -1,0 +1,6 @@
+#sheet v1
+
+BW63 = ---QAWMDX560 & FALSE * -AVERAGE() < ---5 * C6 * IF(VP69:RJDIC8)
+# a comment
+# a comment
+

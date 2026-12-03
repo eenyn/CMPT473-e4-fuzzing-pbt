@@ -1,0 +1,3 @@
+#sheet v1
+# a comment
+YAF149 = ---(SUM() / D2 + ROUND(TRUE, TRUE) & AL4 / (FALSE + FALSE)) <> E2 / FALSE - "" / HG5 / -TRUE * -"" - -"" / TRUE

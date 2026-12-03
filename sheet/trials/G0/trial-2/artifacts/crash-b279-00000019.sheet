@@ -1,0 +1,4 @@
+#sheet v1
+
+WNSC60 = --MAX() + SUM() - LEN() <> TRUE
+# a comment

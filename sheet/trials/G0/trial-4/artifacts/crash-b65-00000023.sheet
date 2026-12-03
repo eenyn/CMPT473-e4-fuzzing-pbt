@@ -1,0 +1,3 @@
+#sheet v1
+E80 = 518.8 * --IF() & --FALSE <> RP3
+SCGB8425 = TRUE * TRUE / 7 / MIN()

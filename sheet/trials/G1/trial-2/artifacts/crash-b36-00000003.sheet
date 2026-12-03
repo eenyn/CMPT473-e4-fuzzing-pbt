@@ -1,0 +1,5 @@
+#sheet v1
+# a comment
+EWUZ35 = BG38 / -TRUE * --AVERAGE(TRUE <> FALSE) / -FALSE / (SUM(V7:N6)) / -"bx" & ((FALSE + FALSE * FALSE)) / SUM() & ""
+A6 = --"" + -CONCAT()
+

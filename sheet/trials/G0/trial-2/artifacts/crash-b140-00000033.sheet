@@ -1,0 +1,8 @@
+#sheet v1
+R7 = --PU7
+MNAK57 = IF() / ----(TRUE * TRUE / FALSE == TRUE * -TRUE) * "AM" & ---64 / (---"" <> COUNT()) & FALSE
+# a comment
+# a comment
+# a comment
+# a comment
+M1 = -CONCAT(U9:L9) & LEN() - (TRUE & TRUE & FALSE / FALSE & TRUE / TRUE - FALSE - --FALSE) < -JQ60

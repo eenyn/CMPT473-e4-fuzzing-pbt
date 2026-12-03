@@ -1,0 +1,4 @@
+#sheet v1
+FM837 = -VDRM60407 / (-P206 < WUA24415 * FALSE)
+
+J1 = -CONCAT() / COUNT() & --IF() + TRUE - ----FALSE / ---"" - FALSE / "" / --J49 >= (---7.9 * SUM(TRUE))

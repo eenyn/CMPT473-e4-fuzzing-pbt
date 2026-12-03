@@ -1,0 +1,3 @@
+#sheet v1
+DEJGM1 = -990.35 + 2 / AVERAGE() / LEN() * T2 - -0.1 * --4.75 & "pm" / -TRUE * -T90 >= (W6 & "" / 6) * "3" / --43 / FALSE
+# a comment

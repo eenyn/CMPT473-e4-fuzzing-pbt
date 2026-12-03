@@ -1,0 +1,2 @@
+#sheet v1
+HPRCOXW601 = (M1 / -L37 - TRUE / IF(J5:P1, TRUE, FALSE, FALSE) / MAX(FALSE == FALSE)) * --5.5

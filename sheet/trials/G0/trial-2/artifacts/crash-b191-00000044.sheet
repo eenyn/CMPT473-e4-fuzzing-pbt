@@ -1,0 +1,2 @@
+#sheet v1
+VWHD1 = TRUE - (TFIE63 < -OD2) * FALSE * FALSE & L1 * "L" >= --"" * -LEN(VK20:W7) / -921.4

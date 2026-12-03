@@ -1,0 +1,3 @@
+#sheet v1
+MXBIF3 = -MAX(L3:HDH1, CPG7:YG40) * FZ762 + Y4 + FALSE
+# a comment

@@ -1,0 +1,2 @@
+#sheet v1
+UPDN90 = S4 * 25 == (MAX()) & LEN(DGQ300:MBHR9) * 7 & ---((FALSE) > --FALSE) / FALSE / -(TRUE <= ----FALSE - ---COUNT() / -"v2") * TRUE

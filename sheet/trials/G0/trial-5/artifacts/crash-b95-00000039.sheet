@@ -1,0 +1,2 @@
+#sheet v1
+QCZD517 = -MIN(UN1610:R616722) + -"" / 3.8 * -ROUND() * -"QWb"

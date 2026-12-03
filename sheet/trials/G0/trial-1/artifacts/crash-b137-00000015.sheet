@@ -1,0 +1,4 @@
+#sheet v1
+HE5 = "" * -ROUND()
+FEXS93 = -SUM(TU9:T47) * TRUE <> ZKOJM4
+IO69 = TRUE

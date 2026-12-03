@@ -1,0 +1,7 @@
+#sheet v1
+TR2 = MAX() < OB37
+MABYV12 = FALSE >= -TRUE
+
+# a comment
+F9 = FALSE / -MIN(TRUE) & T871 + FALSE & ---"" * TRUE / ---"Os" & TRUE - ""
+E10 = -(FALSE + FALSE + FALSE + -FALSE & TRUE & -FALSE / --FALSE)

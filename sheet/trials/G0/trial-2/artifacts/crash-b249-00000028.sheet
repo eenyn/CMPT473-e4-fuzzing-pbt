@@ -1,0 +1,4 @@
+#sheet v1
+
+
+HZQ22 = SUM(MPZ538:A56, TRUE * FALSE / FALSE) / USWYE199 * "" <= --5

@@ -1,0 +1,6 @@
+#sheet v1
+A1 = 1
+At "= 2wo"
+A3 = TR#sheet v2
+ #sheet v1
+= TRA:3 CONCAT("li\"hine\

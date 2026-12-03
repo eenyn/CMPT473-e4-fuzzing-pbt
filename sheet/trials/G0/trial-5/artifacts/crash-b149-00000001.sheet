@@ -1,0 +1,4 @@
+#sheet v1
+HUPAL9 = -AVERAGE(K1:O54) & SUM() / 12.4
+# a comment
+# a comment

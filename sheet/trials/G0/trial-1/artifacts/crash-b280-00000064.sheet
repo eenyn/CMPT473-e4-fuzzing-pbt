@@ -1,0 +1,4 @@
+#sheet v1
+D2 = XXA2
+CMNZ9 = -(--TRUE * TRUE + (FALSE <= FALSE & FALSE) <> -TRUE) / --TRUE / IB945 * Z73 == -FALSE
+W44 = AVERAGE(N1:U29, NH2:G2)

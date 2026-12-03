@@ -1,0 +1,6 @@
+#sheet v1
+L7 = -FALSE
+DX227 = "!"
+# a comment
+C940 = -TRUE( -- +TRUE >((7:K1) & -MIN() / 5 >= 3
+M2 = (FALSE FALSE)

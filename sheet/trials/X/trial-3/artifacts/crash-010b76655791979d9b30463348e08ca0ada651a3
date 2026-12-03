@@ -1,0 +1,5 @@
+#sheet v1
+
+S7 = RB4 / (-3 + -SUM() & FALSE) > ----8 * CBOHU71 * + -"Y"
+
+F70 = 51.3 / --FALSE / COUNT(K59:R1) == LEN() * -TRUE * -D3

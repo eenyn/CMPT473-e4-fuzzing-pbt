@@ -1,0 +1,11 @@
+#sheet v1
+# a comment
+U949 = "lN" * FALSE
+# a comment
+
+FVF494 = TRUE * -98.1 * 9
+# a comment
+# a comment
+Z4 = FALSE / (FALSE - TRUE > FALSE) * -FALSE - FALSE * 40 / (TRUE >= FALSE * FALSE) / P6 & -TRUE >= -(TRUE == TRUE) * TRUE / MIN()
+# a comment
+ALPGX272 = TRUE - TRUE + FALSE + FALSE * TRUE * TRUE + TRUE / FALSE / -TRUE / -TRUE - -TRUE * 9 - SUM() / ---TRUE / --"" + TRUE < 9 / -(FALSE) / (FALSE + FALSE) & -AVERAGE(TRUE, FALSE)

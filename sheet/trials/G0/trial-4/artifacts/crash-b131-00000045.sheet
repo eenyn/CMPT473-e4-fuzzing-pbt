@@ -1,0 +1,3 @@
+#sheet v1
+
+YUF6 = ----(FALSE / --FALSE / U8 + TRUE / TRUE / TRUE / -FALSE / -"" / TRUE <= FALSE / TRUE * FALSE - --TRUE & COUNT(TRUE) + -CONCAT(FALSE))

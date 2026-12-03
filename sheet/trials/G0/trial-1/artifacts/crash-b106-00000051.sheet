@@ -1,0 +1,7 @@
+#sheet v1
+# a comment
+# a comment
+DWQJ5928 = "" * -TRUE & -16.0 > ----IF(TRUE < TRUE) * ---F3 + -----IF()
+
+
+D102 = "" + AVERAGE(NQ12:WU8)

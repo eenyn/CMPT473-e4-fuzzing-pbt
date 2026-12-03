@@ -1,0 +1,6 @@
+#sheet v1
+
+FLCR37 = MIN() * (3 * FALSE) > TRUE
+# a comment
+
+EM6 = -E40 * -"e" / TRUE >= -""

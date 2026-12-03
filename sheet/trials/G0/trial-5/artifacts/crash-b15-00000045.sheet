@@ -1,0 +1,4 @@
+#sheet v1
+UOBOO6 = LEN() & "8" * FALSE / -"V"
+
+# a comment

@@ -1,0 +1,3 @@
+#sheet v1
+Q89840 = KJ33 / "" / 9.3
+EPWNRO87 = --TRUE / (CONCAT() & -AVERAGE(W9:A7)) < --FALSE / H64

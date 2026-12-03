@@ -1,0 +1,13 @@
+#sheet v1
+UPL48 = S7
+
+BHPJ325 = OY9 * TRUE * 0 * 7263 / WD8 + MJ38 * "" + 193260.4
+
+# a comment
+O3 = 2 + --FALSE & -0 * FALSE & TRUE & FALSE & TRUE & 5 & -CONCAT(TRUE * TRUE, B6:N6) <= -FALSE
+DD4 = -IF(FALSE - FALSE, TRUE) >= TRUE * AVERAGE() / --60 / -(TRUE) * -------FALSE
+QQ7 = TRUE & FALSE / FALSE * -TRUE * FALSE + TRUE == 19
+WX8 = NEJ2 + ---L4
+S79 = --FALSE * COUNT() / "g1" <> -FALSE / -AVERAGE() & --FALSE / ---FALSE * TRUE & --FALSE
+KK3 = -N8 & FALSE <> TRUE & FALSE * TRUE / 7 * -ROUND() & -"" / ----FALSE
+XRNZU57 = 1 & TRUE * --FALSE / --TRUE

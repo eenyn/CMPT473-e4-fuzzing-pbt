@@ -1,0 +1,4 @@
+#sheet v1
+EYAKX582 = COUNT(N3866:L272, GGH2:KY8) * ROUND()
+# a comment
+F88062 = P4 == TRUE / --COUNT()

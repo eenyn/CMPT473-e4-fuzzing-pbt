@@ -1,0 +1,5 @@
+#sheet v1
+K301 = T8
+
+# a comment
+PADV50 = -E1 + (-TRUE / ROUND() + --TRUE / ---FALSE - SUM(FALSE) <= (TRUE) / 3.7 & 8 / --"") * FALSE / TRUE <> TRUE

@@ -1,0 +1,5 @@
+#sheet v1
+IJEG91 = FALSE * TRUE * V3058 * 310 / MIN(KO7:HX6, H2:N3, M5:YK2158, E6:KXG90, DW4:IT1) - "" + TRUE
+P315 = (-C8) * ""
+# a comment
+

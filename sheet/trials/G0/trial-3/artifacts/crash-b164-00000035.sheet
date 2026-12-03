@@ -1,0 +1,2 @@
+#sheet v1
+JSULRM2 = --SUM(Q9:G9) / -FALSE * TRUE * --------CONCAT() / -COUNT() * FALSE * FALSE - TRUE

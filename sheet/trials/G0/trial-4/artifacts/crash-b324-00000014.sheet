@@ -1,0 +1,3 @@
+#sheet v1
+CTCP29 = ---(TRUE * -TRUE * FALSE & --FALSE / MIN(FALSE)) & TRUE + "" + ---FALSE <> MIN(FALSE / -FALSE / FALSE * D5, TRUE / TRUE * --FALSE * -(FALSE)) - -FALSE - -TRUE / -("" * FALSE * -MIN()) / --6
+# a comment

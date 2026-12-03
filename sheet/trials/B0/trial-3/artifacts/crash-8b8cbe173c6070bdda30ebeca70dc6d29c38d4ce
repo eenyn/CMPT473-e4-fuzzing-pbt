@@ -1,0 +1,4 @@
+#sheet v1
+A1 = "plaiay \"hi\"\n"
+A3 = LEN(A1)
+CCCCCCCJCCCCCCCCCCCCCCCCCCCCCA4 = CONCAT("a", "b")

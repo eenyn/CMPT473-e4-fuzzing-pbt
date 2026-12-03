@@ -1,0 +1,4 @@
+#sheet v1
+R5 = CONCAT() + -AVERAGE(TRUE * "" * -FALSE <= ---X3)
+LJYK26 = ---(-TRUE / "" * "" * ----FALSE / -"" > -3 * --IF() * IF(FALSE))
+# a comment

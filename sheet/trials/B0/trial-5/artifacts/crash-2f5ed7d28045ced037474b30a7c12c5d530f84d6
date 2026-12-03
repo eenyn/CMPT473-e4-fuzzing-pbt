@@ -1,0 +1,6 @@
+#sheet v1
+A12= 1
+A2 = "t1wo"
+A3 =+TRUE
+B1 =ACOUNT(A1:A3)
+B2 = CO1NT(5, "x", 8)

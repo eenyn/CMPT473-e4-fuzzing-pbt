@@ -1,0 +1,5 @@
+#sheet v1
+
+# a comment
+Q1 = (C8 >= -4) + -(TRUE * TRUE + FALSE * TRUE - SUM()) * 9.937 & --TRUE + "0" * 58 + FALSE / --DHS4 / --TRUE
+MOQL5 = --6 - ""

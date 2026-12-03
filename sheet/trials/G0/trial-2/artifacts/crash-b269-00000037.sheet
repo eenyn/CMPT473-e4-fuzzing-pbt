@@ -1,0 +1,4 @@
+#sheet v1
+B9 = ---TRUE & ---8215
+BOX8 = -(----TRUE < 5 * ---TRUE - --FALSE & BORC3) / --FALSE
+

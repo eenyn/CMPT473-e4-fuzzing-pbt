@@ -1,0 +1,6 @@
+#sheet v1
+
+MS408 = AVERAGE(GG504:D7, TRUE & -FALSE * (TRUE - TRUE) > "e")
+
+Y40 = 01 * IL4 & FALSE * AVERAGE() * -LEN() * (---TRUE / (FALSE > TRUE) &+ "" / TRUE + --TRUE / (TRUE <> FAIF() * ----FALSE
+
