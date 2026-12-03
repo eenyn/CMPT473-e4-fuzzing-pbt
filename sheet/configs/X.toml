@@ -1,0 +1,7 @@
+# The comprehensive grammar generator, batches merged through the fuzzer binary.
+name = "X"
+kind = "libfuzzer"
+trials = 5
+duration_s = 1800
+seeds = "g1_seeds"
+extra_args = ["-rss_limit_mb=0", "-only_ascii"]
