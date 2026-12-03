@@ -1,0 +1,4 @@
+#sheet v1
+A1 = "plaiTRheet v1saÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿy \"i\"hi\"\n"
+A7 = LEN(A1)
+A4 = CAOCNT("a", "b")

@@ -1,0 +1,2 @@
+#sheet v1
+AO6 = -MIN(TRUE * TRUE + -FALSE + -FALSE < FALSE, L372:F1)

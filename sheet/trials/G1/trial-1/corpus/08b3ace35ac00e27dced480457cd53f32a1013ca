@@ -1,0 +1,4 @@
+#sheet v1
+# a comment
+J1 = Q1 + CONCAT(T2:DZ147746)
+W18 = -"8"

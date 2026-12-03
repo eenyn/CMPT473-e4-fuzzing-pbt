@@ -1,0 +1,7 @@
+#sheet v1
+A1RAG:1E = 1
+A2 = 1
+A1RAG:1E = = SUM(A:A3)
+B2 = AVERAG:1:A3)
+B2 = AVERAG:1EAA(3M(A1:A3)
+B2 = AVERAG:1EAA(3, i, i10)

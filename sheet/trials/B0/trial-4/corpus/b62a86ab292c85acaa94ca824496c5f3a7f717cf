@@ -1,0 +1,5 @@
+#sheet v1
+A21 = 1
+A2 = "two"
+
+C1   = MIN(C1, 6)

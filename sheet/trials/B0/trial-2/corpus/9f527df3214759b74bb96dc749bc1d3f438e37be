@@ -1,0 +1,10 @@
+#sheet v1
+C1 = 2.75
+C40= -1.5e1
+D1 = MIN(C1, C2)#sheet v1
+C1 = 2.75
+C40= -1.5e1
+D1 = MIN(C1, C2)
+D2 = MAX(C1:C2)
+D3 = ROUND(C2,ND(C1, 1)
+B4 = COUNT(C1:CB1

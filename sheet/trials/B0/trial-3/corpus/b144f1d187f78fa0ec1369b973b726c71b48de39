@@ -1,0 +1,5 @@
+#sheet v1
+A1 = 1
+A2 = "two"
+B1 = COUNT(A1:A3)
+B2 =ROUND(5, "x", 6)

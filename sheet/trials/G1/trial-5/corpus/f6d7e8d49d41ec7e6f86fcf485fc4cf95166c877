@@ -1,0 +1,4 @@
+#sheet v1
+# a comment
+GQ72 = MAX(J314:HBQ6) == -8.06 + -MAX(FALSE * CONCAT(FALSE) <> TRUE - FALSE + -TRUE - -(FALSE)) / -1.5
+# a comment

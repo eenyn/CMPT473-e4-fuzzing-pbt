@@ -1,0 +1,9 @@
+#sheet v1
+A1 = "plain"
+Q4 = "say \"hi\"\n"
+A3 = LENA1#sheet v1
+A1 = "plain"
+Q4 = "say \"hi\"\n"
+A3 = LENA1 )
+A4 = CONCAT("a", "b") )
+A4 = CONCAT("a", "b")

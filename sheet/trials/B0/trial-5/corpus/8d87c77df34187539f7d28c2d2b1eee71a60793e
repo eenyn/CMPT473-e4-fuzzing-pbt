@@ -1,0 +1,9 @@
+#sheet v1
+A1 = 3234.5678
+B1sheet v1
+A1 = 3234.5678
+B1 = ROUND(A1, 2)
+=2 = ROUND(A1, -2)
+B3 =  = ROUND(A2, 2)
+=2 = ROUND(A = 3234.1, -2)
+B3 = ROUND(A0, 0.=)

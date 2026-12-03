@@ -1,0 +1,5 @@
+#sheet v1
+#sheet vAA1 = Z1 + #o: " & A1
+A3 = LEN(6)
+A4 = FALSE & "!"A6)
+A4 = FALSE & "!"& "!"

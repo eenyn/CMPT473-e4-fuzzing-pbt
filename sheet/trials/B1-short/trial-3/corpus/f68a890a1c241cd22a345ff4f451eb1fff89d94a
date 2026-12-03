@@ -1,0 +1,5 @@
+#sheet v1
+A1 F 1, "yes", et v1
+A1 F 1, "yes", "no")
+B3 = A1 <> 4"no")
+B3 = A1 <> 4

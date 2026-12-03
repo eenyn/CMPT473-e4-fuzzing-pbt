@@ -1,0 +1,8 @@
+#sheet v1
+C1 = 2.75=C2 = -1.5e1
+D1 = MIN(C1, C&)***
+D2 = MAX(C0:C2)
+D3 = ROUND(C = MIN(C1, C&)
+D2)
+D0 = MAX(C0:Ã2)
+D3)

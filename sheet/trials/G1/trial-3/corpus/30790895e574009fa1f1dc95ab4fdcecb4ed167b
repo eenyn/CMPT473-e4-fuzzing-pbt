@@ -1,0 +1,2 @@
+#sheet v1
+QL8 = 716.9 * SUM(T8:NZ39, DX2:WR3)

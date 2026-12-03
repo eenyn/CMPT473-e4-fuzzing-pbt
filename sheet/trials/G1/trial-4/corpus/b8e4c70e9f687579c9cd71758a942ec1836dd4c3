@@ -1,0 +1,3 @@
+#sheet v1
+Z2 = ---9 & AVERAGE(K5:U2, FALSE * FALSE * --FALSE & -7 & FALSE * B59 <> -"", CCRR2:PP2) - -""
+# a comment

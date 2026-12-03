@@ -1,0 +1,5 @@
+#sheet v1
+C1 = 2.75
+C2 = -1.5e1
+D1 = MIN(C2,N(C1,C(C1, BC1 D2 = MIN(C1,C2)
+D3 

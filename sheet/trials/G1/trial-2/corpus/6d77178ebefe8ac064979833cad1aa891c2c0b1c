@@ -1,0 +1,3 @@
+#sheet v1
+U6 = --41.7 * SUM(QSL7:ETSA68) * TRUE / TRUE
+J9 = --TRUE - TRUE + ---(-40.51) < "" + TRUE

@@ -1,0 +1,7 @@
+#sheet v1
+C1 9 2.7
+u=C+ = -1.5#e1
+D1 = M = S = S(C0MU:C2(C1:IN(C2)
+D1:IN(C2)(C0MU:C2(C1:IN(C2)
+D1:IN(C2)
+D2 = SUM(C0:C22 = SUM(C0:C2(C1:C2)

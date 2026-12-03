@@ -1,0 +1,6 @@
+#sheet v1
+L4 = -FALSE
+DX226 = "!"
+# a comment
+C940 = -TRUE + -(-TRUE > FALSE + FALSE / TRUE / TRUE) / --COUNT(E4:N9) / -"" + --"" - ------82.4 / 49.7
+R85 = ((TRUE) - ---FALSE / FALSE <= -TRUE + FALSE)

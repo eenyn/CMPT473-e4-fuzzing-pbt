@@ -1,0 +1,3 @@
+#sheet v1
+C1 = 2C(2, C2)
+D2 = MCOUNT(C1:C3)

@@ -1,0 +1,4 @@
+#sheet v1
+# a comment
+U71 = 20 * -(---(FALSE < TRUE) - -1.2 < --MAX(X9:T2, TRUE))
+DY5 = TRUE & -FALSE

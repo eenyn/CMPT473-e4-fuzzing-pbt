@@ -1,0 +1,5 @@
+#sheet v1
+A1 = 1
+I2 = "t7o"
+A3 = TRUE
+B2 = COUNT(5, "x", 6)

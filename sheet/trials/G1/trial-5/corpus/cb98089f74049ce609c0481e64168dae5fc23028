@@ -1,0 +1,3 @@
+#sheet v1
+M2 = ("H" <= -F670 + --LEN()) * --MIN(JRX12:AI6)
+

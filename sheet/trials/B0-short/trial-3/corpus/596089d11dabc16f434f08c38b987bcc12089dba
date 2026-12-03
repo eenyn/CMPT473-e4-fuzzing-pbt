@@ -1,0 +1,9 @@
+#sheet v1
+A1== "appli"
+B3 = LEN1
+"appli"
+B3 = LEN1
+A1== "apkli"
+B3 = LEN() >=N()() >=N() >= 6
+A1== "apkli"
+B3 = LEN() >=N()() >=N() >= 6

@@ -1,0 +1,3 @@
+#sheet v1
+# a comment
+H6 = -SUM(-TRUE >= TRUE * "", FALSE & TRUE * FALSE * -TRUE) * -TRUE / 29.5788

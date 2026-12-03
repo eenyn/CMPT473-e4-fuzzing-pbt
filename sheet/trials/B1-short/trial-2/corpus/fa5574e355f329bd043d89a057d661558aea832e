@@ -1,0 +1,4 @@
+#sheet v1
+C1 = 2.75
+C2 = -1.5e1
+D1 = M(N(C1,UNT(C1:C2i

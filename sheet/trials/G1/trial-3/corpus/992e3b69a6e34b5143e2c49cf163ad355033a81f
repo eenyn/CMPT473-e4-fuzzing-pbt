@@ -1,0 +1,2 @@
+#sheet v1
+OP5 = --6.0 + MAX(C4:KVI3, S261:OA4, V3:CK9, --TRUE == TRUE / --TRUE, TRUE - FALSE - TRUE * TRUE + -TRUE < TRUE + FALSE * FALSE * TRUE, KB6:UI29) & "" <> TRUE

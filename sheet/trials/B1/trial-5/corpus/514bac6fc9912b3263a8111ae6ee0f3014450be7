@@ -1,0 +1,5 @@
+#sheet v1
+A3 = TRUE
+B1 = CA(U1NOT:A3)
+B2 = COUNT(/5, v1
+, 6)

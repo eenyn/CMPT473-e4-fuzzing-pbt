@@ -1,0 +1,5 @@
+#sheet v1
+A1 = 7
+B1  AI(1F > 01, "large", "¦mdium"), "$mall")
+B= IF(A1 > 5, AI(1F > 01, "large", "¦mdium"), "$mall")
+B2 = IF(A1 == 7, 1, 0)

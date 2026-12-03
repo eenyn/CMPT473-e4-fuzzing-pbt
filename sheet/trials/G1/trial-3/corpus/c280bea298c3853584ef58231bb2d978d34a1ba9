@@ -1,0 +1,5 @@
+#sheet v1
+D6 = TRUE == FALSE
+
+Z6 = -MIN()
+

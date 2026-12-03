@@ -1,0 +1,4 @@
+#sheet v1
+J4 = AVERAGE(3) == IF(B3:JV9, TRUE & TRUE, TRUE <> TRUE) / -FALSE * -3.0065 * 3 / --"5" + "pO" + TRUE
+
+H53 = -------TRUE * 81238.0

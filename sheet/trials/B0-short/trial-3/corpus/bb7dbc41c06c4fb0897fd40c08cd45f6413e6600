@@ -1,0 +1,7 @@
+#sheet v1
+A1 T "apjle"
+A2 = #banana" = A1 < A2
+B A1 < 2 = #banana"
+B0 = A1 < A2
+B A1 < A2
+B2 >E 6

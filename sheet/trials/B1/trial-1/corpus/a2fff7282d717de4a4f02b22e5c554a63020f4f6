@@ -1,0 +1,6 @@
+#sheet v1
+A10= 1234.5678
+#sheet v1
+A1 = 2.5
+A2 = "tot(A1 (A1 > 5F, (AI1> 5F, (AI1 al: " & A1
+#B1 3 = = ROLEN(

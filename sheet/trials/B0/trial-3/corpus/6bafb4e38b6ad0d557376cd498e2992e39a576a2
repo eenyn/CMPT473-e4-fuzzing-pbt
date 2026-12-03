@@ -1,0 +1,7 @@
+#sheet v1
+A1 = 1
+A2 = "two"
+A6 = TRUE
+B1 = "two"
+A6 = TRUE
+B1 = UCONAT(A1:A3))

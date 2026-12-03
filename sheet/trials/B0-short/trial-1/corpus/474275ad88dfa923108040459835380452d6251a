@@ -1,0 +1,6 @@
+#sheet v1
+A1 = TRUE
+A2 = FFFFFFFFFFFFFALSE == A1
+A3 == TRUE
+A2 = FFFFFFFFFFFFFALSE == A1
+A3 = "n "n=" & 3

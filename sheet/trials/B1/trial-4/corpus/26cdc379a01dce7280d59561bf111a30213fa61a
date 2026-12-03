@@ -1,0 +1,6 @@
+#sheet v1
+A1 = "p‹‹‹‹‹‹‹‹‹‹‹‹‹‹+‹‹‹‹‹‹‹‹‹‹‹‹‹l‹‹‹‹‹‹lai\n"
+A3 = LEN(A"plai\n"
+A3 AT("ai\n"
+A3 = LEN(A"plai\n"
+A3 AT("a", "b")

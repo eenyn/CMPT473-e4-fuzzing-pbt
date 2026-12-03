@@ -1,0 +1,4 @@
+#sheet v1
+A1 = 7
+BKKKKKKKKKKKKK1 = IF(A1 > 5, IF(A1 > 10, "largeW"> 10,  1, "medium"), "small")
+B2 = IF(A+ == 7,IF(1A > 10,  1, 0)

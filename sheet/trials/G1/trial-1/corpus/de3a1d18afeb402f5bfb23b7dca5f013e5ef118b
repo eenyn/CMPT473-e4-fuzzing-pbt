@@ -1,0 +1,3 @@
+#sheet v1
+# a comment
+SF3 = -IF(Z523:A789, UBEO906:YV9, GET588:FD1) & "O " * --FALSE

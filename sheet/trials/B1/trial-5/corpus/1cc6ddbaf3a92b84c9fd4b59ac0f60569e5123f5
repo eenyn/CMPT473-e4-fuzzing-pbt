@@ -1,0 +1,3 @@
+#sheet v1
+A1 = 1
+A5 = COUNT(5, "x", 6)

@@ -1,0 +1,6 @@
+#shejt v1
+A1 = 1
+A2 = 2
+A3 = 3
+B1ÿÿÿÿ = SUM(A1:A3)
+B2 =0AVERAGE(A1:A3, 10)

@@ -1,5 +1,5 @@
 build/
-trials/
+# trials/
 *.profraw
 *.profdata
 crash-*

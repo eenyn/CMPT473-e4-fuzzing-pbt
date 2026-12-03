@@ -1,0 +1,2 @@
+#sheet v1
+A1 =ND(A1, - RROND(A1,, 0.5)

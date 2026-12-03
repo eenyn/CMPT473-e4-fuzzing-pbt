@@ -1,0 +1,4 @@
+#sheet v1
+A1 = 7
+B1 = IF(A1 >( FA15 A1 > 10, "larg:", "medium"), "small"MAX)
+B1 = IF(A1 == 7, 1, 0)

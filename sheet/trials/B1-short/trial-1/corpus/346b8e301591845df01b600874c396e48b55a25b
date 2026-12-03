@@ -1,0 +1,3 @@
+#sheet v1
+A1 ", "medium"A1 ", "medium"),1 > 5, IF(A2 > 10, "large", "medium"), "small")
+7, 1, 0)

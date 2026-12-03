@@ -1,0 +1,5 @@
+#sheet v1
+C1= C2)
+D2 = MAX(C1:C2)
+D3 = ROUND(C1,)
+D4 = COUNT(C0:C2)

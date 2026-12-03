@@ -1,0 +1,2 @@
+#sheet v1
+DS3 = -TRUE >= LEN(X4925:QX1) / 66 + TRUE * TRUE

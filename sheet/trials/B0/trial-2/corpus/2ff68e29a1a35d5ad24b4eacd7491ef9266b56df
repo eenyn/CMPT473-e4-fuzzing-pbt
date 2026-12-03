@@ -1,0 +1,14 @@
+#sheet v1
+A1 = 1#sheet v1
+A1 = 1
+A2 = "two"
+A3 = TRUE
+B1 = COUNT(A1:A3)
+B2 = COUNT(5, "x", 6)
+A2 = "two"
+A3 = TRUE
+B1 = TRUE
+B1 = COUNT(A1:A3)
+B2 = COUNT(5, "x", 6)
+A COUNT(A1:A3)
+B2 = COUNT(5, "x", 6)

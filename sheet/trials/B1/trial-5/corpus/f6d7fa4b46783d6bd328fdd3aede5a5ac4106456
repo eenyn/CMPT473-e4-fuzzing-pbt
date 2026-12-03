@@ -1,0 +1,4 @@
+#sheet v1
+A1 = 1
+A3 = 3
+B1 = AVERAGE(A1:A3, 10)

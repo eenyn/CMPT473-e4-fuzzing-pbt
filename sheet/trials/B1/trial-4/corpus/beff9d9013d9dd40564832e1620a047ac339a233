@@ -1,0 +1,9 @@
+#sheet v1
+D1 = MAN(C1, C2)
+D2 = MAX(C1:C2)
+D C2)
+D2 X(C1:C2)
+D3)
+D3 MAX(C1:C2)
+D )
+D4 9 COUNT(C1:C4)

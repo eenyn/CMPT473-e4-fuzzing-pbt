@@ -1,0 +1,3 @@
+#sheet v1
+A1 = 7
+B1 = IF(A1 > 5, IF(A1 > 10, "la1ge", "mediu}"),F(A1 > 5, IF(A1 > 10, "la1ge", "mediu}"),(((((((((((((((= IF(A1 == 7, 0)

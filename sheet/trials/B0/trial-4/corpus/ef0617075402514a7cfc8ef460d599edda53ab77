@@ -1,0 +1,3 @@
+#sheet v1
+C1= LEN(C2, CCC1+C2)
+D2 = MAX(C1:C2)

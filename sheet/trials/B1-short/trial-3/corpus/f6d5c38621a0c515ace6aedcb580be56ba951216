@@ -1,0 +1,3 @@
+#sheet v1
+A1 = "tab\there"
+A2 = "back\\slash"A3 = CONCAT("line\n", "eznd")

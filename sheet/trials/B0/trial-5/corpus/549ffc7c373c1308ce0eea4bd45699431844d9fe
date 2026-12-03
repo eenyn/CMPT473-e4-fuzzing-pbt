@@ -1,0 +1,7 @@
+#sheet v1
+A1 = 3234.5678
+B1 = ROUND(A1, 2)
+=2 = ROUND(A1, -2)
+B3 = ROUNDet v1
+A1 = 3234.5678
+B1ÞA0, 0.5)

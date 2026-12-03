@@ -1,0 +1,4 @@
+#sheet v1
+# a comment
+
+G671 = -COUNT(SS7:KW84, TRUE + FALSE / TRUE, X1:N1, L2:J8, B9:G1, FALSE, FALSE) / -(----TRUE) / ---TRUE <> ""

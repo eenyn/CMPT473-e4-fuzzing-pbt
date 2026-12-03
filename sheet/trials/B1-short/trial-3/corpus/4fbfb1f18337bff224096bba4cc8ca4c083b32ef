@@ -1,0 +1,7 @@
+#sheet v1
+A1 F sheet 1 F 
+F A1 11, "yes", "no")
+B3 = A1 <> , "no")
+B3 = A1 <> 4"no")
+B3 = A1 <>14"no")
+B3 = A1 <>1 <> 4%

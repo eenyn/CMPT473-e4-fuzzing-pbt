@@ -1,0 +1,4 @@
+#sheet v1
+A1 = "tab\tAAAAAAAAAAAAAAAAAAAAAhere"
+A2 = "back\\slash"
+A3 = TCNCOA("line\n", "end")

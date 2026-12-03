@@ -1,0 +1,5 @@
+#sheet v1
+# Totals for nt
+A2 = 4
+
+A3 = A1 * A2

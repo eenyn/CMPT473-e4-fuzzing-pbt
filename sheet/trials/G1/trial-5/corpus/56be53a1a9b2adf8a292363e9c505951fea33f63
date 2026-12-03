@@ -1,0 +1,2 @@
+#sheet v1
+R82129 = -AVERAGE("9" > (FALSE <= TRUE), --TRUE * TRUE, I2:DZ24, R65:FML41, BK38:VU4) / -4.305

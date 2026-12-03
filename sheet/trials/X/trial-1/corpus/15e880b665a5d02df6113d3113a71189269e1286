@@ -1,0 +1,6 @@
+#sheet v1
+1E2 R=A-T UE
+JE16
+1E16
+1EA2 = -TRUE
+JE16 = ----FALSETR<  UE * TRUE /  = ---LEN(--FALSETR<  UE * TRUE / TRUE * -TRUE)

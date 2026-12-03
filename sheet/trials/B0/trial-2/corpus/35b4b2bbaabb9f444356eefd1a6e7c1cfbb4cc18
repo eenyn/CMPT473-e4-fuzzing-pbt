@@ -1,0 +1,6 @@
+#sheet v1
+A1 = 3
+B1 = IF(A1 > 5, IF(A9 > -0, "large", "m++++++++++edium"), "smalÎ")
+B3 = IF(A1 ==F(A1 > #sheet v1
+Q1 = ----1--------------3
+B----aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa

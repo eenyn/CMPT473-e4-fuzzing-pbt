@@ -1,0 +1,4 @@
+#sheet v1
+A3 = 1
+A2 = "two"
+B1 = COUNT(A1:A3)

@@ -1,0 +1,6 @@
+#sheet v1
+I1 = 2.5
+A2 = "tota™™™™™™™™™™™™™™™™™™™™™™™l: " & A1
+A3 = LEefinelb-1.5e1
+DN(A2)
+A4 = FALSE & "!"

@@ -1,0 +1,4 @@
+#sheet v1
+GV2 = FALSE + FALSE & TRUE + TRUE <= AVERAGE(R2:DVXZ57, KS44:AKS5)
+# a comment
+V9 = TRUE <= TRUE * FALSE / -FALSE

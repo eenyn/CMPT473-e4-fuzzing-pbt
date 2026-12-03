@@ -1,0 +1,5 @@
+#sheet v1
+# Rang9999:D5< 5, 4Aeet v1
+# Rang9999:D5< 5, 4A1)
+A4 = AVERAGE("a",D4, 5,D1)
+A4 = AVERAGE("a",D4, 5,D1&D5, 5, 4)

@@ -1,0 +1,5 @@
+#sheet v1
+C1 = 2.75
+C2 = -1.5e1
+D1 2 = -1.5e-1:IIIII1:C2	I = -1.5e-1:IIIII1:C2	Is2 = -1.5e1
+D1 2 = -1.5e-1:C2	IIMC2	

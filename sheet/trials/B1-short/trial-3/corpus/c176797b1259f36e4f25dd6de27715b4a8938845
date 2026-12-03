@@ -1,0 +1,5 @@
+#sheet v1
+A1 = "t\tÎere"
+A2 = "backab\tÎere"
+A2 = "back\\sl > 1aash"
+A2 =(CONCAT("line\n"A, "end")

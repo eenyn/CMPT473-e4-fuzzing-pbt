@@ -1,0 +1,6 @@
+#sheet v1
+A1 = 2.5
+A2 = "t "sheet v1
+A1 = 2.52
+2.52
+A = "total: "-& 

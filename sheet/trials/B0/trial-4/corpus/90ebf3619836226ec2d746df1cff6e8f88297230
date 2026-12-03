@@ -1,0 +1,3 @@
+#sheet v1
+C1= MIN(C1, CC5:CC2)
+D1 = MAX(M9:C2)

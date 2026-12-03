@@ -1,0 +1,8 @@
+#sheet v1
+NYN7 = AVERAGE(I2:P5, WE4261:IT80) <> MAX(Z1:AH63, LR285:Q6)
+P8 = ------"U" + "hyIv"
+
+# a comment
+I6 = -"zh"
+NP3 = CONCAT(TRUE > FALSE) + "f" & 5.89 * COUNT(TRUE > TRUE) * -FALSE / -COUNT(C6:Y7, S6:H2, V1:O8) - -0.774752 > -"N" * "" / -----FALSE
+# a comment

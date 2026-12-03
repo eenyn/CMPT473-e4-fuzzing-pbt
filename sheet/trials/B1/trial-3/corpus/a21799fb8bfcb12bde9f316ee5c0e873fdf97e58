@@ -1,0 +1,5 @@
+#sheet v1
+A1 = "tab\tAAAAhere"
+A2 = "baAhere"
+A2 = "back\\slash"
+A1 = CONCAT("lineXn", "end")

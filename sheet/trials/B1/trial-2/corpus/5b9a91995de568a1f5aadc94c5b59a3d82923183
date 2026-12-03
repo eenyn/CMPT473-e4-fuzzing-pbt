@@ -1,0 +1,3 @@
+#sheet v1
+# Ranges may cover undefined cells; an empty AVERAGE is #DIefined cells; an empty AVERAGE is #DIV/0.
+A1 = AVERAGE(D1:D

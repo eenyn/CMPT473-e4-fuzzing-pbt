@@ -1,0 +1,3 @@
+#sheet v1
+A3 = LEN(A1)
+A4 = CONCAT("a", "b")

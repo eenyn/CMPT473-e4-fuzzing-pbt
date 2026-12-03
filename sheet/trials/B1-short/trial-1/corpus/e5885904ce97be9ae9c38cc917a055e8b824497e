@@ -1,0 +1,7 @@
+#sheet v1
+Z1 = 1
+AA1 = A1 * 1
+AB12 = AA1 * 3
+AZ98 = AB12 - 21
+AB12 = AA1 * 3
+AZ98

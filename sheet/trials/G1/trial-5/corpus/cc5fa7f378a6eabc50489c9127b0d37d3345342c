@@ -1,0 +1,5 @@
+#sheet v1
+# a comment
+J246 = "" <> --SUM(FALSE & 0 > TRUE / (FALSE), TRUE + FALSE - TRUE * FALSE + -FALSE < TRUE / FALSE + TRUE / TRUE * TRUE, TRUE - FALSE & FALSE) / ""
+# a comment
+F35 = -UM5 * --TRUE & R832 / (-TRUE) / -------TRUE / --1.6585 / ----TRUE / -FALSE / -(-FALSE) < -W559

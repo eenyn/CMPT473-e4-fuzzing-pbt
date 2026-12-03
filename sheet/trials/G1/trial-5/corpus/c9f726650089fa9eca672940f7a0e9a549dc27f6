@@ -1,0 +1,3 @@
+#sheet v1
+# a comment
+C151 = -IF(GA1:RRR5349, (FALSE), TYO554:C755) & --"" / FALSE * -""

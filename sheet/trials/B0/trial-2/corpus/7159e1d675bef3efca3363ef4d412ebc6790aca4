@@ -1,0 +1,10 @@
+#sheet v1
+A1 = "plain"
+A2 = "say \"hiÿÝ\n"
+A3 = LEN(A1)
+A4  = "plain"
+A2 = "say \"hiÿiÿÝ\n"
+A3 = LEN(A1)
+A4  = "plaÝ\n"
+A3 = LEN(= CONCAT v1***,
+*** "b")

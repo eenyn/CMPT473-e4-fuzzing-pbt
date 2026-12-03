@@ -1,0 +1,6 @@
+#sheet v1
+A1 = "plain"
+A2 = "say \"i\"hi\"\n"
+A6 = LEN(A1)
+A4 = CONCAT("aUONIN(")
+          

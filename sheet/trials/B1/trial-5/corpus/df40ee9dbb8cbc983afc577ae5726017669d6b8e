@@ -1,0 +1,9 @@
+#sheet v1
+GZ2 =A1
+ A1 = AA2#sheet v1
+Z1 = G41
+AA2 = AA1 * 1
+AZ98 = AH12 #sheet v1
+Z1 = G1
+AA2 = AA1 * 1
+AZ98 = AH

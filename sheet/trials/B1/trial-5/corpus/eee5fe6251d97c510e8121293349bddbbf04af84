@@ -1,0 +1,3 @@
+#sheet v1
+A1 = 7
+B1 = IF(A1 > 7, 5, (A1 >IF(A1 > =-, "large",1, 0)

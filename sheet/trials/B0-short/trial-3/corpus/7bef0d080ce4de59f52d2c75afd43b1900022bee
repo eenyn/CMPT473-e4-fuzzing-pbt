@@ -1,0 +1,3 @@
+#sheet v1
+A OUNT(A1:A3)
+B2 = COUNT(5,nnn "x", 6)!

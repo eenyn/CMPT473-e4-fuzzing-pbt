@@ -1,0 +1,4 @@
+#sheet v1
+A1 = "tere"
+A4 = "back\\slash"
+A3 = CONCAT("line\n", "end")

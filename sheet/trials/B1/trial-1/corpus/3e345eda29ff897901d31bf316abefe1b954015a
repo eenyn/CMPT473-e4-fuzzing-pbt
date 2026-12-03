@@ -1,0 +1,4 @@
+#sheet v1
+A1 = 123xxxxxxxxxxxxxxxxxxxxxxxxxxxx4.5678
+B1 = R
+B3 = ROUND(A1, 0.5)

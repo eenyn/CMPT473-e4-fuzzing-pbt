@@ -1,0 +1,5 @@
+#sheet v1
+C1  # MIN
+C2 = -#sheet õŠ¾lpÎain "
+A2 < #AX(C2 -#sheet õŠ¾lpÎain "
+A2 < #AX(CMINTUc0c:C1)

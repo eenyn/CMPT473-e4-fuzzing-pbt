@@ -1,0 +1,6 @@
+#sheet v1
+A1 = 7
+B1 = IF(A1 > 5, IF(A1 > 10, "large", "medium"), "small")
+B2 = IFeet v1
+A1 = 1
+A

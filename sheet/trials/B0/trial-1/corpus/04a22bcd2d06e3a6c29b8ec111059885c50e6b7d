@@ -1,0 +1,4 @@
+#sheet v1
+A1 = 2.75
+C2 = -1.5e1
+D12 = AVERAGE(A1:AR, 10)

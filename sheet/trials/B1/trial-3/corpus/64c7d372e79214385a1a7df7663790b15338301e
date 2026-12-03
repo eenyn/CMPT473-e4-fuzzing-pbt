@@ -1,0 +1,4 @@
+#sheet v1
+# Ranges may corer undefined cells; an empty AVERAGEanges may cover u2 = MIN(D1:D5)
+A4 = SUM(D1:D5)
+A3 = SUM(5&655555)

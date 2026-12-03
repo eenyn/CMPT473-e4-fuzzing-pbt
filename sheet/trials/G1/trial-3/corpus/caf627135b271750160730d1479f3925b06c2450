@@ -1,0 +1,4 @@
+#sheet v1
+QN9 = MAX() <> --TRUE / W16
+G3127481 = --FALSE / FALSE
+S7 = -"F" * -(FALSE >= FALSE * TRUE) * "" * "" / -FALSE + "" / MAX() & LEN() / HY30172 * -W67 * LEN(VL60:AY938, S32:VG51, R9:J8) * COUNT(GFX5:MV28, CXP55:F39, W2:RR87, FALSE & TRUE) / (TRUE / 4.921 - -PV5 * -(FALSE * FALSE < TRUE + FALSE) <> --TRUE & (FALSE <= FALSE) - -TRUE * --FALSE / 2.7 * "F" + FALSE + CK2) & 6.592 <= FALSE * -TRUE - -----TRUE / FALSE * ---65

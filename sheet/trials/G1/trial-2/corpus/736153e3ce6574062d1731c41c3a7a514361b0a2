@@ -1,0 +1,5 @@
+#sheet v1
+
+
+PE89 = LEN(FX93:NWY80) / --TRUE
+# a comment

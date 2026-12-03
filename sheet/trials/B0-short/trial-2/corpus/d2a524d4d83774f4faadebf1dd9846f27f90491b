@@ -1,0 +1,9 @@
+#sheet v1
+C1 = 2.75
+C2 =1
+C1 = 2.75
+C2 =0e1
+D1 = MIN(C1, C2)
+D2 = MAX(C1:C2)#D0e1
+D1 = MIN(C1, C2)
+D2 = MAX(C1:C2)#D3 = ROU:C2)

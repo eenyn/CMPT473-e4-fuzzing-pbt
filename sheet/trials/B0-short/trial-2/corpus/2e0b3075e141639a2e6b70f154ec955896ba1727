@@ -1,0 +1,8 @@
+#sheet v1
+# valA2 = 5 / A v1
+# valA2 = 5 / A+
+A+
+Ars are valA2 = 5 / A+
+A3 = A2 +01
+ ROUTD(C*9999999999999,)
+D4 = C

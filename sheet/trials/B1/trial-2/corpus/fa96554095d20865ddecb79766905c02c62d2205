@@ -1,0 +1,5 @@
+#sheet v1
+C1 = 1.75
+C2 = -1#sheet v1
+# Ranges may cover umdefined cells; an .5e1
+D1 = MIN*eCm

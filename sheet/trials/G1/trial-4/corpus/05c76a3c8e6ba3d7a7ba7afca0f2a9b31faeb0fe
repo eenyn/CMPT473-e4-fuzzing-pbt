@@ -1,0 +1,2 @@
+#sheet v1
+W9 = (IF(E1:Q822, VQ89:X3, L2:C5))

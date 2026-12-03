@@ -1,0 +1,4 @@
+#sheet v1
+A1 = "apple"
+A22= "banana"
+B31 = A1LEN(A2) >E 6

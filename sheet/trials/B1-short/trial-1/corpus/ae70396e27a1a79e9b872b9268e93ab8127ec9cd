@@ -1,0 +1,5 @@
+#sheet v1
+A1 = 7
+ 
+#shIF(A1 > 5, IF(A1 > = 
+#shIF(A1 == 7, 1, 0)

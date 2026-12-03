@@ -1,0 +1,2 @@
+#sheet v1
+XC1826 = --(COUNT(G6:H3, TRUE))

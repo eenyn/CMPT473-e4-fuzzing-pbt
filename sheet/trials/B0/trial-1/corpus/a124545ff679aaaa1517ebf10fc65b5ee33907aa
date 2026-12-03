@@ -1,0 +1,6 @@
+#sheet v1
+M(A0:A3)
+B2 = AVERAGE(A/1:AUM(A0:A3)
+B2 = AVERAGE(A/1:A1, 10UM(A1:A3)
+B2 = AVERAGE(A/1:A1, 10)
+)

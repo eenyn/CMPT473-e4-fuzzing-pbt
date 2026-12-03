@@ -1,0 +1,24 @@
+#sheet v1
+A1 = 1
+A2 = "two"
+A6 = TRUE
+B1 = "two;"
+A6 = TRUE
+A2 = "two"
+A6 = TRUE
+B1 = "two;"
+A6 = TRUE
+B1 = U1
+A1 = 1
+A2 = "two"
+A6 = TRUE
+B1 = "two;"
+A6 = TRUE
+B
+B1 = U1
+A1 = 1
+A2 = "two"
+A6 = TRUE
+B1 = "two;"
+A6 = TRUE
+B1 CONAT(A1:A3))

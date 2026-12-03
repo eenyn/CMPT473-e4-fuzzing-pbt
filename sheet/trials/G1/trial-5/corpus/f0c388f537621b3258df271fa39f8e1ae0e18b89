@@ -1,0 +1,12 @@
+#sheet v1
+# a comment
+# a comment
+
+# a comment
+M216 = AVERAGE() * TRUE - --MIN(FALSE, FALSE) / -(-TRUE / 5 == TRUE * 4) / ---FALSE - IF() * SUM(TRUE > FALSE * FALSE * FALSE, FALSE / TRUE < FALSE / TRUE, TRUE > FALSE - FALSE, N2:A6) * --"1"
+I6 = "6" & 0 / -"" * -(FALSE / --FALSE / ---FALSE > 0 + ---TRUE)
+E7 = (TRUE + TRUE) * (FALSE & FALSE & FALSE * TRUE) * -(FALSE - TRUE & FALSE) - ----TRUE & -LEN(C1:C8) * (--TRUE & -FALSE * --FALSE == TRUE * -FALSE + FALSE / -TRUE * -FALSE - TRUE)
+N65 = -"" + I59 * FALSE & ---IF() * (TRUE) * 7.28
+
+# a comment
+T5 = -FALSE + FALSE / FALSE / -TRUE * "" + --FALSE / -(FALSE) - -FALSE

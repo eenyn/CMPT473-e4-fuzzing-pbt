@@ -1,0 +1,3 @@
+#sheet v1
+A1 = "plaiTRheet p1saÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿßy \"i\"hi\"\n"
+A3 = LEN("a", "b")

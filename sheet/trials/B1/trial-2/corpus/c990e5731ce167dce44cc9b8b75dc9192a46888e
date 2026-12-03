@@ -1,0 +1,6 @@
+#sheet v1
+# Ranges may coveet v1
+A1 = "apple"
+A3 = "ba„„„„„„„„„„„„„„„„„„„„„„„„„„„„„„nana"
+B1 = A1 < A1
+B666666 = SUM(F1:D5, 4)

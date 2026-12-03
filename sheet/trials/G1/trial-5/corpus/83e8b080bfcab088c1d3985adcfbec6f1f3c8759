@@ -1,0 +1,3 @@
+#sheet v1
+M1 = -MIN(PPMN1:M932) & 8027 / --TRUE / 335 / -"dF"
+# a comment

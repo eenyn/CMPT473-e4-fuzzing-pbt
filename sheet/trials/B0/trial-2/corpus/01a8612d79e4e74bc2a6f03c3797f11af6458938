@@ -1,0 +1,5 @@
+#sheet v1
+A1 =29>- 3
+R1 = SUM(P1:A3)
+B2 = AVERAGE(A1:A3, 10)
+AB220= 99999

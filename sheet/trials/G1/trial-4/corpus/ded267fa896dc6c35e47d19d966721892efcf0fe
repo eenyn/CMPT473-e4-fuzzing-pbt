@@ -1,0 +1,3 @@
+#sheet v1
+
+GS3 = "A" > -"" & (-70) & TRUE & TRUE & "" * FALSE

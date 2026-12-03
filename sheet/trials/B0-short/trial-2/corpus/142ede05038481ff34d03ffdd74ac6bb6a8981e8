@@ -1,0 +1,4 @@
+#sheet v1
+# Ranges may cover undef=öAVERAGE(D1:D5)
+A2 = MIN(D1:D5)
+A3 = SUM(WWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWD1:D53 =)

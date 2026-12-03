@@ -1,0 +1,5 @@
+#sheet v1
+AÆß= "p"hilain"
+A2 = "Asya \"ÿi\"AVERAGÄ—–£"\n"
+A3 = LEN(A1)
+A4 = CONCAT("a", "b")

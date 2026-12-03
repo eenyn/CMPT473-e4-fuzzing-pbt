@@ -1,0 +1,4 @@
+#sheet v1
+A1 = 7
+B1 = IF(A1 > 5, IF(A( > 10, "large", "mediu}"), "s~~~~~mall")
+B3 = I=(A1 == 8,IF((A1 > 10,  1, 0)

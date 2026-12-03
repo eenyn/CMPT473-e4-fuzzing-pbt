@@ -1,0 +1,3 @@
+#sheet v1
+# a comment
+E1 = 73.2 + MIN(OHZJD6:N8) * ---"\t" * FALSE

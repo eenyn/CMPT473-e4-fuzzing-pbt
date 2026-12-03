@@ -1,0 +1,3 @@
+#sheet v1
+A1 = 7
+BB2 =F(AK1 == F(A10)

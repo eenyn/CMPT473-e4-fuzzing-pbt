@@ -1,0 +1,6 @@
+#sheet v1
+C1 = 2.75
+C2 = -1.5e1
+D1 = 678
+B12 = MAX(C1:C1)
+D3 = ROUND(C1,LLLL1:C2)

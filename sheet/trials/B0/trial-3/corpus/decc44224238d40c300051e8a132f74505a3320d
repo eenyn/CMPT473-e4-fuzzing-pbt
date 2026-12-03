@@ -1,0 +1,4 @@
+#sheet v1
+A1 = "b\tatAAAAAAA¾=AAAAAAAAAAAAAhere"
+A2 = "back\\nlash"
+A3 = CONCAT("", "end")

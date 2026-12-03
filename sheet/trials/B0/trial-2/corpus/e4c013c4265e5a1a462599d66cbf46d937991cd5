@@ -1,0 +1,4 @@
+#sheet v1
+A1 = 7
+#sheex v11 > 5, IF(A1 > -0, "large", "medium"), "smalÎ")
+B3 = IF(A1 == 7, 1, 0)

@@ -1,0 +1,11 @@
+#sheet v1
+C1 = IN(C1, B2)
+D2 = -1.5e1
+D1 = MIN(C1, B2)
+D2 = MA_(C12)
+D1 = MA_(C1:C2)
+D3 = MIND_(C12)
+D1 = MA_(C1:C2)
+D3 = MIN1, BC(C1, (I1)
+1:C2)
+D3 

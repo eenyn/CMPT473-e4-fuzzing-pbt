@@ -1,0 +1,96 @@
+$ build/fuzz/fuzz_sheet trials/B1-short/trial-3/corpus -fork=1 -ignore_crashes=1 -ignore_timeouts=1 -ignore_ooms=1 -reduce_inputs=0 -timeout=2 -max_total_time=60 -seed=3 -artifact_prefix=trials/B1-short/trial-3/artifacts/ -max_len=128 -rss_limit_mb=4096
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 3
+INFO: Loaded 1 modules   (8284 inline 8-bit counters): 8284 [0x60d7397efb78, 0x60d7397f1bd4), 
+INFO: Loaded 1 PC tables (8284 PCs): 8284 [0x60d7397f1bd8,0x60d739812198), 
+INFO: -fork=1: fuzzing in separate process(s)
+INFO: -fork=1: 21 seed inputs, starting to fuzz in trials/B1-short/trial-3/tmp/libFuzzerTemp.FuzzWithFork899813.dir
+#2602: cov: 1372 ft: 3387 corp: 21 exec/s: 2602 oom/timeout/crash: 0/0/0 time: 1s job: 1 dft_time: 0
+  NEW_FUNC: 0x60d7396e8950 in std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>::_M_mutate(unsigned long, unsigned long, char const*, unsigned long) /usr/shared/CMPT/faculty/wsumner/installed/gcc-16.2.0/lib/gcc/x86_64-pc-linux-gnu/16.2.0/../../../../include/c++/16.2.0/bits/basic_string.tcc:391
+  NEW_FUNC: 0x60d7396ed6f8 in void std::__detail::__to_chars_10_impl<unsigned int>(char*, unsigned int, unsigned int) /usr/shared/CMPT/faculty/wsumner/installed/gcc-16.2.0/lib/gcc/x86_64-pc-linux-gnu/16.2.0/../../../../include/c++/16.2.0/bits/charconv.h:84
+  NEW_FUNC: 0x60d7396f0820 in auto std::__format::_Formatting_scanner<std::__format::_Sink_iter<char>, char>::_M_format_arg(unsigned long)::'lambda'(auto&)::operator()<char>(auto&) const /usr/shared/CMPT/faculty/wsumner/installed/gcc-16.2.0/lib/gcc/x86_64-pc-linux-gnu/16.2.0/../../../../include/c++/16.2.0/format:5174
+  NEW_FUNC: 0x60d7396f0ce0 in std::__format::__formatter_int<char>::_M_do_parse(std::basic_format_parse_context<char>&, std::__format::_Pres_type) /usr/shared/CMPT/faculty/wsumner/installed/gcc-16.2.0/lib/gcc/x86_64-pc-linux-gnu/16.2.0/../../../../include/c++/16.2.0/format:1504
+  NEW_FUNC: 0x60d7396f1ba0 in std::__format::__formatter_int<char>::_M_do_parse(std::basic_format_parse_context<char>&, std::__format::_Pres_type)::'lambda0'()::operator()() const /usr/shared/CMPT/faculty/wsumner/installed/gcc-16.2.0/lib/gcc/x86_64-pc-linux-gnu/16.2.0/../../../../include/c++/16.2.0/format:1515
+  NEW_FUNC: 0x60d7396f1d30 in std::__format::_Spec<char>::_M_parse_width(char const*, char const*, std::basic_format_parse_context<char>&) /usr/shared/CMPT/faculty/wsumner/installed/gcc-16.2.0/lib/gcc/x86_64-pc-linux-gnu/16.2.0/../../../../include/c++/16.2.0/format:707
+  NEW_FUNC: 0x60d7396f1eb0 in std::__format::_Spec<char>::_M_parse_locale(char const*, char const*) /usr/shared/CMPT/faculty/wsumner/installed/gcc-16.2.0/lib/gcc/x86_64-pc-linux-gnu/16.2.0/../../../../include/c++/16.2.0/format:742
+  NEW_FUNC: 0x60d7396f1fd0 in std::__format::_Spec<char>::_M_parse_fill_and_align(char const*, char const*, std::basic_string_view<char, std::char_traits<char>>) /usr/shared/CMPT/faculty/wsumner/installed/gcc-16.2.0/lib/gcc/x86_64-pc-linux-gnu/16.2.0/../../../../include/c++/16.2.0/format:574
+  NEW_FUNC: 0x60d7396f2960 in std::__unicode::_Utf_iterator<char, char32_t, char const*, char const*, std::__unicode::_Repl>::_M_read_utf8() /usr/shared/CMPT/faculty/wsumner/installed/gcc-16.2.0/lib/gcc/x86_64-pc-linux-gnu/16.2.0/../../../../include/c++/16.2.0/bits/unicode.h:306
+  NEW_FUNC: 0x60d7396f35d8 in std::__format::_Spec<char>::_S_parse_width_or_precision(char const*, char const*, unsigned short&, bool&, std::basic_format_parse_context<char>&) /usr/shared/CMPT/faculty/wsumner/installed/gcc-16.2.0/lib/gcc/x86_64-pc-linux-gnu/16.2.0/../../../../include/c++/16.2.0/format:668
+  NEW_FUNC: 0x60d7396f3e58 in bool std::__detail::__from_chars_alnum<true, unsigned short>(char const*&, char const*, unsigned short&, int) /usr/shared/CMPT/faculty/wsumner/installed/gcc-16.2.0/lib/gcc/x86_64-pc-linux-gnu/16.2.0/../../../../include/c++/16.2.0/charconv:529
+  NEW_FUNC: 0x60d7396f4930 in std::basic_format_context<std::__format::_Sink_iter<char>, char>::iterator std::__format::__formatter_int<char>::_M_format_character<std::__format::_Sink_iter<char>>(char, std::basic_format_context<std::__format::_Sink_iter<char>, char>&) const /usr/shared/CMPT/faculty/wsumner/installed/gcc-16.2.0/lib/gcc/x86_64-pc-linux-gnu/16.2.0/../../../../include/c++/16.2.0/format:1760
+  NEW_FUNC: 0x60d7396f6048 in std::__format::_Sink_iter<char> std::__format::__write_padded_as_spec<char, std::__format::_Sink_iter<char>>(std::basic_string_view<std::type_identity<char>::type, std::char_traits<std::type_identity<char>::type>>, unsigned long, std::basic_format_context<std::__format::_Sink_iter<char>, char>&, std::__format::_Spec<char> const&, std::__format::_Align) /usr/shared/CMPT/faculty/wsumner/installed/gcc-16.2.0/lib/gcc/x86_64-pc-linux-gnu/16.2.0/../../../../include/c++/16.2.0/format:891
+  NEW_FUNC: 0x60d7396f8bb8 in std::to_chars_result std::__to_chars_i<unsigned int>(char*, char*, unsigned int, int) /usr/shared/CMPT/faculty/wsumner/installed/gcc-16.2.0/lib/gcc/x86_64-pc-linux-gnu/16.2.0/../../../../include/c++/16.2.0/charconv:326
+  NEW_FUNC: 0x60d7396f8f48 in std::to_chars_result std::__detail::__to_chars_16<unsigned int>(char*, char*, unsigned int) /usr/shared/CMPT/faculty/wsumner/installed/gcc-16.2.0/lib/gcc/x86_64-pc-linux-gnu/16.2.0/../../../../include/c++/16.2.0/charconv:168
+  NEW_FUNC: 0x60d7396f9df0 in std::basic_format_context<std::__format::_Sink_iter<char>, char>::iterator std::__format::__formatter_int<char>::_M_format_int<std::__format::_Sink_iter<char>>(std::basic_string_view<char, std::char_traits<char>>, unsigned long, std::basic_format_context<std::__format::_Sink_iter<char>, char>&) const /usr/shared/CMPT/faculty/wsumner/installed/gcc-16.2.0/lib/gcc/x86_64-pc-linux-gnu/16.2.0/../../../../include/c++/16.2.0/format:1812
+  NEW_FUNC: 0x60d7396fb298 in std::__format::_Sink_iter<char> std::__format::__write_padded<std::__format::_Sink_iter<char>, char>(std::__format::_Sink_iter<char>, std::basic_string_view<char, std::char_traits<char>>, std::__format::_Align, unsigned long, char32_t) /usr/shared/CMPT/faculty/wsumner/installed/gcc-16.2.0/lib/gcc/x86_64-pc-linux-gnu/16.2.0/../../../../include/c++/16.2.0/format:814
+  NEW_FUNC: 0x60d7396fe500 in std::basic_format_context<std::__format::_Sink_iter<char>, char>::iterator std::__format::__formatter_int<char>::format<unsigned int, std::__format::_Sink_iter<char>>(unsigned int, std::basic_format_context<std::__format::_Sink_iter<char>, char>&) const /usr/shared/CMPT/faculty/wsumner/installed/gcc-16.2.0/lib/gcc/x86_64-pc-linux-gnu/16.2.0/../../../../include/c++/16.2.0/format:1644
+  NEW_FUNC: 0x60d739731310 in sheet::(anonymous namespace)::Parser::unexpected_token(std::basic_string_view<char, std::char_traits<char>>) const /home/dva11/Documents/se-random-testing-template/sheet/src/parser.cpp:137
+  NEW_FUNC: 0x60d73974a5d8 in sheet::to_string[abi:cxx11](sheet::CellRef) /home/dva11/Documents/se-random-testing-template/sheet/src/types.cpp:17
+  NEW_FUNC: 0x60d73974b670 in T std::ranges::__reverse_fn::operator()<__gnu_cxx::__normal_iterator<char*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>, __gnu_cxx::__normal_iterator<char*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>>(T, __gnu_cxx::__normal_iterator<char*, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>>) const /usr/shared/CMPT/faculty/wsumner/installed/gcc-16.2.0/lib/gcc/x86_64-pc-linux-gnu/16.2.0/../../../../include/c++/16.2.0/bits/ranges_algo.h:1574
+  NEW_FUNC: 0x60d739751bf8 in sheet::detail::to_string(sheet::detail::TokenKind) /home/dva11/Documents/se-random-testing-template/sheet/src/lexer.cpp:181
+==899824== ERROR: libFuzzer: deadly signal
+#14913: cov: 1775 ft: 4353 corp: 84 exec/s: 12311 oom/timeout/crash: 0/0/1 time: 4s job: 2 dft_time: 0
+==899843==ERROR: AddressSanitizer: stack-overflow on address 0x7ffd8e584e20 (pc 0x5f184c18e866 bp 0x7ffd8e5858d0 sp 0x7ffd8e584e20 T0)
+#40631: cov: 1832 ft: 4596 corp: 140 exec/s: 12859 oom/timeout/crash: 0/0/2 time: 7s job: 3 dft_time: 0
+==899853==ERROR: AddressSanitizer: stack-overflow on address 0x7ffff808ca20 (pc 0x5cfdf68bd866 bp 0x7ffff808d4d0 sp 0x7ffff808ca20 T0)
+#48661: cov: 1834 ft: 4726 corp: 189 exec/s: 8030 oom/timeout/crash: 0/0/3 time: 9s job: 4 dft_time: 0
+==899870== ERROR: libFuzzer: deadly signal
+#52013: cov: 1839 ft: 4772 corp: 198 exec/s: 3352 oom/timeout/crash: 0/0/4 time: 11s job: 5 dft_time: 0
+==899880== ERROR: libFuzzer: deadly signal
+#60769: cov: 1839 ft: 4886 corp: 218 exec/s: 8756 oom/timeout/crash: 0/0/5 time: 14s job: 6 dft_time: 0
+==899900== ERROR: libFuzzer: deadly signal
+#65877: cov: 1839 ft: 4897 corp: 227 exec/s: 5108 oom/timeout/crash: 0/0/6 time: 15s job: 7 dft_time: 0
+==899911==ERROR: AddressSanitizer: stack-overflow on address 0x7ffe87a477c0 (pc 0x646a87bad866 bp 0x7ffe87a48270 sp 0x7ffe87a477c0 T0)
+#66055: cov: 1839 ft: 4916 corp: 237 exec/s: 0 oom/timeout/crash: 0/0/7 time: 16s job: 8 dft_time: 0
+==899932==ERROR: AddressSanitizer: stack-overflow on address 0x7ffc3be02f00 (pc 0x6264de79f866 bp 0x7ffc3be039b0 sp 0x7ffc3be02f00 T0)
+#79189: cov: 1839 ft: 4918 corp: 239 exec/s: 6567 oom/timeout/crash: 0/0/8 time: 19s job: 9 dft_time: 0
+==899941==ERROR: AddressSanitizer: stack-overflow on address 0x7ffcef9a6c20 (pc 0x5680dd16a866 bp 0x7ffcef9a76d0 sp 0x7ffcef9a6c20 T0)
+#81828: cov: 1839 ft: 4976 corp: 255 exec/s: 2639 oom/timeout/crash: 0/0/9 time: 20s job: 10 dft_time: 0
+==899951== ERROR: libFuzzer: deadly signal
+#87243: cov: 1839 ft: 4976 corp: 255 exec/s: 5415 oom/timeout/crash: 0/0/10 time: 23s job: 11 dft_time: 0
+==899964==ERROR: AddressSanitizer: stack-overflow on address 0x7ffffc70af80 (pc 0x56ec361a4866 bp 0x7ffffc70ba30 sp 0x7ffffc70af80 T0)
+#88676: cov: 1843 ft: 4984 corp: 260 exec/s: 0 oom/timeout/crash: 0/0/11 time: 24s job: 12 dft_time: 0
+==899974== ERROR: libFuzzer: deadly signal
+#88999: cov: 1845 ft: 4993 corp: 261 exec/s: 0 oom/timeout/crash: 0/0/12 time: 25s job: 13 dft_time: 0
+==899984== ERROR: libFuzzer: deadly signal
+#93393: cov: 1845 ft: 4993 corp: 261 exec/s: 4394 oom/timeout/crash: 0/0/13 time: 27s job: 14 dft_time: 0
+==899988==ERROR: AddressSanitizer: stack-overflow on address 0x7fff35488720 (pc 0x61e989bed866 bp 0x7fff354891d0 sp 0x7fff35488720 T0)
+#94605: cov: 1845 ft: 5003 corp: 266 exec/s: 0 oom/timeout/crash: 0/0/14 time: 28s job: 15 dft_time: 0
+==900003==ERROR: AddressSanitizer: stack-overflow on address 0x7ffddb2eff40 (pc 0x55d2105dc866 bp 0x7ffddb2f09f0 sp 0x7ffddb2eff40 T0)
+#101758: cov: 1845 ft: 5011 corp: 269 exec/s: 7153 oom/timeout/crash: 0/0/15 time: 31s job: 16 dft_time: 0
+==900013== ERROR: libFuzzer: deadly signal
+#107981: cov: 1846 ft: 5028 corp: 276 exec/s: 6223 oom/timeout/crash: 0/0/16 time: 33s job: 17 dft_time: 0
+==900032== ERROR: libFuzzer: deadly signal
+#115063: cov: 1846 ft: 5029 corp: 277 exec/s: 7082 oom/timeout/crash: 0/0/17 time: 35s job: 18 dft_time: 0
+==900041== ERROR: libFuzzer: deadly signal
+#121385: cov: 1846 ft: 5047 corp: 286 exec/s: 6322 oom/timeout/crash: 0/0/18 time: 37s job: 19 dft_time: 0
+==900053==ERROR: AddressSanitizer: stack-overflow on address 0x7ffc85f58f58 (pc 0x5b9a5bc5581e bp 0x7ffc85f590d0 sp 0x7ffc85f58f40 T0)
+#153189: cov: 1846 ft: 5056 corp: 293 exec/s: 15902 oom/timeout/crash: 0/0/19 time: 40s job: 20 dft_time: 0
+==900068== ERROR: libFuzzer: deadly signal
+#156863: cov: 1846 ft: 5076 corp: 298 exec/s: 3674 oom/timeout/crash: 0/0/20 time: 41s job: 21 dft_time: 0
+==900086==ERROR: AddressSanitizer: stack-overflow on address 0x7ffd8ef4ab40 (pc 0x61b7d4ad3866 bp 0x7ffd8ef4b5f0 sp 0x7ffd8ef4ab40 T0)
+#166569: cov: 1846 ft: 5078 corp: 299 exec/s: 4853 oom/timeout/crash: 0/0/21 time: 44s job: 22 dft_time: 0
+==900097== ERROR: libFuzzer: deadly signal
+#167077: cov: 1846 ft: 5085 corp: 303 exec/s: 0 oom/timeout/crash: 0/0/22 time: 45s job: 23 dft_time: 0
+==900109== ERROR: libFuzzer: deadly signal
+#174697: cov: 1846 ft: 5085 corp: 303 exec/s: 7620 oom/timeout/crash: 0/0/23 time: 47s job: 24 dft_time: 0
+==900121== ERROR: libFuzzer: deadly signal
+#186767: cov: 1846 ft: 5087 corp: 304 exec/s: 12070 oom/timeout/crash: 0/0/24 time: 49s job: 25 dft_time: 0
+  NEW_FUNC: 0x60d739749b90 in sheet::detail::(anonymous namespace)::TypeChecker::error(sheet::NodeId, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>) const /home/dva11/Documents/se-random-testing-template/sheet/src/type_check.cpp:59
+==900130== ERROR: libFuzzer: deadly signal
+#187435: cov: 1880 ft: 5152 corp: 309 exec/s: 0 oom/timeout/crash: 0/0/25 time: 50s job: 26 dft_time: 0
+==900141==ERROR: AddressSanitizer: stack-overflow on address 0x7ffe88000c80 (pc 0x5ae670803866 bp 0x7ffe88001730 sp 0x7ffe88000c80 T0)
+#194757: cov: 1880 ft: 5152 corp: 309 exec/s: 7322 oom/timeout/crash: 0/0/26 time: 52s job: 27 dft_time: 0
+==900152==ERROR: AddressSanitizer: stack-overflow on address 0x7ffd2ae667a0 (pc 0x5c6102efb866 bp 0x7ffd2ae67250 sp 0x7ffd2ae667a0 T0)
+#195978: cov: 1895 ft: 5182 corp: 311 exec/s: 0 oom/timeout/crash: 0/0/27 time: 53s job: 28 dft_time: 0
+==900162== ERROR: libFuzzer: deadly signal
+#202319: cov: 1895 ft: 5183 corp: 312 exec/s: 6341 oom/timeout/crash: 0/0/28 time: 55s job: 29 dft_time: 0
+==900173==ERROR: AddressSanitizer: stack-overflow on address 0x7ffe82512c20 (pc 0x5d7091e6e866 bp 0x7ffe825136d0 sp 0x7ffe82512c20 T0)
+#209690: cov: 1895 ft: 5193 corp: 315 exec/s: 7371 oom/timeout/crash: 0/0/29 time: 57s job: 30 dft_time: 0
+==900191==ERROR: AddressSanitizer: stack-overflow on address 0x7ffc283ffd00 (pc 0x57b59229f866 bp 0x7ffc284007b0 sp 0x7ffc283ffd00 T0)
+#210230: cov: 1895 ft: 5199 corp: 317 exec/s: 0 oom/timeout/crash: 0/0/30 time: 58s job: 31 dft_time: 0
+==900200== ERROR: libFuzzer: deadly signal
+#215719: cov: 1913 ft: 5224 corp: 320 exec/s: 5489 oom/timeout/crash: 0/0/31 time: 60s job: 32 dft_time: 0
+==900211== ERROR: libFuzzer: deadly signal
+INFO: fuzzed for 60 seconds, wrapping up soon
+INFO: exiting: 77 time: 61s

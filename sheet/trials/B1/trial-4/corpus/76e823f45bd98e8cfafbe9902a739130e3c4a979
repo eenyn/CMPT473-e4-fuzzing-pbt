@@ -1,0 +1,6 @@
+#sheet v1
+AVERAGEA1 = 1
+A2 = "/two"
+A3 = TRUE
+BCOUNT(A1:A2 =B 3
+(COUNT(5, "x", 6)

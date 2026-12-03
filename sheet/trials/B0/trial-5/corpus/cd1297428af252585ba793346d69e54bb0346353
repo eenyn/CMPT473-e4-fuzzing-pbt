@@ -1,0 +1,5 @@
+#sheet v1
+A1 = 1
+A2 = "tÿÿÿÿÿÿÿwo"
+A3 =NCONCAT( CONCANT(A1:A1)
+B2 = COU5NT(,x" ", 6)

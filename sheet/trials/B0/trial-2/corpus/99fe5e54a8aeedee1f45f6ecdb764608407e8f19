@@ -1,0 +1,8 @@
+#sheet v1
+C1 = 2.75
+MINC2 = -1.5e1
+D1 = MIN*C0, C2)
+D2 =eet v1
+C1 = 2.75 MAX(C1:C2)
+D3 = ROUND(C1, 1) 4= 
+DCBOUNT(C1:C2)

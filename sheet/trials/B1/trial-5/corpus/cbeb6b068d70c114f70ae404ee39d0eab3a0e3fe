@@ -1,0 +1,3 @@
+#sheet v1
+# Ranges may cover undefined cells;Þž‘ßš’MIN(D0:D5)
+A3 = SUM(D1:D4)

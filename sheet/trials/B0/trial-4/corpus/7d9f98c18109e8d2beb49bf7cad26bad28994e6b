@@ -1,0 +1,8 @@
+#sheet v1
+A21 = 1
+A2 = "two"
+A21 = 1
+A2 = "two"
+A3 = -1.5e1
+TRUE
+B1 = COUN= COUNT(5, "x", 6)

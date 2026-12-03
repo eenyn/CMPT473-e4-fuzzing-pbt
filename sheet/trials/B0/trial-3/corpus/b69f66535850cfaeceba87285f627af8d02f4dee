@@ -1,0 +1,3 @@
+#sheet v1
+A8 = t v1
+A8 = 7= CONCAT("line"=(IF*=1 == 7, 1,7= CONCAT("line"=(IF*=1 == 7, 1*,*0)

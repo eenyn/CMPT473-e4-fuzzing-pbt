@@ -1,0 +1,8 @@
+#sheet v1
+A1 = 1
+A2 = 2
+B1 = SUM(G2:A3)
+B2 = AVERAGE(A1:A3, 10)
+B1 = SUM(G2:A3)
+B2 = AVERASUM(G2:A3)
+B2 = AVERAGE(A1:A3, 10)

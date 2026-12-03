@@ -1,0 +1,4 @@
+#sheet v1
+
+W998 = COUNT(TRUE / -FALSE / --FALSE * TRUE * (TRUE & FALSE) - -(FALSE) * "!")
+

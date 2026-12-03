@@ -1,0 +1,2 @@
+#sheet v1
+R92 = MIN(EIB5:DD9, K85:O87, C5:D9)

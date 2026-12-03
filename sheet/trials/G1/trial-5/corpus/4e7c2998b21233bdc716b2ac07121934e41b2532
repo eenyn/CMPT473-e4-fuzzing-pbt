@@ -1,0 +1,5 @@
+#sheet v1
+K1 = "" / -WK3 / R9 * TRUE
+D9 = TRUE > SUM(I53:L35) * "hbKp1" / -TRUE & -(-----(TRUE))
+
+L321 = --MIN()

@@ -1,0 +1,2 @@
+#sheet v1
+P232 = -TRUE / AVERAGE(TRUE) - (FALSE * --FALSE) - TRUE - FALSE / TRUE

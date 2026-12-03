@@ -1,0 +1,3 @@
+#sheet v1
+CL7 = COUNT(HT9:VE145) < 7.505 / -FALSE
+

@@ -1,0 +1,7 @@
+#sheet v1
+B942 = "i"
+W4 = FALSE
+V9 = --SUM(FALSE & TRUE * TRUE - TRUE / FALSE * -TRUE - --FALSE, FALSE) <> TRUE
+# a comment
+US1 = TRUE <> TRUE
+

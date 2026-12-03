@@ -1,0 +1,3 @@
+#sheet v1
+D70 = (----TRUE <> --AVERAGE(V9:U2) + -"fXI") < --1
+L9 = -FALSE * -----"" & 23

@@ -1,0 +1,4 @@
+#sheet v1
+A1 = "pn"
+A3 = LEN(A1)
+A4 = CONCAT("a", "b")

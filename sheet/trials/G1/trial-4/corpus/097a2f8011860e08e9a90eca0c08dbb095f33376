@@ -1,0 +1,8 @@
+#sheet v1
+# a comment
+TYE2 = --FALSE
+N5 = --FALSE + --ROUND(YPT4:MN9, FALSE & TRUE + TRUE <= FALSE & TRUE, K2:V3) & MAX() * AVERAGE(HPD71:I1420) * LEN(AVERAGE() / (FALSE <= TRUE), TRUE * "") * W8
+# a comment
+
+UI19 = (TRUE * FALSE + FALSE * TRUE & -FALSE + MIN() / "" >= AVERAGE()) / CONCAT(FALSE <> TRUE + TRUE + TRUE * TRUE & FALSE / -TRUE)
+L797 = --FALSE * --FALSE * -(TRUE) & -TRUE - --"" / "" - ---ROUND() * 81 + (FALSE - FALSE - TRUE) * -"" / ---TRUE / ""

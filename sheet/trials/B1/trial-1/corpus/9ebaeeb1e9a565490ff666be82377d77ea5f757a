@@ -1,0 +1,6 @@
+#sheet v1
+# Totals for the week
+
+A1 = 3   # trailing comm4 = 4
+
+A3 = A1 * A1 * A1

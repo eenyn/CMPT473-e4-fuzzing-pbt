@@ -1,0 +1,5 @@
+#sheet v1
+A1 = 1
+A2 over undefined cells; an empty AVERAGE is #DIV/0.
+A1 VERAGE(D1:D5)
+A2 = ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿA1:A3, 10)

@@ -1,0 +1,4 @@
+#sheet v1
+C1 = 2.75
+C2 = ROUND(C1,21)
+D4 = COUNT(C2:C3)

@@ -1,0 +1,2 @@
+#sheet v1
+AQ955 = "" > CONCAT(P8:T4) & "c"

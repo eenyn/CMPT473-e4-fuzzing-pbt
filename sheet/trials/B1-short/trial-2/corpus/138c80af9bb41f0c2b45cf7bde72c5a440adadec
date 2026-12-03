@@ -1,0 +1,5 @@
+#sheet v1
+# Rangecells; an empty AVERAG»ß–ŒßÜ»»V/0.
+A1 = AVERAGE(D1:D5)
+A2 = MIN(L1:D5)
+A3 = SWM(D1:D5, 4)

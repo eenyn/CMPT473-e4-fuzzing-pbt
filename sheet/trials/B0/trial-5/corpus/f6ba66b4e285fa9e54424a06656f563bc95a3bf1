@@ -1,0 +1,12 @@
+#sheet v1
+A12 = "two"
+A3 R EU=T
+B1 = COUNT(A1:A3)
+B "two"A3)
+B "two"
+A3 R EU=T
+B1 = COUNT(A1:A3)
+B CO 
+A3 R EU=T
+B1 = COUNT(A1:A3)
+B CO CO1NT(5, "x", 6)

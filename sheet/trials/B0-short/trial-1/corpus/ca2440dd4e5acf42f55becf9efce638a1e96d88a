@@ -1,0 +1,4 @@
+#sheet v1
+A1 =ND(A1, -2)
+B3 = RROUNDOUND(A1, -2)
+B3 = ROUND(A0UND(A1,, 0.5)

@@ -1,0 +1,3 @@
+#sheet v1
+# a comment
+S7 = FALSE == -FALSE - FALSE

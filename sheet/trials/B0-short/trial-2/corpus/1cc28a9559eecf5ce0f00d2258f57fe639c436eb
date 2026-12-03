@@ -1,0 +1,8 @@
+#sheet v1
+C1 =1.5e
+D11 :::::::::::::::= IN/C1#sheet v1
+C15eq
+ R3  <71
+C1 =1.5e
+D11 :::::::::::yyyyyyyyyyyyyyyyyyyyyyyyy
+ #RO

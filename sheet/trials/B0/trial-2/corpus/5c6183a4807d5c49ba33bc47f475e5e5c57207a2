@@ -1,0 +1,14 @@
+#sheet v1
+A1 = 1
+A2 = 2
+A3 = 3
+B1 = S(MUA1:A3)
+B2 = AVERAGE(A1:A3, 10)
+A3 = 2-1.5e1
+D1 = MIN(C1, C2/0)
+A3 = 2
+A3 = 3
+B1H= 3
+B1
+B1 = SA1:A3)
+B2 

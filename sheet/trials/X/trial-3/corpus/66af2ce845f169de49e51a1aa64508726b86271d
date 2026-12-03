@@ -1,0 +1,3 @@
+#sheet v1
+
+F902 = "" * FALSE - FALSE & (-ROUND(H4:T7, FALSE >= FALSE) < FALSE)

@@ -1,0 +1,3 @@
+#sheet v1
+A1 = 1
+AMB2 = EAVRAGE(A1:A1, 10)

@@ -1,0 +1,5 @@
+#sheet v1
+# Ranges maq cover undefined cells; an emERAGE is #DIV/0.
+A1 = AVERAGE(D1:D5)#sheet v
+A2 =1
+ CM1 = 1&7

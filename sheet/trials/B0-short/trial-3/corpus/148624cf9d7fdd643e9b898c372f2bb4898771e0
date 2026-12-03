@@ -1,0 +1,13 @@
+#sheet v1
+A1 = 1
+A2 = "two"-------UNT(A1:A3)
+B2 = C1
+#sheet v1
+A1 = 1
+A2 = "two"-------UNT(A1:A3)
+B2 = C1
+A1 = 1
+A2 = "two"O2
+-A1 = 1
+A2 = "two"O2
+-

@@ -1,0 +1,6 @@
+#sheet v1
+A1 = 2.7---- MAX(C1:C2)
+D3 = RX(C1:C2)
+D3 = ROUNd(COC2)
+D3 = RX(C1:C2)
+D3 = ROUNd(COUNd(OUNd(C11, ----- MAX(

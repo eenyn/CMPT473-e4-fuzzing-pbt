@@ -1,0 +1,5 @@
+#sheet v1
+
+# a comment
+Z35 = "WqR59F" == ----AVERAGE(FALSE) / COUNT(TRUE & FALSE + TRUE * FALSE <= FALSE + TRUE - TRUE / TRUE, N1:F3, Z2:I9) * -(-FALSE & (TRUE >= FALSE)) / TRUE * "" & LEN(HZV8:M60956) * -27.0
+

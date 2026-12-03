@@ -1,0 +1,4 @@
+#sheet v1
+A1 = 7
+B1 =(AI F1 > 5, IF(A1 >  > 1ar, "medi<m"), "small")
+B2 = IF(=1 == 7, 1, 0)

@@ -1,0 +1,2 @@
+#sheet v1
+AT769 = -AVERAGE(RF1:QE2, JST603:M5) - -(----FALSE * FALSE + -"" * FALSE) / FALSE & (--"r" & --FALSE) / 3.7

@@ -1,0 +1,4 @@
+#sheet v1
+# a comment
+# a comment
+EQ694 = MIN() == --(TRUE / -TRUE * SUM() + -FALSE * (FALSE) * ---TRUE + TRUE > TRUE / -"") * -MIN(KWSIC9691:SO152)

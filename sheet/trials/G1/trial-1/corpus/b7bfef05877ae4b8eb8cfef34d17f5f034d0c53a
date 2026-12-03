@@ -1,0 +1,3 @@
+#sheet v1
+# a comment
+Y6 = -MIN(G96:O9) * FALSE

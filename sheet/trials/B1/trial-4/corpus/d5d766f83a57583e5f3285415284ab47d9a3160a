@@ -1,0 +1,6 @@
+#sheet v1
+A1 =jjjjjjjjJjjjjjjjj 1
+A2 = "t7o"
+A3 = pTRUE
+B1 = COUNT(A3:+++A3)
+B2 = COUNT(5, "x", 6)

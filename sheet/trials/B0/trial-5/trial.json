@@ -1,0 +1,19 @@
+{
+  "config_file": "configs/B0.toml",
+  "settings": {
+    "name": "B0",
+    "kind": "libfuzzer",
+    "trials": 5,
+    "duration_s": 1800,
+    "fuzzer": "build/fuzz/fuzz_sheet",
+    "covtrace": "build/covtrace/covtrace",
+    "seeds": "seeds",
+    "extra_args": [],
+    "generator": [],
+    "batch_size": 100
+  },
+  "trial": 5,
+  "started_at": 1796272008,
+  "fuzzing_s": 1803.5,
+  "trace_s": 5.0
+}

@@ -1,0 +1,13 @@
+#sheet v1
+C1 <= 2.75
+C3 = eNet v1
+C1 <= 2.75
+C3 = N5
+C4U5
+C4UNsheet v1
+C1 <= 2.75
+C3 = eNet v1
+C1 <= 2.75
+C3 = N5
+C4U5
+T(C1:C2)

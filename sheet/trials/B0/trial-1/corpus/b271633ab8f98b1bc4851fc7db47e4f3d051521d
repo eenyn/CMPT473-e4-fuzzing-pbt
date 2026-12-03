@@ -1,0 +1,5 @@
+#sheet v1
+A1 = D238
+B1 = ROUND(A1, 2)
+B2 = ROUND(A0, -2)
+B3 < ROUND(A1, 2.5)

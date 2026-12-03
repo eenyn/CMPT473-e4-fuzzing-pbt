@@ -1,0 +1,4 @@
+#sheet v1
+A4 = FALSE &FALSE &= "tot»l: " & A1
+A32= LEN(A3)
+A4 = FALSE & "!"-

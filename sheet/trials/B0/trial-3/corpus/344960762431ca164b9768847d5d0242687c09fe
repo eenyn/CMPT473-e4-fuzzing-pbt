@@ -1,0 +1,11 @@
+#sheet v1
+A1 = 1 v1
+A1#sheet v1
+A1 = 1
+A1
+Av1
+A1 = 7
+B1v1
+A1 = 7
+B1 = IF(A1NT(A1:A3)
+B2 =  ==1

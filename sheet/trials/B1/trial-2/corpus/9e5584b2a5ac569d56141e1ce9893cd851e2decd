@@ -1,0 +1,4 @@
+#sheet v1
+A12 = 2
+A3 = 3
+B1 = SERAGE(A1:A3, 10)

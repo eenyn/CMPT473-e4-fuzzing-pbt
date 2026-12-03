@@ -1,0 +1,6 @@
+#sheet v1
+JA1 = "appleÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ"
+A1 = "banana"
+B1 = A1 < A1
+R2 = A1 == "apple"
+C4 = LEN(A2) >= 6

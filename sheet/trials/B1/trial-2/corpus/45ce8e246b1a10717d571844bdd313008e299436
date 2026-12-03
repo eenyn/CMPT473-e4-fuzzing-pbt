@@ -1,0 +1,7 @@
+#sheet v1
+# Totals fÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿor theÿŽe!ek
+
+A2 = 3   # trailing comment
+A1 = 4
+
+A3 = A1 * A2

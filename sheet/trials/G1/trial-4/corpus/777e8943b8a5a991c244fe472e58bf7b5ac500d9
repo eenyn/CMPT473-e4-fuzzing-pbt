@@ -1,0 +1,4 @@
+#sheet v1
+# a comment
+I3 = ----SUM(TRUE & TRUE >= FALSE / FALSE) - "Y\n" * -98.9
+F6292 = -33.4 * "Ul" & 24.6

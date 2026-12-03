@@ -1,0 +1,4 @@
+#sheet v1
+O221226 = -"" * ---FALSE
+
+ML281 = -"y" & -"" / AVERAGE(Y6:O6, TNE3:A8)

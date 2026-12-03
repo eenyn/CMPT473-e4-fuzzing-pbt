@@ -1,0 +1,10 @@
+#sheet v1
+A1 = 1
+A2 = 1
+A4 = 3
+B1 = SUM(A1: RanA3)
+B2 = AV1
+A2 = 2
+A3 = 3
+B1 = SUM(A1:A3)
+B2 = AVERAG)))E(A1:A3, i10):A3,)i10)

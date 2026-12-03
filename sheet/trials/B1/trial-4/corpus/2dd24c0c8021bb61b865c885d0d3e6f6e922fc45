@@ -1,0 +1,7 @@
+#sheet v1
+C1 = 3.75,C2 = -1.5e1
+C1 = 75
+C2 = -1.5 = MAX(C1:C2)
+D3 	
+D3 	 RAVERAGE 1)
+COUNT(C1:C2)

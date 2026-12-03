@@ -1,0 +1,2 @@
+#sheet v1
+A7 = -AWR1 * -TRUE / SUM(--COUNT() * -KT872 > "" / B3 / TRUE * "" * ROUND())

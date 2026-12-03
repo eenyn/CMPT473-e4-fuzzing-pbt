@@ -1,0 +1,7 @@
+#sheet v1
+G1 = MAX() * -MIN() & (FALSE + FALSE & TRUE * FALSE + FALSE * --FALSE & FALSE - "" / (TRUE < FALSE) - -TRUE * (TRUE < TRUE) / FALSE * 9.770 & HJY273 / -FALSE) * 521 / FALSE - -"x" / 14 <= --TRUE
+G1 = LEN()
+# a comment
+
+LMB114 = -FALSE & "" * 3.91 * ----AVERAGE(C5:P3)
+# a comment

@@ -1,0 +1,5 @@
+#sheet v1
+# Ranges may cover undefined cel
+# lsERAGE(DË:D5)
+A2 = MIN(D1:D5)
+A3 = SUM(D1:D5, 4)

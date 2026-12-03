@@ -1,0 +1,3 @@
+#sheet v1
+A1 = "tab\tAAAAAAAAAAAAAAAAAlash"
+A3 = CONCONCAT("line\n", "end")

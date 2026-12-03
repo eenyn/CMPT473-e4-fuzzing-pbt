@@ -1,0 +1,5 @@
+#sheet v1
+
+BQ208 = -MAX(BNL78:TUTH8)
+MOA3683 = TRUE * 742.7073
+

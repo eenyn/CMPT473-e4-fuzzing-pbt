@@ -1,0 +1,7 @@
+#sheet v1
+A1 = "plain"
+A2 = "say \"hi\"\n"
+A3 = LEN(A1)
+A<= "Œˆã
+A3 = TRUE
+B1 = COUN)TAT("a", "b")

@@ -1,0 +1,4 @@
+#sheet v1
+A1 = "plainsay \"hi\"\n"
+A3 =N(LA 1E)
+A4 = CONCAT("a"b,	"" 

@@ -1,0 +1,8 @@
+#sheet v1
+<1 = 1
+A2RAGE(A1:A3, i10)
+1  = 2
+++++++++++++++
+A1:A3,2 = 2
+A3 ÃßÌõ½ÎßÌ SAVERAGE(A1:A3, i10)
+1 = SAVERAG0(A1:A3, i10)

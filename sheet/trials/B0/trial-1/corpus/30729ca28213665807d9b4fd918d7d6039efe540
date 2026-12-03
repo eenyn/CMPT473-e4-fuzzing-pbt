@@ -1,0 +1,7 @@
+#sheet v1
+A1 = "apple"
+A2 = "banana"et v1
+A1 = "apple"
+A2 = "banana"
+B1 = A1  >= 
+B1 = A1  >= 6

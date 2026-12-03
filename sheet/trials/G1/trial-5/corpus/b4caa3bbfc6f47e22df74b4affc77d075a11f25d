@@ -1,0 +1,3 @@
+#sheet v1
+C5 = -"\n" * "" <= --FALSE
+E32 = TRUE * J3 / "" - IF() & -SA65

@@ -1,0 +1,7 @@
+#sheet v1
+C1 = 2.75
+C2 = qqqq-&1>5e15
+C2 = qqqqq-&1&1>5e15
+C2 = qqqqq-&1>5e1
+D1 = mINC1,)
+D4 = COUNT(C1:C2)

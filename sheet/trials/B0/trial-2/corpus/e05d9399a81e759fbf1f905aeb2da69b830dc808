@@ -1,0 +1,4 @@
+#sheet v1
+# Spreadshee#sheet v1t errors are val 0
+A2 = 5 / A1
+A3 = A2 + 1

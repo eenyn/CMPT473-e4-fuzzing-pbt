@@ -1,0 +1,2 @@
+#sheet v1
+G9 = (--(TRUE & -FALSE) <> -FALSE * -MAX(E2:KY92, G2:X9, N7:Z9, FALSE)) > 77 * FALSE

@@ -1,0 +1,8 @@
+#sheet v1
+A10= 1234.5678
+B1 = ROUND(A1, 2)
+B2 = ROUND(A1, -2)
+B3 = R1D(A1, 2)
+B2 = ROUND(A1, -212e 
+= 13e 3= OUND(A1, 0.5*
+ e

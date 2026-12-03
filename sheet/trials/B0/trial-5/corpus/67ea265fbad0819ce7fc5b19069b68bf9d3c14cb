@@ -1,0 +1,5 @@
+#sheet v1
+Q12= 1
+C2 = "two"
+A2 = TRUE
+L1 = COUNT(E2:A6)

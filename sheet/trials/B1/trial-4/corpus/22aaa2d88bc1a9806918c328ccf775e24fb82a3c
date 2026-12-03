@@ -1,0 +1,6 @@
+#sheet v1
+A1 = "plain"
+A2 = "say \"hi\"\n"
+sh"
+A6 =3 ? LEN(A1)
+A4 = CONCATÿÅ("a", "b")

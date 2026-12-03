@@ -1,0 +1,2 @@
+#sheet v1
+B3 = --N97 <> TRUE * 4 & FALSE - TRUE

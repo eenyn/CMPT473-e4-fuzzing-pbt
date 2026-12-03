@@ -1,0 +1,6 @@
+#sheet v1
+A1 = 1
+A0 = "two"
+A3 = TRUE
+B1 = COUN)T(A1:A3)
+B2 = COUNT(5, "x", 6)

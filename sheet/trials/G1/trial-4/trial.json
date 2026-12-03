@@ -1,0 +1,26 @@
+{
+  "config_file": "configs/G1.toml",
+  "settings": {
+    "name": "G1",
+    "kind": "generator",
+    "trials": 5,
+    "duration_s": 1800,
+    "fuzzer": "build/fuzz/fuzz_sheet",
+    "covtrace": "build/covtrace/covtrace",
+    "seeds": "seeds",
+    "extra_args": [],
+    "generator": [
+      "uv",
+      "run",
+      "--project",
+      "../sheetgen",
+      "sheetgen",
+      "adapted"
+    ],
+    "batch_size": 100
+  },
+  "trial": 4,
+  "started_at": 1796270182,
+  "fuzzing_s": 1809.3,
+  "trace_s": 2.0
+}

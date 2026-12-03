@@ -1,0 +1,6 @@
+#sheet v1
+A3 = (ANL1)
+J4 = 1
+A3 = (EANL1)
+A43 = (EANL1)
+A4 = CONCACONCAT(ONCACONCAT(("a2, "b,)

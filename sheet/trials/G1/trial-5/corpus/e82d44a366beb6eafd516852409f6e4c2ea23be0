@@ -1,0 +1,3 @@
+#sheet v1
+
+ED3042 = -ROUND(AKTUQ51:YA89, TRUE == "")

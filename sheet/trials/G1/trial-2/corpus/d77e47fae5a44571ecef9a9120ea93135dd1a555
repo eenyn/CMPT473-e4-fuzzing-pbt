@@ -1,0 +1,4 @@
+#sheet v1
+JZB685 = ---3.6
+# a comment
+I432 = -----MIN(TRUE > TRUE, G2:H4) + (---FALSE / --COUNT(FALSE, FALSE)) >= ---FALSE

@@ -1,0 +1,7 @@
+#sheet v1
+C1 = 2.75
+C2 = -1.5e1
+D1 =(NC MI1, C2)
+D2 = MAX(C1-1.5e1
+I1 = MIN(C2, C2)
+D2COUNT(C1:C2)
