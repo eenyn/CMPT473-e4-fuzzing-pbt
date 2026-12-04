@@ -1,0 +1,41 @@
+## First found (seconds into the trial), per trial
+
+| Bug | Config | Trial 1 | Trial 2 | Trial 3 | Trial 4 | Trial 5 |
+| --- | --- | --- | --- | --- | --- | --- |
+| stack-overflow | B0 | 9 | 9 | 14 | 8 | 7 |
+| stack-overflow | B0-short | 8 | 12 | 10 |  |  |
+| stack-overflow | B1 | 9 | 8 | 14 | 9 | 7 |
+| stack-overflow | B1-short | 12 | 15 | 11 |  |  |
+| stack-overflow | G0 | not found | not found | not found | not found | not found |
+| stack-overflow | G1 | not found | not found | not found | not found | not found |
+| stack-overflow | X | 13 | 12 | 13 | 12 | 17 |
+| oob-access | B0 | 14 | 12 | 13 | 11 | 13 |
+| oob-access | B0-short | 11 | 23 | 8 |  |  |
+| oob-access | B1 | 32 | 12 | 8 | 21 | 13 |
+| oob-access | B1-short | 16 | 12 | 9 |  |  |
+| oob-access | G0 | 10 | 10 | 11 | 11 | 10 |
+| oob-access | G1 | 20 | 20 | 21 | 20 | 21 |
+| oob-access | X | 17 | 18 | 24 | 53 | 23 |
+| invariant-or-required | B0 | not found | 32 | 589 | 25 | not found |
+| invariant-or-required | B0-short | not found | 9 | 28 |  |  |
+| invariant-or-required | B1 | 133 | 14 | 1230 | 505 | 701 |
+| invariant-or-required | B1-short | not found | 9 | not found |  |  |
+| invariant-or-required | G0 | not found | not found | 759 | not found | 1567 |
+| invariant-or-required | G1 | not found | not found | not found | not found | not found |
+| invariant-or-required | X | 1263 | not found | 1654 | not found | not found |
+| circular-hang | B0 | not found | 30 | 11 | 112 | 356 |
+| circular-hang | B0-short | 57 | not found | not found |  |  |
+| circular-hang | B1 | 61 | 45 | 45 | 63 | 98 |
+| circular-hang | B1-short | not found | not found | not found |  |  |
+| circular-hang | G0 | 633 | 1623 | not found | 712 | 1532 |
+| circular-hang | G1 | not found | not found | 863 | not found | 773 |
+| circular-hang | X | 1320 | not found | 1467 | 1518 | not found |
+
+## Summary: trials that found the bug, and median time to find it (s)
+
+| Bug | B0 | B0-short | B1 | B1-short | G0 | G1 | X |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| stack-overflow | 5/5, 9 | 3/3, 10 | 5/5, 9 | 3/3, 12 | 0/5, not found | 0/5, not found | 5/5, 13 |
+| oob-access | 5/5, 13 | 3/3, 11 | 5/5, 13 | 3/3, 12 | 5/5, 10 | 5/5, 20 | 5/5, 23 |
+| invariant-or-required | 3/5, 589 | 2/3, 28 | 5/5, 505 | 1/3, not found | 2/5, not found | 0/5, not found | 2/5, not found |
+| circular-hang | 4/5, 112 | 1/3, not found | 5/5, 61 | 0/3, not found | 4/5, 1532 | 2/5, not found | 3/5, 1518 |

@@ -1,0 +1,36 @@
+sheet: invariant violated at /home/dva11/Documents/se-random-testing-template/sheet/src/type_check.cpp:64: cell read before its type was inferred
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==765956==ERROR: AddressSanitizer: ABRT on unknown address 0x9c1d7000bb004 (pc 0x78b82ec9ec0c bp 0x7ffde22b0050 sp 0x7ffde22b0010 T0)
+    #0 0x78b82ec9ec0c in __pthread_kill_implementation nptl/pthread_kill.c:44:76
+    #1 0x78b82ec9ec0c in __pthread_kill_internal nptl/pthread_kill.c:78:10
+    #2 0x78b82ec9ec0c in pthread_kill nptl/pthread_kill.c:89:10
+    #3 0x78b82ec4527d in raise signal/../sysdeps/posix/raise.c:26:13
+    #4 0x78b82ec288fe in abort stdlib/abort.c:79:7
+    #5 0x6176cbbd6a32 in sheet::detail::invariant_failure(std::basic_string_view<char, std::char_traits<char>>, std::source_location) /home/dva11/Documents/se-random-testing-template/sheet/src/invariant.cpp:11:3
+    #6 0x6176cbd89995 in sheet::detail::(anonymous namespace)::Type const& sheet::detail::required<sheet::detail::(anonymous namespace)::Type>(std::optional<sheet::detail::(anonymous namespace)::Type> const&, std::basic_string_view<char, std::char_traits<char>>, std::source_location) /home/dva11/Documents/se-random-testing-template/sheet/src/invariant.hpp:29:5
+    #7 0x6176cbd89995 in sheet::detail::(anonymous namespace)::TypeChecker::type_of_cell(unsigned long) const /home/dva11/Documents/se-random-testing-template/sheet/src/type_check.cpp:64:12
+    #8 0x6176cbd8c77e in sheet::detail::(anonymous namespace)::TypeChecker::expect_numeric_range(sheet::NodeId, sheet::RangeReference const&, std::basic_string_view<char, std::char_traits<char>>) /home/dva11/Documents/se-random-testing-template/sheet/src/type_check.cpp:154:29
+    #9 0x6176cbd8c77e in sheet::detail::(anonymous namespace)::TypeChecker::infer_call(sheet::NodeId, sheet::Call const&) /home/dva11/Documents/se-random-testing-template/sheet/src/type_check.cpp:183:45
+    #10 0x6176cbd891f8 in sheet::detail::(anonymous namespace)::TypeChecker::infer(sheet::NodeId) /home/dva11/Documents/se-random-testing-template/sheet/src/type_check.cpp:110:14
+    #11 0x6176cbd883cd in sheet::detail::(anonymous namespace)::TypeChecker::run(std::span<unsigned long const, 18446744073709551615ul>) /home/dva11/Documents/se-random-testing-template/sheet/src/type_check.cpp:47:19
+    #12 0x6176cbd883cd in sheet::detail::check_types(sheet::Ast const&, std::unordered_map<sheet::CellRef, unsigned long, sheet::CellRefHash, std::equal_to<sheet::CellRef>, std::allocator<std::pair<sheet::CellRef const, unsigned long>>> const&, std::span<unsigned long const, 18446744073709551615ul>) /home/dva11/Documents/se-random-testing-template/sheet/src/type_check.cpp:251:34
+    #13 0x6176cbd6081a in sheet::check(sheet::Ast) /home/dva11/Documents/se-random-testing-template/sheet/src/check.cpp:35:20
+    #14 0x6176cbd5e68e in std::expected<sheet::CheckedSheet, sheet::Diagnostic> std::__invoke_impl<std::expected<sheet::CheckedSheet, sheet::Diagnostic>, std::expected<sheet::CheckedSheet, sheet::Diagnostic> (&)(sheet::Ast), sheet::Ast>(std::__invoke_other, std::expected<sheet::CheckedSheet, sheet::Diagnostic> (&)(sheet::Ast), sheet::Ast&&) /usr/shared/CMPT/faculty/wsumner/installed/gcc-16.2.0/lib/gcc/x86_64-pc-linux-gnu/16.2.0/../../../../include/c++/16.2.0/bits/invoke.h:63:14
+    #15 0x6176cbd5db1e in std::__invoke_result<std::expected<sheet::CheckedSheet, sheet::Diagnostic> (&)(sheet::Ast), sheet::Ast>::type std::__invoke<std::expected<sheet::CheckedSheet, sheet::Diagnostic> (&)(sheet::Ast), sheet::Ast>(std::expected<sheet::CheckedSheet, sheet::Diagnostic> (&)(sheet::Ast), sheet::Ast&&) /usr/shared/CMPT/faculty/wsumner/installed/gcc-16.2.0/lib/gcc/x86_64-pc-linux-gnu/16.2.0/../../../../include/c++/16.2.0/bits/invoke.h:98:14
+    #16 0x6176cbd5db1e in auto std::expected<sheet::Ast, sheet::Diagnostic>::and_then<std::expected<sheet::CheckedSheet, sheet::Diagnostic> (&)(sheet::Ast)>(std::expected<sheet::CheckedSheet, sheet::Diagnostic> (&)(sheet::Ast)) && /usr/shared/CMPT/faculty/wsumner/installed/gcc-16.2.0/lib/gcc/x86_64-pc-linux-gnu/16.2.0/../../../../include/c++/16.2.0/expected:992:13
+    #17 0x6176cbd3af00 in sheet::tools::run_pipeline(std::basic_string_view<char, std::char_traits<char>>) /home/dva11/Documents/se-random-testing-template/sheet/tools/pipeline.hpp:38:31
+    #18 0x6176cbd39b3b in (anonymous namespace)::run(std::span<char*, 18446744073709551615ul>) /home/dva11/Documents/se-random-testing-template/sheet/tools/sheet_repro.cpp:36:24
+    #19 0x6176cbd39b3b in main /home/dva11/Documents/se-random-testing-template/sheet/tools/sheet_repro.cpp:56:12
+    #20 0x78b82ec2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #21 0x78b82ec2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #22 0x6176cbbd6ae4 in _start (/home/dva11/Documents/se-random-testing-template/sheet/build/repro/sheet-repro+0x6cae4)
+
+==765956==Register values:
+rax = 0x0000000000000000  rbx = 0x00000000000bb004  rcx = 0x000078b82ec9ec0c  rdx = 0x0000000000000006  
+rdi = 0x00000000000bb004  rsi = 0x00000000000bb004  rbp = 0x00007ffde22b0050  rsp = 0x00007ffde22b0010  
+ r8 = 0x000078b82ed996c0   r9 = 0x0000000000000000  r10 = 0x0000000000000008  r11 = 0x0000000000000246  
+r12 = 0x0000000000000006  r13 = 0x000074d82dfe0130  r14 = 0x0000000000000016  r15 = 0x000074d82dfe0130  
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: ABRT nptl/pthread_kill.c:44:76 in __pthread_kill_implementation
+==765956==ABORTING

@@ -1,0 +1,28 @@
+/usr/shared/CMPT/faculty/wsumner/installed/gcc-16.2.0/lib/gcc/x86_64-pc-linux-gnu/16.2.0/../../../../include/c++/16.2.0/string_view:264: const_reference std::basic_string_view<char>::operator[](size_type) const [_CharT = char, _Traits = std::char_traits<char>]: Assertion '__pos < this->_M_len' failed.
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==765965==ERROR: AddressSanitizer: ABRT on unknown address 0x9c1d7000bb00d (pc 0x73946ec9ec0c bp 0x7ffc3b8a3460 sp 0x7ffc3b8a3420 T0)
+    #0 0x73946ec9ec0c in __pthread_kill_implementation nptl/pthread_kill.c:44:76
+    #1 0x73946ec9ec0c in __pthread_kill_internal nptl/pthread_kill.c:78:10
+    #2 0x73946ec9ec0c in pthread_kill nptl/pthread_kill.c:89:10
+    #3 0x73946ec4527d in raise signal/../sysdeps/posix/raise.c:26:13
+    #4 0x73946ec288fe in abort stdlib/abort.c:79:7
+    #5 0x73946f152f93 in std::__glibcxx_assert_fail(char const*, int, char const*, char const*) /usr/shared/CMPT/faculty/wsumner/building/gcc-build-16.2.0/x86_64-pc-linux-gnu/libstdc++-v3/src/c++11/../../../../../gcc-16.2.0/libstdc++-v3/src/c++11/assert_fail.cc:41:10
+    #6 0x5d769432e280 in sheet::detail::(anonymous namespace)::Lexer::run() /home/dva11/Documents/se-random-testing-template/sheet/src/lexer.cpp
+    #7 0x5d769432e280 in sheet::detail::lex(std::basic_string_view<char, std::char_traits<char>>, unsigned long) /home/dva11/Documents/se-random-testing-template/sheet/src/lexer.cpp:223:32
+    #8 0x5d7694311786 in sheet::parse(std::basic_string_view<char, std::char_traits<char>>) /home/dva11/Documents/se-random-testing-template/sheet/src/parser.cpp:403:17
+    #9 0x5d76942d2eea in sheet::tools::run_pipeline(std::basic_string_view<char, std::char_traits<char>>) /home/dva11/Documents/se-random-testing-template/sheet/tools/pipeline.hpp:38:17
+    #10 0x5d76942d1b3b in (anonymous namespace)::run(std::span<char*, 18446744073709551615ul>) /home/dva11/Documents/se-random-testing-template/sheet/tools/sheet_repro.cpp:36:24
+    #11 0x5d76942d1b3b in main /home/dva11/Documents/se-random-testing-template/sheet/tools/sheet_repro.cpp:56:12
+    #12 0x73946ec2a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #13 0x73946ec2a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #14 0x5d769416eae4 in _start (/home/dva11/Documents/se-random-testing-template/sheet/build/repro/sheet-repro+0x6cae4)
+
+==765965==Register values:
+rax = 0x0000000000000000  rbx = 0x00000000000bb00d  rcx = 0x000073946ec9ec0c  rdx = 0x0000000000000006  
+rdi = 0x00000000000bb00d  rsi = 0x00000000000bb00d  rbp = 0x00007ffc3b8a3460  rsp = 0x00007ffc3b8a3420  
+ r8 = 0x000000000000002f   r9 = 0x0000000000000000  r10 = 0x0000000000000008  r11 = 0x0000000000000246  
+r12 = 0x0000000000000006  r13 = 0x000000000000000b  r14 = 0x0000000000000016  r15 = 0x000000000000000c  
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: ABRT nptl/pthread_kill.c:44:76 in __pthread_kill_implementation
+==765965==ABORTING

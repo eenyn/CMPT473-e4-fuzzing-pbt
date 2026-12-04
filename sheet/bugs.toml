@@ -1,0 +1,15 @@
+[[bug]]
+name = "stack-overflow"
+symptoms = ["AddressSanitizer stack-overflow"]
+
+[[bug]]
+name = "oob-access"
+symptoms = ["hardening*"]
+
+[[bug]]
+name = "invariant-or-required"
+symptoms = ["invariant*"]
+
+[[bug]]
+name = "circular-hang"
+symptoms = ["hang*"]

@@ -1,0 +1,35 @@
+sheet: invariant violated at /home/dva11/Documents/se-random-testing-template/sheet/src/evaluate.cpp:119: type checker guaranteed a number
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==765954==ERROR: AddressSanitizer: ABRT on unknown address 0x9c1d7000bb002 (pc 0x7d77a969ec0c bp 0x7ffe6b481460 sp 0x7ffe6b481420 T0)
+    #0 0x7d77a969ec0c in __pthread_kill_implementation nptl/pthread_kill.c:44:76
+    #1 0x7d77a969ec0c in __pthread_kill_internal nptl/pthread_kill.c:78:10
+    #2 0x7d77a969ec0c in pthread_kill nptl/pthread_kill.c:89:10
+    #3 0x7d77a964527d in raise signal/../sysdeps/posix/raise.c:26:13
+    #4 0x7d77a96288fe in abort stdlib/abort.c:79:7
+    #5 0x57634cb82a32 in sheet::detail::invariant_failure(std::basic_string_view<char, std::char_traits<char>>, std::source_location) /home/dva11/Documents/se-random-testing-template/sheet/src/invariant.cpp:11:3
+    #6 0x57634cd1bfa0 in sheet::detail::invariant(bool, std::basic_string_view<char, std::char_traits<char>>, std::source_location) /home/dva11/Documents/se-random-testing-template/sheet/src/invariant.hpp:19:5
+    #7 0x57634cd1bfa0 in sheet::(anonymous namespace)::Evaluator::number(std::variant<double, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char>>, bool, sheet::ErrorValue> const&) /home/dva11/Documents/se-random-testing-template/sheet/src/evaluate.cpp:119:5
+    #8 0x57634cd1bfa0 in sheet::(anonymous namespace)::Evaluator::collect_numbers(sheet::Call const&) /home/dva11/Documents/se-random-testing-template/sheet/src/evaluate.cpp:221:29
+    #9 0x57634cd1bfa0 in sheet::(anonymous namespace)::Evaluator::evaluate_call[abi:cxx11](sheet::Call const&) /home/dva11/Documents/se-random-testing-template/sheet/src/evaluate.cpp:321:26
+    #10 0x57634cd186a8 in sheet::(anonymous namespace)::Evaluator::evaluate[abi:cxx11](sheet::NodeId) /home/dva11/Documents/se-random-testing-template/sheet/src/evaluate.cpp:159:14
+    #11 0x57634cd174b6 in sheet::(anonymous namespace)::Evaluator::run() /home/dva11/Documents/se-random-testing-template/sheet/src/evaluate.cpp:78:29
+    #12 0x57634cd174b6 in sheet::evaluate(sheet::CheckedSheet const&) /home/dva11/Documents/se-random-testing-template/sheet/src/evaluate.cpp:387:27
+    #13 0x57634cce6f54 in std::expected<sheet::Values, sheet::Diagnostic> std::__invoke_impl<std::expected<sheet::Values, sheet::Diagnostic>, std::expected<sheet::Values, sheet::Diagnostic> (&)(sheet::CheckedSheet const&), sheet::CheckedSheet>(std::__invoke_other, std::expected<sheet::Values, sheet::Diagnostic> (&)(sheet::CheckedSheet const&), sheet::CheckedSheet&&) /usr/shared/CMPT/faculty/wsumner/installed/gcc-16.2.0/lib/gcc/x86_64-pc-linux-gnu/16.2.0/../../../../include/c++/16.2.0/bits/invoke.h:63:14
+    #14 0x57634cce6f54 in std::__invoke_result<std::expected<sheet::Values, sheet::Diagnostic> (&)(sheet::CheckedSheet const&), sheet::CheckedSheet>::type std::__invoke<std::expected<sheet::Values, sheet::Diagnostic> (&)(sheet::CheckedSheet const&), sheet::CheckedSheet>(std::expected<sheet::Values, sheet::Diagnostic> (&)(sheet::CheckedSheet const&), sheet::CheckedSheet&&) /usr/shared/CMPT/faculty/wsumner/installed/gcc-16.2.0/lib/gcc/x86_64-pc-linux-gnu/16.2.0/../../../../include/c++/16.2.0/bits/invoke.h:98:14
+    #15 0x57634cce6f54 in auto std::expected<sheet::CheckedSheet, sheet::Diagnostic>::and_then<std::expected<sheet::Values, sheet::Diagnostic> (&)(sheet::CheckedSheet const&)>(std::expected<sheet::Values, sheet::Diagnostic> (&)(sheet::CheckedSheet const&)) && /usr/shared/CMPT/faculty/wsumner/installed/gcc-16.2.0/lib/gcc/x86_64-pc-linux-gnu/16.2.0/../../../../include/c++/16.2.0/expected:992:13
+    #16 0x57634cce6f54 in sheet::tools::run_pipeline(std::basic_string_view<char, std::char_traits<char>>) /home/dva11/Documents/se-random-testing-template/sheet/tools/pipeline.hpp:38:47
+    #17 0x57634cce5b3b in (anonymous namespace)::run(std::span<char*, 18446744073709551615ul>) /home/dva11/Documents/se-random-testing-template/sheet/tools/sheet_repro.cpp:36:24
+    #18 0x57634cce5b3b in main /home/dva11/Documents/se-random-testing-template/sheet/tools/sheet_repro.cpp:56:12
+    #19 0x7d77a962a1c9 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:58:16
+    #20 0x7d77a962a28a in __libc_start_main csu/../csu/libc-start.c:360:3
+    #21 0x57634cb82ae4 in _start (/home/dva11/Documents/se-random-testing-template/sheet/build/repro/sheet-repro+0x6cae4)
+
+==765954==Register values:
+rax = 0x0000000000000000  rbx = 0x00000000000bb002  rcx = 0x00007d77a969ec0c  rdx = 0x0000000000000006  
+rdi = 0x00000000000bb002  rsi = 0x00000000000bb002  rbp = 0x00007ffe6b481460  rsp = 0x00007ffe6b481420  
+ r8 = 0x00007d77a97996c0   r9 = 0x0000000000000000  r10 = 0x0000000000000008  r11 = 0x0000000000000246  
+r12 = 0x0000000000000006  r13 = 0x0000000000000003  r14 = 0x0000000000000016  r15 = 0x00007997a89e01b0  
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: ABRT nptl/pthread_kill.c:44:76 in __pthread_kill_implementation
+==765954==ABORTING
